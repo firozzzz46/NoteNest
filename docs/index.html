@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs — NoteNest</title>
+    <meta name="theme-color" content="#0b2e22">
+    <link rel="icon" href="../icons/favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --bg: #071b14;
+            --bg-grad: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.22), transparent 55%),
+                       radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.10), transparent 40%),
+                       #071b14;
+            --surface: rgba(15, 45, 34, 0.78);
+            --surface-solid: #103226;
+            --text: #f1f8f4;
+            --muted: #b6d0c4;
+            --line: rgba(209, 250, 229, 0.14);
+            --accent: #34d399;
+            --gold: #e5c158;
+            --accent-soft: rgba(52, 211, 153, 0.14);
+            --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="light"] {
+            --bg: #f3f8f5;
+            --bg-grad: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.14), transparent 55%),
+                       radial-gradient(circle at 85% 20%, rgba(180, 130, 20, 0.08), transparent 40%),
+                       #f3f8f5;
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-solid: #ffffff;
+            --text: #0d261d;
+            --muted: #466357;
+            --line: rgba(13, 38, 29, 0.12);
+            --accent: #059669;
+            --gold: #b45309;
+            --accent-soft: rgba(5, 150, 105, 0.11);
+            --shadow: 0 14px 32px rgba(13, 38, 29, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: var(--bg-grad);
+            color: var(--text);
+            font-family: "Kalpurush", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        .wrap {
+            width: min(1060px, 92vw);
+            margin: 0 auto;
+        }
+
+        /* Topbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(14px);
+            background: color-mix(in srgb, var(--bg) 78%, transparent);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 66px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent), #047857);
+            color: #051610;
+            font-weight: 800;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: border-color 0.35s ease, transform 0.35s ease;
+        }
+
+        .home-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 62px 0 30px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            margin: 0 auto 16px;
+            font-size: clamp(2.05rem, 4.4vw, 3.05rem);
+            line-height: 1.24;
+            max-width: 20ch;
+            background: linear-gradient(180deg, var(--text), var(--muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero p {
+            margin: 0 auto 24px;
+            max-width: 66ch;
+            color: var(--muted);
+            font-size: 1.06rem;
+        }
+
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .chip {
+            padding: 7px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .search-box {
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.98rem;
+            outline: none;
+            box-shadow: var(--shadow);
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        /* Hero Cards */
+        .cards-section {
+            padding: 18px 0 76px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 20px;
+        }
+
+        .doc-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 26px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: linear-gradient(160deg, var(--surface), var(--surface-solid));
+            box-shadow: var(--shadow);
+            transition: border-color 0.45s ease, transform 0.45s ease;
+            will-change: transform, opacity;
+        }
+
+        .doc-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .doc-card.is-hidden {
+            display: none;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: var(--accent-soft);
+            font-size: 1.35rem;
+        }
+
+        .card-tag {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(229, 193, 88, 0.12);
+        }
+
+        .doc-card h2 {
+            margin: 2px 0 0;
+            font-size: 1.34rem;
+        }
+
+        .doc-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .card-go {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .empty-note {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--muted);
+            padding: 28px 0;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+            padding: 22px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .footer-inner strong {
+            color: var(--text);
+        }
+
+        /* খুব ধীর ও স্মুথ slowRise অ্যানিমেশন */
+        @keyframes slowRise {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 28px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .slow-rise {
+            opacity: 0;
+            animation: slowRise 1.75s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slow-rise {
+                opacity: 1;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="../index.html" title="মূল পেজে যান">
+                <span class="brand-logo">N</span>
+                <span>NoteNest</span>
+            </a>
+
+            <div class="topbar-actions">
+                <a class="home-btn" href="../index.html">← হোম পেজ</a>
+                <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলান">☾</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <span class="eyebrow slow-rise" style="--rise-delay: 0.08s;">ডিজিটাল ডকুমেন্ট ও কিতাব ভাণ্ডার</span>
+                <h1 class="slow-rise" style="--rise-delay: 0.24s;">প্রয়োজনীয় পিডিএফ ও নোটের সুশৃঙ্খল ঠিকানা</h1>
+                <p class="slow-rise" style="--rise-delay: 0.42s;">
+                    NoteNest-এর এই বিভাগে কওমি ও আলিয়া মাদ্রাসার শিক্ষার্থীদের পাশাপাশি সাধারণ পাঠকদের জন্য কিতাব, শরাহ, পাঠ্যবই, সাজেশন ও সহায়ক ডকুমেন্টস আলাদা শ্রেণিতে সাজানো হবে। নিচের বিভাগ কার্ড থেকে আপনার কাঙ্ক্ষিত অংশে প্রবেশ করুন।
+                </p>
+
+                <div class="highlights slow-rise" style="--rise-delay: 0.6s;">
+                    <span class="chip">📚 জামাতভিত্তিক কিতাব ও হাশিয়া</span>
+                    <span class="chip">📖 পাঠ্যবই, নোট ও সাজেশন</span>
+                    <span class="chip">🧭 ভাষা, গণিত ও প্রযুক্তি</span>
+                </div>
+
+                <div class="search-box slow-rise" style="--rise-delay: 0.78s;">
+                    <input type="search" id="cardSearch" placeholder="বিভাগের নাম বা বিষয় লিখে খুঁজুন...">
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <div class="wrap">
+                <!-- নতুন বিভাগ কার্ড যোগ করলে অ্যানিমেশন-ডিলে ও সার্চ নিজে থেকেই যুক্ত হবে -->
+                <div class="cards-grid" id="docCardsGrid">
+                    <a class="doc-card slow-rise" href="qawmi/index.html">
+                        <div class="card-top">
+                            <span class="card-icon">📚</span>
+                            <span class="card-tag">কওমি</span>
+                        </div>
+                        <h2>কওমি বিভাগ</h2>
+                        <p>তাইসির থেকে দাওরায়ে হাদিস পর্যন্ত জামাতভিত্তিক মূল কিতাব, তরজমা, শরাহ ও পরীক্ষার হ্যান্ডনোটের সংগ্রহ।</p>
+                        <div class="card-go">
+                            <span>বিভাগে প্রবেশ করুন</span>
+                            <span>→</span>
+                        </div>
+                    </a>
+
+                    <a class="doc-card slow-rise" href="alia/index.html">
+                        <div class="card-top">
+                            <span class="card-icon">📖</span>
+                            <span class="card-tag">আলিয়া</span>
+                        </div>
+                        <h2>আলিয়া বিভাগ</h2>
+                        <p>দাখিল ও আলিমের নির্ধারিত পাঠ্যবই, অধ্যায়ভিত্তিক নোট, মডেল টেস্ট ও সাজেশনের গোছানো ডকুমেন্টস।</p>
+                        <div class="card-go">
+                            <span>বিভাগে প্রবেশ করুন</span>
+                            <span>→</span>
+                        </div>
+                    </a>
+
+                    <a class="doc-card slow-rise" href="others/index.html">
+                        <div class="card-top">
+                            <span class="card-icon">🗂️</span>
+                            <span class="card-tag">অন্যান্য</span>
+                        </div>
+                        <h2>অন্যান্য বিষয়</h2>
+                        <p>আরবি ব্যাকরণ, ইংরেজি, মৌলিক গণিত, কম্পিউটার ও সাধারণ জ্ঞানসহ সহায়ক রেফারেন্স ফাইল।</p>
+                        <div class="card-go">
+                            <span>বিভাগে প্রবেশ করুন</span>
+                            <span>→</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <span>© <span id="year">2026</span> <strong>NoteNest</strong> — কওমি ও আলিয়া ডিজিটাল শিক্ষাগার</span>
+            <span>সকল ডকুমেন্ট বিভাগভিত্তিক সংরক্ষিত</span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const themeBtn = document.getElementById("themeBtn");
+            const saved = localStorage.getItem("notenest-theme") || "dark";
+            root.setAttribute("data-theme", saved);
+            if (themeBtn) {
+                themeBtn.textContent = saved === "dark" ? "☾" : "☀";
+                themeBtn.addEventListener("click", () => {
+                    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    localStorage.setItem("notenest-theme", next);
+                    themeBtn.textContent = next === "dark" ? "☾" : "☀";
+                });
+            }
+
+            const yearEl = document.getElementById("year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const grid = document.getElementById("docCardsGrid");
+            const search = document.getElementById("cardSearch");
+            if (!grid) return;
+
+            const empty = document.createElement("p");
+            empty.className = "empty-note";
+            empty.textContent = "কোনো বিভাগ মেলেনি।";
+            grid.appendChild(empty);
+
+            function syncCards() {
+                const cards = Array.from(grid.querySelectorAll(".doc-card"));
+                const q = search ? search.value.trim().toLowerCase() : "";
+                let shown = 0;
+
+                cards.forEach((card, i) => {
+                    if (!card.style.getPropertyValue("--rise-delay")) {
+                        card.style.setProperty("--rise-delay", `${0.95 + i * 0.28}s`);
+                    }
+                    const match = !q || card.textContent.toLowerCase().includes(q);
+                    card.classList.toggle("is-hidden", !match);
+                    if (match) shown++;
+                });
+
+                empty.style.display = shown === 0 ? "block" : "none";
+            }
+
+            if (search) search.addEventListener("input", syncCards);
+            new MutationObserver(syncCards).observe(grid, { childList: true });
+            syncCards();
+        })();
+    </script>
+</body>
+</html>

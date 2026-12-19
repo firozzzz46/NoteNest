@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মিশকাত জামাত — NoteNest</title>
+    <meta name="theme-color" content="#0b2e22">
+    <link rel="icon" href="../../../icons/favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --bg: #f3f8f5;
+            --bg-grad: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.14), transparent 55%),
+                       radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.11), transparent 42%),
+                       #f3f8f5;
+            --surface: rgba(255, 255, 255, 0.94);
+            --text: #0d261d;
+            --muted: #4b675b;
+            --line: rgba(13, 38, 29, 0.12);
+            --accent: #0f766e;
+            --accent-strong: #059669;
+            --gold: #c99a2e;
+            --badge-bg: rgba(16, 185, 129, 0.12);
+            --badge-text: #047857;
+            --shadow: 0 12px 30px rgba(13, 38, 29, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg: #071b14;
+            --bg-grad: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.22), transparent 55%),
+                       radial-gradient(circle at 88% 18%, rgba(229, 193, 88, 0.11), transparent 42%),
+                       #071b14;
+            --surface: rgba(15, 45, 34, 0.86);
+            --text: #f1f8f4;
+            --muted: #b6d0c4;
+            --line: rgba(209, 250, 229, 0.14);
+            --accent: #34d399;
+            --accent-strong: #10b981;
+            --gold: #e5c158;
+            --badge-bg: rgba(52, 211, 153, 0.15);
+            --badge-text: #6ee7b7;
+            --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: var(--bg-grad);
+            color: var(--text);
+            font-family: "Kalpurush", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+            line-height: 1.65;
+        }
+
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        main { flex: 1; }
+        a { color: inherit; text-decoration: none; }
+
+        .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+        .topbar {
+            position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+            background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line);
+        }
+        .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 10px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--accent-strong), #065f46); color: #fff; font-weight: 800;
+        }
+        .actions { display: flex; align-items: center; gap: 8px; }
+        .nav-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9rem; font-weight: 600; }
+        .theme-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+
+        .hero { padding: 38px 0 16px; text-align: center; }
+        .hero h1 { margin: 0 0 8px; font-size: clamp(1.85rem, 4vw, 2.5rem); }
+        .hero p { margin: 0 auto 16px; max-width: 68ch; color: var(--muted); }
+
+        .search-box { max-width: 440px; margin: 0 auto; }
+        .search-box input {
+            width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line);
+            background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.96rem; outline: none;
+        }
+
+        .books-section { padding: 18px 0 32px; }
+        .section-title { margin: 0 0 16px; font-size: 1.35rem; color: var(--accent); }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        @media (max-width: 920px) { .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .books-grid { grid-template-columns: 1fr; } }
+
+        .book-card {
+            display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+            border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+            transition: transform 0.35s ease, border-color 0.35s ease;
+            will-change: transform, opacity;
+        }
+        .book-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+        /* গেম ডাউনলোড কার্ডের মতো পরিমিত ও আকর্ষণীয় ফ্রেম */
+        .cover-frame {
+            position: relative;
+            height: 215px;
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.16), rgba(201, 154, 46, 0.12));
+            overflow: hidden;
+        }
+        .cover-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 27, 20, 0.55), transparent 55%);
+            pointer-events: none;
+        }
+        .cover-frame img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.45s ease;
+        }
+        .book-card:hover .cover-frame img { transform: scale(1.04); }
+        .cover-chip {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            z-index: 2;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(7, 27, 20, 0.78);
+            color: #ecfdf5;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            backdrop-filter: blur(6px);
+        }
+        .cover-frame.no-cover {
+            display: grid; place-items: center; padding: 14px; text-align: center;
+            color: var(--muted); font-size: 0.9rem;
+        }
+        .cover-frame.no-cover::before { content: "কভার ছবি (.jpg) যুক্ত করুন"; }
+
+        .book-body { padding: 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+        .book-body h2 { margin: 0; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+        .book-desc { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+        .download-box {
+            margin-top: auto;
+            display: block;
+            text-align: center;
+            padding: 11px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--gold);
+            background: rgba(201, 154, 46, 0.12);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+        .download-box:hover { background: var(--gold); color: #0b1f17; }
+        .download-box.is-empty { opacity: 0.72; border-style: dashed; }
+
+        .guide-section { padding: 10px 0 68px; }
+        .guide-box {
+            border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+            box-shadow: var(--shadow); padding: 24px 26px;
+        }
+        .guide-box h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent); }
+        .guide-steps { margin: 0; padding-left: 20px; color: var(--muted); }
+        .guide-steps li { margin-bottom: 8px; }
+        .guide-steps strong { color: var(--text); }
+
+        .empty-msg { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 28px 0; }
+
+        .footer { border-top: 1px solid var(--line); background: var(--surface); padding: 20px 0; }
+        .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.92rem; color: var(--muted); }
+
+        @keyframes slowRise {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 56px, 0) scale(0.975);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .slow-rise {
+            opacity: 0;
+            animation: slowRise 2.4s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .slow-rise { opacity: 1; animation: none; filter: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="../../../index.html">
+                <span class="brand-logo">N</span>
+                <span>NoteNest</span>
+            </a>
+            <div class="actions">
+                <a class="nav-btn" href="../index.html">← কওমি বিভাগ</a>
+                <a class="nav-btn" href="../../../index.html">হোম</a>
+                <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলান">☾</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <h1 class="slow-rise" style="--rise-delay: 0.04s;">মিশকাত জামাতের কিতাব</h1>
+                <p class="slow-rise" style="--rise-delay: 0.14s;">
+                    কিতাবের পরিচিতি ও কভার দেখে নিচের <strong>Download</strong> বক্সে চাপ দিলে সরাসরি Google Drive থেকে ফাইল নামাতে পারবেন।
+                </p>
+                <div class="search-box slow-rise" style="--rise-delay: 0.22s;">
+                    <input type="search" id="bookSearch" placeholder="কিতাবের নাম খুঁজুন...">
+                </div>
+            </div>
+        </section>
+
+        <section class="books-section">
+            <div class="wrap">
+                <h2 class="section-title">মিশকাত জামাতের ৯টি কিতাব</h2>
+                <div class="books-grid" id="mishkatGrid"></div>
+            </div>
+        </section>
+
+        <section class="guide-section" id="download-guide">
+            <div class="wrap">
+                <div class="guide-box slow-rise" style="--rise-delay: 0.3s;">
+                    <h2>ডাউনলোড করার নিয়ম (পাঠকদের জন্য)</h2>
+                    <ol class="guide-steps">
+                        <li>পছন্দের কিতাবের কার্ডের নিচে থাকা <strong>Download</strong> বক্সে চাপ দিন।</li>
+                        <li>নতুন ট্যাবে Google Drive খুললে ওপরের ডাউনলোড আইকন (↓) অথবা মেনু থেকে <strong>Download</strong> বেছে নিন।</li>
+                        <li>ফাইল বড় হলে Drive-এর সতর্কবার্তায় <strong>Download anyway</strong> চাপুন।</li>
+                        <li>লিংক না খুললে Drive-এর শেয়ারিং <em>Anyone with the link can view</em> আছে কি না যাচাই করুন।</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <span>© <span id="year">2026</span> <strong>NoteNest</strong> — Mishkat Jamat</span>
+            <span>সব লিংক books.js থেকে নিয়ন্ত্রিত</span>
+        </div>
+    </footer>
+
+    <script src="books.js"></script>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const themeBtn = document.getElementById("themeBtn");
+            const saved = localStorage.getItem("notenest-theme") || "light";
+            root.setAttribute("data-theme", saved);
+
+            function syncIcon() {
+                if (themeBtn) themeBtn.textContent = root.getAttribute("data-theme") === "dark" ? "☀" : "☾";
+            }
+            syncIcon();
+
+            if (themeBtn) {
+                themeBtn.addEventListener("click", () => {
+                    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    localStorage.setItem("notenest-theme", next);
+                    syncIcon();
+                });
+            }
+
+            const yearEl = document.getElementById("year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            renderMishkatBooks("mishkatGrid", "");
+
+            const search = document.getElementById("bookSearch");
+            if (search) {
+                search.addEventListener("input", (e) => {
+                    renderMishkatBooks("mishkatGrid", e.target.value);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

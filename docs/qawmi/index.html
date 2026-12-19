@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কওমি বিভাগ — NoteNest</title>
+    <meta name="theme-color" content="#0b2e22">
+    <link rel="icon" href="../icons/favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --bg: #f3f8f5;
+            --bg-grad: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.14), transparent 55%),
+                       radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.11), transparent 42%),
+                       #f3f8f5;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-solid: #ffffff;
+            --text: #0d261d;
+            --muted: #476357;
+            --line: rgba(13, 38, 29, 0.12);
+            --accent: #0f766e;
+            --accent-strong: #059669;
+            --gold: #c99a2e;
+            --badge-bg: rgba(16, 185, 129, 0.12);
+            --badge-text: #047857;
+            --shadow: 0 12px 30px rgba(13, 38, 29, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg: #071b14;
+            --bg-grad: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.22), transparent 55%),
+                       radial-gradient(circle at 88% 18%, rgba(229, 193, 88, 0.11), transparent 42%),
+                       #071b14;
+            --surface: rgba(15, 45, 34, 0.82);
+            --surface-solid: #103226;
+            --text: #f1f8f4;
+            --muted: #b6d0c4;
+            --line: rgba(209, 250, 229, 0.14);
+            --accent: #34d399;
+            --accent-strong: #10b981;
+            --gold: #e5c158;
+            --badge-bg: rgba(52, 211, 153, 0.15);
+            --badge-text: #6ee7b7;
+            --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: var(--bg-grad);
+            color: var(--text);
+            font-family: "Kalpurush", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main { flex: 1; }
+        a { color: inherit; text-decoration: none; }
+
+        .wrap {
+            width: min(1100px, 92vw);
+            margin: 0 auto;
+        }
+
+        /* Topbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(14px);
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 66px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent-strong), #065f46);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.25);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: border-color 0.35s ease, transform 0.35s ease;
+        }
+
+        .home-btn:hover {
+            border-color: var(--accent-strong);
+            transform: translateY(-1px);
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Hero & Dua */
+        .hero {
+            padding: 52px 0 24px;
+            text-align: center;
+        }
+
+        .bismillah {
+            margin: 0 0 10px;
+            font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .dua-box {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .dua-arabic {
+            margin: 0 0 4px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .dua-meaning {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .hero h1 {
+            margin: 0 auto 12px;
+            font-size: clamp(1.9rem, 4vw, 2.75rem);
+            line-height: 1.25;
+        }
+
+        .hero-desc {
+            margin: 0 auto 24px;
+            max-width: 68ch;
+            color: var(--muted);
+            font-size: 1.04rem;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent-strong);
+            border-color: var(--accent-strong);
+            color: #ffffff;
+        }
+
+        .search-wrap {
+            max-width: 440px;
+            margin: 0 auto 12px;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 13px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.96rem;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--accent-strong);
+        }
+
+        /* Jamat Cards Grid */
+        .jamat-section {
+            padding: 16px 0 74px;
+        }
+
+        .jamat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .jamat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 600px) {
+            .jamat-grid { grid-template-columns: 1fr; }
+        }
+
+        .jamat-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            transition: border-color 0.4s ease, transform 0.4s ease;
+            will-change: transform, opacity;
+        }
+
+        .jamat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .jamat-card.is-hidden {
+            display: none;
+        }
+
+        .jamat-badge {
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .jamat-card h2 {
+            margin: 0;
+            font-size: 1.32rem;
+            color: var(--accent);
+            line-height: 1.35;
+        }
+
+        .jamat-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .note-btn {
+            margin-top: auto;
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 12px;
+            border: 1.5px solid var(--gold);
+            color: var(--text);
+            font-size: 0.94rem;
+            font-weight: 700;
+            background: transparent;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .note-btn:hover {
+            background: var(--gold);
+            color: #0b1f17;
+            transform: translateX(2px);
+        }
+
+        .empty-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--muted);
+            padding: 28px 0;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+            padding: 22px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .footer-inner strong { color: var(--text); }
+
+        /* খুব ধীর ও স্মুথ slowRise অ্যানিমেশন */
+        @keyframes slowRise {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 26px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .slow-rise {
+            opacity: 0;
+            animation: slowRise 1.75s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slow-rise {
+                opacity: 1;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="../index.html" title="মূল পেজে যান">
+                <span class="brand-logo">N</span>
+                <span>NoteNest</span>
+            </a>
+
+            <div class="topbar-actions">
+                <a class="home-btn" href="../index.html">← হোম পেজ</a>
+                <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলান">☾</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <p class="bismillah slow-rise" style="--rise-delay: 0.06s;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+                <div class="dua-box slow-rise" style="--rise-delay: 0.2s;">
+                    <p class="dua-arabic">رَبِّ زِدْنِي عِلْمًا</p>
+                    <p class="dua-meaning">হে আমার প্রতিপালক! আমার জ্ঞান বৃদ্ধি করে দিন। (সূরা ত্বাহা: ১১৪)</p>
+                </div>
+
+                <h1 class="slow-rise" style="--rise-delay: 0.36s;">কওমি বিভাগ — জামাতসমূহ</h1>
+                <p class="hero-desc slow-rise" style="--rise-delay: 0.52s;">
+                    ইবতিদাইয়্যাহ থেকে দাওরায়ে হাদিস পর্যন্ত ধাপে ধাপে সাজানো ৯টি জামাতের সংক্ষিপ্ত পরিচিতি ও নোটের প্রবেশদ্বার। আপনার জামাত বেছে নিয়ে কিতাব ও নোটের অংশে যান।
+                </p>
+
+                <div class="search-wrap slow-rise" style="--rise-delay: 0.68s;">
+                    <input type="search" id="jamatSearch" placeholder="জামাতের নাম বা বিষয় খুঁজুন...">
+                </div>
+
+                <div class="controls slow-rise" id="jamatFilters" style="--rise-delay: 0.8s;">
+                    <button type="button" class="filter-btn active" data-tag="all">সব জামাত</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="jamat-section">
+            <div class="wrap">
+                <!-- নতুন জামাত কার্ড যোগ করলে ফিল্টার, সার্চ ও অ্যানিমেশন নিজে থেকেই যুক্ত হবে -->
+                <div class="jamat-grid" id="jamatGrid">
+                    <article class="jamat-card slow-rise" data-tag="jamat">
+                        <span class="jamat-badge">JAMAT</span>
+                        <h2>ইবতিদাইয়্যাহ / দহম</h2>
+                        <p>প্রাথমিক কিতাব, কায়দা, তাজবিদ ও ভিত্তিমূলক নোটসমূহ।</p>
+                        <a class="note-btn" href="ibtidaiyyah/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="sarf">
+                        <span class="jamat-badge">SARF</span>
+                        <h2>মিজান জামাত</h2>
+                        <p>সরফ, সিগাহ, গার্দান ও প্রাথমিক অনুশীলনের ফাইল।</p>
+                        <a class="note-btn" href="mizan/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="nahw">
+                        <span class="jamat-badge">NAHW</span>
+                        <h2>নাহবেমীর জামাত</h2>
+                        <p>আমেল, তারকিব, ইরাব ও আরবি বাক্য বিশ্লেষণের নোট।</p>
+                        <a class="note-btn" href="nahwemir/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="nahw">
+                        <span class="jamat-badge">NAHW</span>
+                        <h2>হেদায়াতুন্নাহু জামাত</h2>
+                        <p>নাহুর কিতাব, শরাহ, তারকিব ও পরীক্ষার প্রস্তুতি।</p>
+                        <a class="note-btn" href="hidayatun-nahw/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="jamat">
+                        <span class="jamat-badge">JAMAT</span>
+                        <h2>কাফিয়া / শরহে জামী</h2>
+                        <p>উচ্চতর নাহু, হাশিয়া, তাবির ও দরসি নোটসমূহ।</p>
+                        <a class="note-btn" href="kafiya/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="fiqh">
+                        <span class="jamat-badge">FIQH</span>
+                        <h2>শরহে বেকায়া</h2>
+                        <p>হানাফি ফিকহের মাসআলা, পরিভাষা ও সারসংক্ষেপ।</p>
+                        <a class="note-btn" href="sharhe-wiqayah/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="fiqh">
+                        <span class="jamat-badge">FIQH</span>
+                        <h2>হেদায়া</h2>
+                        <p>দলিল, তারজিহ, মাসআলা ও শরাহভিত্তিক নোট।</p>
+                        <a class="note-btn" href="hidayah/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="hadith">
+                        <span class="jamat-badge">HADITH</span>
+                        <h2>মিশকাত জামাত</h2>
+                        <p>হাদিস, তাফসির ও উসূলের কিতাব, শরাহ এবং দরসি নোটসমূহ।</p>
+                        <a class="note-btn" href="mishkat/index.html">নোট দেখুন →</a>
+                    </article>
+
+                    <article class="jamat-card slow-rise" data-tag="dawrah">
+                        <span class="jamat-badge">DAWRAH</span>
+                        <h2>দাওরায়ে হাদিস</h2>
+                        <p>সিহাহ সিত্তাহ, শামায়েল, ত্বহাবী ও তাকমিলের সংরক্ষিত বিভাগ।</p>
+                        <a class="note-btn" href="dawrah/index.html">নোট দেখুন →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <span>© <span id="year">2026</span> <strong>NoteNest</strong> — কওমি বিভাগ</span>
+            <span>৯টি জামাতের সংরক্ষিত নির্দেশিকা</span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const themeBtn = document.getElementById("themeBtn");
+            const saved = localStorage.getItem("notenest-theme") || "light";
+            root.setAttribute("data-theme", saved);
+
+            function syncThemeIcon() {
+                if (!themeBtn) return;
+                themeBtn.textContent = root.getAttribute("data-theme") === "dark" ? "☀" : "☾";
+            }
+            syncThemeIcon();
+
+            if (themeBtn) {
+                themeBtn.addEventListener("click", () => {
+                    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    localStorage.setItem("notenest-theme", next);
+                    syncThemeIcon();
+                });
+            }
+
+            const yearEl = document.getElementById("year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const grid = document.getElementById("jamatGrid");
+            const filterWrap = document.getElementById("jamatFilters");
+            const search = document.getElementById("jamatSearch");
+            if (!grid || !filterWrap) return;
+
+            let activeTag = "all";
+
+            const empty = document.createElement("p");
+            empty.className = "empty-msg";
+            empty.textContent = "কোনো জামাত পাওয়া যায়নি।";
+            grid.appendChild(empty);
+
+            function rebuildTags() {
+                const tags = new Set();
+                grid.querySelectorAll(".jamat-card").forEach((card) => {
+                    const t = (card.dataset.tag || "").trim().toLowerCase();
+                    if (t) tags.add(t);
+                });
+
+                const existing = new Set(
+                    Array.from(filterWrap.querySelectorAll("[data-tag]")).map((b) => b.dataset.tag)
+                );
+
+                tags.forEach((tag) => {
+                    if (existing.has(tag)) return;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "filter-btn";
+                    btn.dataset.tag = tag;
+                    btn.textContent = tag.toUpperCase();
+                    filterWrap.appendChild(btn);
+                });
+            }
+
+            function syncCards() {
+                const cards = Array.from(grid.querySelectorAll(".jamat-card"));
+                const q = search ? search.value.trim().toLowerCase() : "";
+                let shown = 0;
+
+                cards.forEach((card, i) => {
+                    if (!card.style.getPropertyValue("--rise-delay")) {
+                        card.style.setProperty("--rise-delay", `${0.9 + i * 0.14}s`);
+                    }
+                    const tag = (card.dataset.tag || "").trim().toLowerCase();
+                    const matchTag = activeTag === "all" || tag === activeTag;
+                    const matchText = !q || card.textContent.toLowerCase().includes(q);
+                    const visible = matchTag && matchText;
+
+                    card.classList.toggle("is-hidden", !visible);
+                    if (visible) shown++;
+                });
+
+                empty.style.display = shown === 0 ? "block" : "none";
+            }
+
+            filterWrap.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filter-btn");
+                if (!btn) return;
+                activeTag = btn.dataset.tag || "all";
+                filterWrap.querySelectorAll(".filter-btn").forEach((b) => {
+                    b.classList.toggle("active", b === btn);
+                });
+                syncCards();
+            });
+
+            if (search) search.addEventListener("input", syncCards);
+
+            new MutationObserver(() => {
+                rebuildTags();
+                syncCards();
+            }).observe(grid, { childList: true });
+
+            rebuildTags();
+            syncCards();
+        })();
+    </script>
+</body>
+</html>
