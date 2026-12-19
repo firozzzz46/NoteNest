@@ -9,7 +9,7 @@ const MISHKAT_BOOKS = [
         title: "তাফসিরে জালালাইন (১ম পত্র)",
         desc: "কুরআনের তাফসির, শানে নুজুল, তারকিব ও দরসি নোটসমূহ।",
         cover: "jalalain-1.jpg",
-        driveUrl: "https://drive.google.com/file/d/1aHp9BtlFpdwTPGlkwk8csFSrrdIRCLY-/view?usp=drive_link" // ⬅️ এখানে Google Drive লিংক বসান
+        driveUrl: "https://drive.google.com/drive/folders/1QCT1qZ-t-tnuqKFxSdJUYIB-lGwV-K4n?usp=drive_link" // ⬅️ এখানে Google Drive লিংক বসান
     },
     {
         badge: "TAFSIR · 2ND PAPER",
