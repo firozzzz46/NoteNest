@@ -1,0 +1,1106 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d5c3a">
+    <title>ইসলামিক প্রশ্নোত্তর</title>
+
+    <!-- বাংলা ও আরবি ফন্ট -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d5c3a;
+            --primary-dark: #084229;
+            --accent: #d4af37;
+            --question: #d32f2f;
+            --answer: #000000;
+            --text-dark: #1e293b;
+            --muted: #64748b;
+            --font-scale: 1;
+
+            --page-animation: 2.2s;
+            --item-animation: 1.8s;
+            --toolbar-animation: 2s;
+            --button-transition: 0.7s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Noto Serif Bengali', serif;
+            background: linear-gradient(
+                135deg,
+                #eef5f1 0%,
+                #f7f9f8 50%,
+                #eef3f0 100%
+            );
+            background-attachment: fixed;
+            color: var(--answer);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* =========================
+           উপরের কন্ট্রোল বার
+        ========================= */
+
+        .sticky-toolbar {
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 18px;
+            padding: 10px 14px;
+
+            border: 1px solid #e5d59b;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(13, 92, 58, 0.09);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            animation: toolbarEnter var(--toolbar-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .font-control-panel,
+        .page-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .font-btn,
+        .nav-btn,
+        .page-number-btn {
+            min-height: 38px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 9px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.15);
+
+            transition:
+                background var(--button-transition) ease,
+                color var(--button-transition) ease,
+                transform var(--button-transition)
+                    cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow var(--button-transition) ease;
+        }
+
+        .font-btn:hover,
+        .nav-btn:hover:not(:disabled),
+        .page-number-btn:hover {
+            background: var(--accent);
+            color: #111111;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .page-number-btn.active {
+            background: var(--accent);
+            color: var(--primary-dark);
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        /* =========================
+           মূল কনটেইনার
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            animation: containerEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           কিতাবের পরিচিতি
+        ========================= */
+
+        .book-header {
+            text-align: center;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .book-label {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-family: 'Amiri', serif;
+            font-size: calc(30px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .book-name {
+            color: var(--text-dark);
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 700;
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .book-year {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: calc(16px * var(--font-scale));
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+        }
+
+        /* =========================
+           প্রধান শিরোনাম
+        ========================= */
+
+        .main-title {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--primary);
+            font-size: calc(27px * var(--font-scale));
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 85px;
+            height: 3px;
+            margin: 7px auto 0;
+            border-radius: 5px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--accent),
+                transparent
+            );
+        }
+
+        /* =========================
+           প্রশ্নের পৃষ্ঠা
+        ========================= */
+
+        .question-group {
+            display: none;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 22px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .question-group.active-page {
+            display: block;
+
+            animation: pageEnter var(--page-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           আরবি ইবারত
+        ========================= */
+
+        .ibarot {
+            width: 100%;
+            margin-bottom: 18px;
+            padding: 16px;
+
+            border-right: 5px solid var(--primary);
+            border-radius: 8px;
+            background: #f8faf9;
+
+            color: #0f2d24;
+            font-family: 'Amiri', serif;
+            font-size: calc(28px * var(--font-scale));
+            line-height: 1.9;
+            text-align: right;
+
+            overflow-wrap: anywhere;
+        }
+
+        .question-group.active-page .ibarot {
+            animation: arabicEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        /* =========================
+           প্রশ্ন নম্বর
+        ========================= */
+
+        .section-number {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 16px;
+
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(17px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.12);
+        }
+
+        .question-group.active-page .section-number {
+            animation: numberEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        /* =========================
+           প্রশ্ন ও উত্তর
+        ========================= */
+
+        .qa-item {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 14px 4px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .qa-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .sub-question {
+            margin: 0 0 8px;
+            color: var(--question);
+            font-size: calc(21px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .answer {
+            margin: 0;
+            color: var(--answer);
+            font-size: calc(19px * var(--font-scale));
+            line-height: 1.9;
+            text-align: justify;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* প্রশ্নগুলো একটির পর একটি ধীরে দেখা যাবে */
+
+        .question-group.active-page .qa-item:nth-of-type(1) {
+            animation: answerEnter 1.9s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(2) {
+            animation: answerEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(3) {
+            animation: answerEnter 2.1s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(4) {
+            animation: answerEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.55s both;
+        }
+
+        /* =========================
+           নিচের পৃষ্ঠা নিয়ন্ত্রণ
+        ========================= */
+
+        .bottom-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px dashed #cbd5e1;
+
+            animation: textEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .page-status {
+            color: var(--primary);
+            font-size: calc(16px * var(--font-scale));
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* =========================
+           ধীর অ্যানিমেশন
+        ========================= */
+
+        @keyframes toolbarEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes containerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes arabicEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes numberEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes answerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 5px 4px;
+                background-attachment: scroll;
+            }
+
+            .sticky-toolbar {
+                top: 3px;
+                justify-content: center;
+                gap: 8px;
+                padding: 8px 5px;
+                margin-bottom: 10px;
+                border-radius: 10px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 5px;
+            }
+
+            .font-btn,
+            .nav-btn,
+            .page-number-btn {
+                min-height: 38px;
+                padding: 6px 9px;
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 14px 9px;
+                border-radius: 10px;
+            }
+
+            .book-header {
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+            }
+
+            .book-label {
+                font-size: calc(27px * var(--font-scale));
+            }
+
+            .book-name {
+                font-size: calc(21px * var(--font-scale));
+            }
+
+            .book-year {
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .main-title {
+                margin-bottom: 17px;
+                font-size: calc(23px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 12px 8px;
+                margin-bottom: 12px;
+                border-radius: 9px;
+            }
+
+            .ibarot {
+                padding: 12px 9px;
+                margin-bottom: 14px;
+                font-size: calc(23px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .section-number {
+                padding: 5px 13px;
+                font-size: calc(15px * var(--font-scale));
+            }
+
+            .qa-item {
+                padding: 12px 2px;
+                margin-bottom: 8px;
+            }
+
+            .sub-question {
+                margin-bottom: 6px;
+                font-size: calc(18px * var(--font-scale));
+                line-height: 1.75;
+            }
+
+            .answer {
+                font-size: calc(17px * var(--font-scale));
+                line-height: 1.8;
+                text-align: start;
+            }
+
+            .bottom-pagination {
+                justify-content: space-between;
+                gap: 8px;
+                margin-top: 16px;
+                padding-top: 12px;
+            }
+
+            .page-status {
+                font-size: calc(14px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ছোট মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 360px) {
+            body {
+                padding: 3px;
+            }
+
+            .sticky-toolbar {
+                gap: 5px;
+                padding: 6px 3px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 4px;
+            }
+
+            .font-btn,
+            .page-number-btn {
+                min-height: 34px;
+                padding: 5px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+
+            .container {
+                padding: 10px 6px;
+            }
+
+            .book-name {
+                font-size: calc(19px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 10px 6px;
+            }
+
+            .bottom-pagination .nav-btn {
+                padding: 6px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ট্যাবলেট
+        ========================= */
+
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                max-width: 850px;
+                padding: 22px;
+            }
+
+            .sticky-toolbar {
+                max-width: 850px;
+            }
+
+            .question-group {
+                padding: 20px;
+            }
+        }
+
+        /* =========================
+           কম্পিউটার ও ল্যাপটপ
+        ========================= */
+
+        @media screen and (min-width: 901px) {
+            body {
+                padding: 22px;
+            }
+
+            .container {
+                max-width: 1100px;
+                padding: 30px;
+            }
+
+            .sticky-toolbar {
+                max-width: 1100px;
+                padding: 12px 18px;
+            }
+
+            .question-group {
+                padding: 26px;
+                margin-bottom: 20px;
+            }
+
+            .ibarot {
+                padding: 20px;
+                font-size: calc(30px * var(--font-scale));
+            }
+
+            .sub-question {
+                font-size: calc(22px * var(--font-scale));
+            }
+
+            .answer {
+                font-size: calc(20px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .qa-item {
+                padding: 18px 5px;
+            }
+        }
+
+        /* অ্যানিমেশন কম পছন্দ করেন এমন ব্যবহারকারীদের জন্য */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- উপরের কন্ট্রোল বার -->
+    <nav class="sticky-toolbar" aria-label="লেখা ও পৃষ্ঠা নিয়ন্ত্রণ">
+
+        <div class="font-control-panel">
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(-0.1)"
+                    title="লেখা ছোট করুন">A−</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="resetFontSize()"
+                    title="মূল আকারে ফিরুন">Reset</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(0.1)"
+                    title="লেখা বড় করুন">A+</button>
+        </div>
+
+        <div class="page-indicators" aria-label="পৃষ্ঠা নির্বাচন">
+            <button class="page-number-btn active"
+                    type="button" data-page="1"
+                    onclick="goToPage(1)">1</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="2"
+                    onclick="goToPage(2)">2</button>
+        </div>
+    </nav>
+
+    <!-- মূল কনটেইনার -->
+    <main class="container">
+
+        <header class="book-header">
+            <div class="book-label" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <div class="book-name">
+                আল - ফাউজুল কাবীর
+            </div>
+
+            <div class="book-year">
+                হিজরি সন: 1433
+            </div>
+        </header>
+
+        <h1 class="main-title">বোর্ড পরীক্ষার প্রশ্ন+উত্তর (তানজীম বোর্ড)</h1>
+
+<!-- পৃষ্ঠা ১ -->
+<section class="question-group active-page"
+         id="page-1" aria-label="১ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        قوله: "فالأول المتواتر وهو المفيد للعلم اليقيني بشروطه"
+    </div>
+
+    <div class="section-number">১ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন A: عرف الخبر المتواتر مع بيان شروطه المعتبرة.</h2>
+        <div class="answer">
+            <p><strong>খবরে মুতাওয়াতির-এর সংজ্ঞা (تعريف الخبر المتواتر):</strong><br>
+            যে হাদিস সনদের শুরু থেকে শেষ পর্যন্ত প্রতিটি স্তরে এত অধিক সংখ্যক বর্ণনাকারী বর্ণনা করেছেন যে, সাধারণ বিবেক-বুদ্ধির বিচারে তাদের সকলের মিথ্যার ওপর একমত হওয়া বা ভুলক্রমে মিথ্যা বর্ণনা করা অসম্ভব এবং যার ভিত্তি ইন্দ্রিয়গ্রাহ্য জ্ঞান (দেখা বা শোনা), তাকে <span lang="ar" dir="rtl">الخبر المتواتر</span> বলে।</p>
+
+            <p><strong>আরবি সংজ্ঞা:</strong><br>
+            <span lang="ar" dir="rtl">"هو ما رواه جمع كثير تحيل العادة تواطؤهم على الكذب، ويكون مستند انتهائه الحس."</span></p>
+
+            <p><strong>খবরে মুতাওয়াতির-এর শর্তসমূহ (شروط الخبر المتواتر):</strong><br>
+            কোনো হাদিস মুতাওয়াতির হওয়ার জন্য চারটি শর্ত পূরণ করা আবশ্যক:</p>
+
+            <p>১. <strong>বর্ণনাকারীদের সংখ্যাধিক্য (<span lang="ar" dir="rtl">كثرة الرواة</span>):</strong> হাদিসটি এমন এক বিশাল দল কর্তৃক বর্ণিত হতে হবে, যাদের সংখ্যা এত বেশি যে, সাধারণ নিয়ম অনুযায়ী তাদের সকলের মিথ্যা বলার ব্যাপারে একমত হওয়া অসম্ভব।<br>
+            ২. <strong>সকল স্তরে সংখ্যাধিক্য বিদ্যমান থাকা (<span lang="ar" dir="rtl">وجود هذه الكثرة في جميع الطبقات</span>):</strong> সনদের শুরু থেকে শেষ পর্যন্ত (সাহাবি, তাবিয়ি, তবে-তাবিয়ি ইত্যাদি প্রতিটি যুগে) বর্ণনাকারীদের এই বিপুল সংখ্যা বজায় থাকতে হবে।<br>
+            ৩. <strong>মিথ্যার ওপর একমত হওয়া অসম্ভব হওয়া (<span lang="ar" dir="rtl">إحالة العادة تواطؤهم على الكذب</span>):</strong> বর্ণনাকারীদের ভিন্ন ভিন্ন দেশ, গোত্র ও পরিবেশের হওয়ার কারণে তাঁদের পক্ষে পরস্পর যোগসাজশ করে মিথ্যা রচনা করা অসম্ভব হতে হবে।<br>
+            ৪. <strong>ইন্দ্রিয়গ্রাহ্য জ্ঞানের ওপর ভিত্তিশীল হওয়া (<span lang="ar" dir="rtl">كون مستند خبرهم الحس</span>):</strong> বর্ণনাকারীদের সংবাদের ভিত্তি নিছক যুক্তি বা অনুমান নয়, বরং সরাসরি দেখা বা শোনা হতে হবে। যেমন: তারা বলবে <span lang="ar" dir="rtl">"سمعنا"</span> (আমরা শুনেছি) অথবা <span lang="ar" dir="rtl">"رأينا"</span> (আমরা দেখেছি)।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন B: كم قسما للحديث النبوي باعتبار الطرق والأسانيد؟ وما هي؟ بين كل قسم على حدة.</h2>
+        <div class="answer">
+            <p>সনদ ও বর্ণনাসূত্রের (<span lang="ar" dir="rtl">الطرق والأسانيد</span>) বিবেচনায় হাদিসে নববি প্রধানত দুই ভাগে বিভক্ত: প্রথমত <span lang="ar" dir="rtl">المتواتر</span> (মুতাওয়াতির) এবং দ্বিতীয়ত <span lang="ar" dir="rtl">الآحاد</span> (আহাদ)। আর খবরে আহাদ আবার তিন ভাগে বিভক্ত। ফলে সর্বমোট প্রকার দাঁড়ায় চারটি (৪টি):</p>
+
+            <p>১. <strong><span lang="ar" dir="rtl">المتواتر</span> (মুতাওয়াতির):</strong><br>
+            যে হাদিস সনদের প্রতিটি স্তরে এত বিপুল সংখ্যক রাবি বর্ণনা করেছেন যে, তাঁদের সকলের মিথ্যার ওপর একমত হওয়া অসম্ভব এবং যার ভিত্তি ইন্দ্রিয়গ্রাহ্য জ্ঞান (শোনা বা দেখা), তাকে <span lang="ar" dir="rtl">المتواتر</span> বলে। এটি অকাট্য ও নিশ্চিত জ্ঞান (<span lang="ar" dir="rtl">العلم اليقيني</span>) দান করে।</p>
+
+            <p>২. <strong><span lang="ar" dir="rtl">المشهور</span> (মাশহুর):</strong><br>
+            যে হাদিস সনদের প্রতিটি স্তরে দুজনের অধিক (অর্থাৎ কমপক্ষে তিনজন বা ততোধিক) রাবি বর্ণনা করেছেন, কিন্তু তা তাওয়াতুরের পর্যায়ে পৌঁছায়নি, তাকে <span lang="ar" dir="rtl">المشهور</span> বলে। একে অনেক মুহাদ্দিস <span lang="ar" dir="rtl">"المستفيض"</span> (মুস্তাফিজ)-ও বলে থাকেন।</p>
+
+            <p>৩. <strong><span lang="ar" dir="rtl">العزيز</span> (আজিজ):</strong><br>
+            যে হাদিস সনদের কোনো স্তরেই দুজনের কম রাবি বর্ণনা করেননি (অর্থাৎ প্রতিটি স্তরে কমপক্ষে দুজন রাবি বিদ্যমান থাকেন, কোনো স্তরে দুজনের বেশি থাকলেও তা আজিজ হিসেবে গণ্য হয়), তাকে <span lang="ar" dir="rtl">العزيز</span> বলে।</p>
+
+            <p>৪. <strong><span lang="ar" dir="rtl">الغريب</span> (গারিব):</strong><br>
+            যে হাদিস সনদের কোনো এক স্তরে অথবা সব স্তরে মাত্র একজন রাবি এককভাবে বর্ণনা করেছেন, তাকে <span lang="ar" dir="rtl">الغريب</span> বলে। একে <span lang="ar" dir="rtl">"الفرد"</span> (ফারদ)-ও বলা হয়।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন C: ما حكم الخبر المتواتر ؟ وما الفرق بين العلم الضروري والعلم النظري؟ أوضح إيضاحا.</h2>
+        <div class="answer">
+            <p><strong>প্রথমত: খবরে মুতাওয়াতির-এর হুকুম (<span lang="ar" dir="rtl">حكم الخبر المتواتر</span>):</strong><br>
+            ১. <strong>অকাট্য জ্ঞান প্রদান (<span lang="ar" dir="rtl">إفادة العلم اليقيني</span>):</strong> খবরে মুতাওয়াতির শ্রোতা বা পাঠককে এমন অকাট্য ও সুনিশ্চিত জ্ঞান দান করে, যার মধ্যে কোনো প্রকার সন্দেহ বা সংশয়ের অবকাশ থাকে না।<br>
+            ২. <strong>রাবিদের অবস্থা অনুসন্ধানের অপ্রয়োজনীয়তা (<span lang="ar" dir="rtl">عدم البحث عن رجاله</span>):</strong> মুতাওয়াতির হাদিস গ্রহণ করার জন্য এর রাবিদের <span lang="ar" dir="rtl">جرح</span> ও <span lang="ar" dir="rtl">تعديل</span> বা আদালত ও জবত যাচাই-বাছাই করার কোনো প্রয়োজন নেই।<br>
+            ৩. <strong>আমল ও বিশ্বাস করা ওয়াজিব (<span lang="ar" dir="rtl">وجوب العمل والاعتقاد به</span>):</strong> এর ওপর দৃঢ় বিশ্বাস স্থাপন করা এবং তদানুযায়ী আমল করা ফরজ বা ওয়াজিব। যে ব্যক্তি মুতাওয়াতির হাদিসকে অস্বীকার করবে, সে ইসলাম থেকে খারিজ বা কাফির হয়ে যাবে।</p>
+
+            <p><strong>দ্বিতীয়ত: ইলমে জরুরি ও ইলমে নজরি-এর মধ্যে পার্থক্য (<span lang="ar" dir="rtl">الفرق بين العلم الضروري والعلم النظري</span>):</strong></p>
+
+            <p><strong>১. সংজ্ঞাগত পার্থক্য:</strong><br>
+            * <span lang="ar" dir="rtl">العلم الضروري</span> (অনিবার্য জ্ঞান): যে জ্ঞান কোনো প্রকার চিন্তা-গবেষণা ও যুক্তি-প্রমাণ ছাড়াই মানুষের অন্তরে আপনাআপনি ও বাধ্যতামূলকভাবে সৃষ্টি হয়, তাকে <span lang="ar" dir="rtl">العلم الضروري</span> বলে। যেমন: মক্কা বা বাগদাদ শহরের অস্তিত্ব সম্পর্কে জ্ঞান।<br>
+            * <span lang="ar" dir="rtl">العلم النظري</span> (চিন্তালব্ধ জ্ঞান): যে জ্ঞান অর্জনের জন্য চিন্তা-ভাবনা, গবেষণা এবং যুক্তি-প্রমাণ (<span lang="ar" dir="rtl">استدلال</span>) প্রয়োগের প্রয়োজন হয়, তাকে <span lang="ar" dir="rtl">العلم النظري</span> বলে। যেমন: জগতের সৃষ্ট হওয়া এবং স্রষ্টার অস্তিত্ব সম্পর্কে যুক্তিনির্ভর জ্ঞান।</p>
+
+            <p><strong>২. সৃষ্টিগত পার্থক্য:</strong><br>
+            * <span lang="ar" dir="rtl">العلم الضروري</span> মানুষের ইচ্ছাধীন নয়; সংবাদ শোনামাত্রই অন্তর তা মেনে নিতে বাধ্য হয় এবং তা প্রত্যাখ্যান করার কোনো সুযোগ থাকে না।<br>
+            * <span lang="ar" dir="rtl">العلم النظري</span> মানুষের চিন্তাশক্তি ও গবেষণার ওপর নির্ভরশীল; প্রমাণ উপস্থাপনের পরই কেবল তা অর্জিত হয়।</p>
+
+            <p><strong>৩. মুতাওয়াতির ও আহাদ হাদিসের সাথে সম্পর্ক:</strong><br>
+            * অধিকাংশ মুহাক্কিক আলেমের মতে, <span lang="ar" dir="rtl">الخبر المتواتر</span> সরাসরি <span lang="ar" dir="rtl">العلم الضروري</span> দান করে।<br>
+            * পক্ষান্তরে সহিহ খবরে আহাদ (যখন বিভিন্ন শক্তিশালী আলামত বা <span lang="ar" dir="rtl">قرائن</span> দ্বারা পরিবেষ্টিত হয়) তখন তা <span lang="ar" dir="rtl">العلم النظري</span> বা <span lang="ar" dir="rtl">الاستدلالي</span> দান করে।</p>
+        </div>
+    </article>
+</section>
+
+
+        
+        <!-- পৃষ্ঠা ২ -->
+<section class="question-group"
+         id="page-2" aria-label="২ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        এখানে আরবি ইবারত লিখুন...
+    </div>
+
+    <div class="section-number">২ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন A: بين معنى خبر الواحد لغة واصطلاحا، ثم عرف الحسن لذاته والحسن لغيره.</h2>
+        <div class="answer">
+            <p><strong>১. খবরে ওয়াহিদ-এর আভিধানিক ও পারিভাষিক অর্থ:</strong><br>
+            * আভিধানিক অর্থ (<span lang="ar" dir="rtl">لغة</span>): <span lang="ar" dir="rtl">الواحد</span> অর্থ এক বা একজন। সুতরাং <span lang="ar" dir="rtl">خبر الواحد</span>-এর আভিধানিক অর্থ হলো একজন ব্যক্তির প্রদত্ত সংবাদ।<br>
+            * পারিভাষিক অর্থ (<span lang="ar" dir="rtl">اصطلاحا</span>): মুহাদ্দিসগণের পরিভাষায়, যে হাদিসে তাওয়াতুরের শর্তাবলি পূর্ণ হয়নি (অর্থাৎ যা সনদের সব স্তরে বা কোনো স্তরে মুতাওয়াতির হওয়ার মতো বিপুল সংখ্যক রাবি কর্তৃক বর্ণিত হয়নি), তাকে <span lang="ar" dir="rtl">خبر الواحد</span> বা খবরে আহাদ বলে। এর অন্তর্ভুক্ত হলো মাশহুর, আজিজ ও গারিব।</p>
+
+            <p><strong>২. <span lang="ar" dir="rtl">الحسن لذاته</span> (হাসান লি-জাতিহি)-এর সংজ্ঞা:</strong><br>
+            যে মুত্তাসিল হাদিস ন্যায়পরায়ণ (<span lang="ar" dir="rtl">عدل</span>) ও তুলনামূলক কম স্মৃতিশক্তিসম্পন্ন (<span lang="ar" dir="rtl">خفيف الضبط</span>) রাবির পরম্পরায় বর্ণিত হয় এবং যা শাজ ও মুআল্লাল হওয়া থেকে মুক্ত থাকে, তাকে <span lang="ar" dir="rtl">الحسن لذاته</span> বলে। এর নিজস্ব সনদের শর্তাবলি পূর্ণ থাকার কারণেই এটি হাসান হিসেবে গণ্য হয়।</p>
+
+            <p><strong>৩. <span lang="ar" dir="rtl">الحسن لغيره</span> (হাসান লি-গাইরিহি)-এর সংজ্ঞা:</strong><br>
+            মূলত এমন জয়িফ হাদিস, যার দুর্বলতা রাবির ফিসক বা মিথ্যাবাদিতার কারণে নয়, বরং রাবির স্মৃতিশক্তির দুর্বলতা, সনদে বিচ্ছিন্নতা বা অজ্ঞতার কারণে সৃষ্টি হয়েছে—তা যখন অন্য কোনো অনুরূপ বা শক্তিশালী সনদের সমর্থন (<span lang="ar" dir="rtl">متابع</span> বা <span lang="ar" dir="rtl">شاهد</span>) লাভ করে উত্তীর্ণ হয়, তখন তাকে <span lang="ar" dir="rtl">الحسن لغيره</span> বলে।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন B: ما معنى الطرق والإسناد والمتن والحديث؟</h2>
+        <div class="answer">
+            <p>নিচে উল্লিখিত চারটি পরিভাষার অর্থ বর্ণনা করা হলো:</p>
+
+            <p>১. <strong><span lang="ar" dir="rtl">الطرق</span> (তুরুক):</strong> এটি <span lang="ar" dir="rtl">طريق</span> শব্দের বহুবচন। এর অর্থ পথ বা সূত্র। মুহাদ্দিসগণের পরিভাষায়, হাদিসের মতন বা মূল পাঠ পর্যন্ত পৌঁছানোর সনদ বা বর্ণনাকারীদের পরম্পরাকে <span lang="ar" dir="rtl">الطرق</span> বলা হয়।</p>
+
+            <p>২. <strong><span lang="ar" dir="rtl">الإسناد</span> (ইসনাদ):</strong> এর দুটি অর্থ রয়েছে—প্রথমত, হাদিসটিকে এর বক্তা বা মূল উৎস পর্যন্ত সনদসহ সম্পৃক্ত করা (<span lang="ar" dir="rtl">رفع الحديث إلى قائله</span>)। দ্বিতীয়ত, হাদিসের মতন পর্যন্ত পৌঁছানোর বর্ণনাকারীদের ধারাবাহিক পরম্পরা (<span lang="ar" dir="rtl">سلسلة الرجال الموصلة إلى المتن</span>)—যে অর্থে এটি 'সনদ'-এর সমার্থক।</p>
+
+            <p>৩. <strong><span lang="ar" dir="rtl">المتن</span> (মতন):</strong> সনদের ধারাবাহিকতা যেখানে এসে শেষ হয় অর্থাৎ রাসুলুল্লাহ (<span lang="ar" dir="rtl">صلى الله عليه وسلم</span>) (বা সাহাবি ও তাবিয়ি)-এর মূল বাণী, কর্ম বা মৌনসম্মতিমূলক বক্তব্যকে <span lang="ar" dir="rtl">المتن</span> বলে।</p>
+
+            <p>৪. <strong><span lang="ar" dir="rtl">الحديث</span> (হাদিস):</strong> আভিধানিক অর্থে <span lang="ar" dir="rtl">الحديث</span> অর্থ নতুন বা সংবাদ। পারিভাষিক অর্থে, রাসুলুল্লাহ (<span lang="ar" dir="rtl">صلى الله عليه وسلم</span>)-এর প্রতি সম্পৃক্ত বাণী (<span lang="ar" dir="rtl">قول</span>), কর্ম (<span lang="ar" dir="rtl">فعل</span>), মৌনসম্মতি (<span lang="ar" dir="rtl">تقرير</span>) এবং তাঁর সৃষ্টিগত বা চরিত্রগত গুণাবলিকে (<span lang="ar" dir="rtl">صفة خلقية أو خلقية</span>) <span lang="ar" dir="rtl">الحديث</span> বলে। (অনেক মুহাদ্দিসের মতে সাহাবি ও তাবিয়িদের বাণী ও কর্মও এর অন্তর্ভুক্ত)।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন C: كم قسما للخبر المردود الذي سببه السقط في الإسناد؟ وما هي؟</h2>
+        <div class="answer">
+            <p>সনদ থেকে বর্ণনাকারী বিলুপ্ত বা বাদ পড়ার (<span lang="ar" dir="rtl">السقط في الإسناد</span>) কারণে যে হাদিস মারদুদ (বর্জনীয়) হয়, তা সনদে বিচ্ছিন্নতা প্রকাশ্য (<span lang="ar" dir="rtl">ظاهر</span>) নাকি অপ্রকাশ্য (<span lang="ar" dir="rtl">خفي</span>)—এই বিবেচনায় প্রধানত দুই ভাগে বিভক্ত, যার অধীনে সর্বমোট ছয়টি (৬টি) প্রকার রয়েছে। নিচে সেগুলো উল্লেখ করা হলো:</p>
+
+            <p><strong>প্রথম প্রকার: সনদে প্রকাশ্য বিচ্ছিন্নতা (<span lang="ar" dir="rtl">السقط الظاهر</span>), যা চার প্রকার:</strong><br>
+            ১. <strong><span lang="ar" dir="rtl">المعلق</span> (মুআল্লাক):</strong> যে হাদিসের সনদের শুরু থেকে (গ্রন্থকারের দিক থেকে) এক বা একাধিক রাবি ধারাবাহিকভাবে বিলুপ্ত করা হয়েছে, এমনকি কখনো সম্পূর্ণ সনদই বিলুপ্ত করে সরাসরি রাসুল (<span lang="ar" dir="rtl">صلى الله عليه وسلم</span>)-এর নাম নেওয়া হয়।<br>
+            ২. <strong><span lang="ar" dir="rtl">المرسل</span> (মুরসাল):</strong> যে হাদিসের সনদের শেষ প্রান্ত থেকে (তাবিয়ির পরবর্তী স্তর থেকে) সাহাবির নাম বাদ পড়েছে এবং তাবিয়ি সরাসরি রাসুলুল্লাহ (<span lang="ar" dir="rtl">صلى الله عليه وسلم</span>) থেকে বর্ণনা করেছেন।<br>
+            ৩. <strong><span lang="ar" dir="rtl">المعضل</span> (মুদাল):</strong> যে হাদিসের সনদের মাঝখান থেকে পরপর দুজন বা ততোধিক রাবি বিলুপ্ত হয়েছে।<br>
+            ৪. <strong><span lang="ar" dir="rtl">المنقطع</span> (মুনকাতি):</strong> যে হাদিসের সনদের মাঝখান থেকে একজন রাবি বিলুপ্ত হয়েছে অথবা একাধিক স্থানে বিচ্ছিন্নভাবে (পরপর নয়) রাবি বাদ পড়েছে।</p>
+
+            <p><strong>দ্বিতীয় প্রকার: সনদে অপ্রকাশ্য বিচ্ছিন্নতা (<span lang="ar" dir="rtl">السقط الخفي</span>), যা দুই প্রকার:</strong><br>
+            ৫. <strong><span lang="ar" dir="rtl">المدلس</span> (মুদাল্লাস):</strong> রাবি তাঁর সমসাময়িক ও সাক্ষাৎপ্রাপ্ত শায়খ থেকে সরাসরি না শোনা হাদিসকে এমন অস্পষ্ট শব্দে (যেমন: <span lang="ar" dir="rtl">عن</span> বা <span lang="ar" dir="rtl">قال</span>) বর্ণনা করা, যাতে মনে হয় তিনি সরাসরি শুনেছেন।<br>
+            ৬. <strong><span lang="ar" dir="rtl">المرسل الخفي</span> (মুরসালে খফি):</strong> রাবি তাঁর সমসাময়িক কোনো শায়খ থেকে হাদিস বর্ণনা করা, যাঁর সাথে তাঁর কখনো সাক্ষাৎ হয়নি (বা সাক্ষাৎ হলেও হাদিস শোনেননি), এমন শব্দে যা সরাসরি শোনার ভ্রম সৃষ্টি করে।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন D: كم سببا للطعن باعتبار العدالة والضبط ؟ وما هي؟ أوضح خمسة منها على نهج الشارح العلامة.</h2>
+        <div class="answer">
+            <p>আদালত (ন্যায়পরায়ণতা) ও জবত (স্মৃতিশক্তি)-এর বিবেচনায় রাবির ওপর আপত্তি বা সমালোচনা (<span lang="ar" dir="rtl">الطعن</span>)-এর কারণ সর্বমোট দশটি (১০টি)। এর মধ্যে পাঁচটি কারণ আদালতের সাথে এবং পাঁচটি কারণ জবতের সাথে সম্পৃক্ত।</p>
+
+            <p><strong>দশটি কারণের তালিকা:</strong><br>
+            * আদালতের সাথে সম্পৃক্ত ৫টি কারণ: (১) <span lang="ar" dir="rtl">كذب الراوي</span> (হাদিসে মিথ্যাচার), (২) <span lang="ar" dir="rtl">التهمة بالكذب</span> (মিথ্যাচারের অভিযোগ), (৩) <span lang="ar" dir="rtl">الفسق</span> (পাপাচার), (৪) <span lang="ar" dir="rtl">البدعة</span> (বিদআত), (৫) <span lang="ar" dir="rtl">الجهالة</span> (রাবির অজ্ঞতা বা অপরিচিতি)।<br>
+            * জবতের সাথে সম্পৃক্ত ৫টি কারণ: (৬) <span lang="ar" dir="rtl">فحش الغلط</span> (অতিরিক্ত ভুল করা), (৭) <span lang="ar" dir="rtl">سوء الحفظ</span> (স্মৃতিশক্তির দুর্বলতা), (৮) <span lang="ar" dir="rtl">الغفلة</span> (অমনোযোগিতা), (৯) <span lang="ar" dir="rtl">كثرة الأوهام</span> (অধিক ভ্রম বা কল্পনাপ্রবণতা), (১০) <span lang="ar" dir="rtl">مخالفة الثقات</span> (নির্ভরযোগ্য রাবিদের বিরোধিতা করা)।</p>
+
+            <p><strong>ব্যাখ্যাকার আল্লামা ইবনে হাজার (<span lang="ar" dir="rtl">رحمه الله</span>)-এর পদ্ধতি অনুযায়ী পাঁচটি কারণের স্পষ্ট ব্যাখ্যা:</strong></p>
+
+            <p>১. <strong><span lang="ar" dir="rtl">كذب الراوي</span> (হাদিসে মিথ্যাচার):</strong> রাবি ইচ্ছাকৃতভাবে রাসুলুল্লাহ (<span lang="ar" dir="rtl">صلى الله عليه وسلم</span>)-এর নামে এমন কথা বানিয়ে বর্ণনা করা, যা তিনি বলেননি। এ ধরনের রাবির বর্ণিত হাদিসকে <span lang="ar" dir="rtl">"الموضوع"</span> (মাওজু বা বানোয়াট) বলা হয় এবং তা সর্বসম্মতিক্রমে বর্জনীয়।</p>
+
+            <p>২. <strong><span lang="ar" dir="rtl">التهمة بالكذب</span> (মিথ্যাচারের অভিযোগ):</strong> রাবি রাসুল (<span lang="ar" dir="rtl">صلى الله عليه وسلم</span>)-এর নামে মিথ্যা বলেছেন বলে প্রমাণিত না হলেও সাধারণ কথাবার্তায় মিথ্যা বলার কারণে তার প্রতি হাদিসে মিথ্যা বলার সন্দেহ সৃষ্টি হওয়া, অথবা হাদিসটি কেবল তার একক সূত্রে বর্ণিত হওয়া যা শরয়ি মূলনীতির বিরোধী। এ ধরনের রাবির হাদিসকে <span lang="ar" dir="rtl">"المتروك"</span> (মাতরুক) বলা হয়।</p>
+
+            <p>৩. <strong><span lang="ar" dir="rtl">فحش الغلط</span> (অতিরিক্ত ভুল করা):</strong> রাবির সঠিক বর্ণনার চেয়ে ভুল বর্ণনার পরিমাণ অনেক বেশি হওয়া, অর্থাৎ তার স্মৃতিশক্তি এতটাই ত্রুটিপূর্ণ যে অধিকাংশ ক্ষেত্রেই সে ভুল করে। এ ধরনের রাবির হাদিসকেও <span lang="ar" dir="rtl">"المنكر"</span> (মুনকার) বা <span lang="ar" dir="rtl">"المتروك"</span> গণ্য করা হয়।</p>
+
+            <p>৪. <strong><span lang="ar" dir="rtl">كثرة الأوهام</span> (অধিক ভ্রম বা কল্পনাপ্রবণতা):</strong> রাবি অসাবধানতাবশত মুরসাল হাদিসকে মুত্তাসিল, মওকুফকে মারফু অথবা এক সনদকে অন্য সনদের সাথে মিলিয়ে ফেলা। সূক্ষ্ম গবেষণার মাধ্যমে তার এই ভ্রম ধরা পড়লে সেই হাদিসকে <span lang="ar" dir="rtl">"المعلل"</span> (মুআল্লাল) বলা হয়।</p>
+
+            <p>৫. <strong><span lang="ar" dir="rtl">مخالفة الثقات</span> (নির্ভরযোগ্য রাবিদের বিরোধিতা করা):</strong> রাবি সনদ বা মতনে তার চেয়ে অধিক নির্ভরযোগ্য রাবিদের বিপরীত বর্ণনা দেওয়া। এটি পাঁচভাবে হতে পারে: সনদ পরিবর্তন করলে <span lang="ar" dir="rtl">"المدرج في الإسناد"</span>, মতনে অন্যের কথা ঢুকিয়ে দিলে <span lang="ar" dir="rtl">"المدرج في المتن"</span>, সনদ বা মতনের শব্দ আগপিছ করলে <span lang="ar" dir="rtl">"المقلوب"</span>, মাঝখানে রাবি বৃদ্ধি করলে <span lang="ar" dir="rtl">"المزيد في متصل الأسانيد"</span> এবং শব্দ বা হরকত পরিবর্তন করলে <span lang="ar" dir="rtl">"المصحف"</span> বা <span lang="ar" dir="rtl">"المحرف"</span> হয়।</p>
+        </div>
+    </article>
+</section>
+        
+     
+
+
+
+        <!-- নিচের নেভিগেশন -->
+        <footer class="bottom-pagination">
+
+            <button class="nav-btn"
+                    id="prev-btn"
+                    type="button"
+                    onclick="prevPage()"
+                    disabled>« Previous</button>
+
+            <span class="page-status"
+                  id="page-status"
+                  aria-live="polite">পৃষ্ঠা ১ / ৫</span>
+
+            <button class="nav-btn"
+                    id="next-btn"
+                    type="button"
+                    onclick="nextPage()">Next »</button>
+
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        let currentPage = 1;
+        let currentScale = 1;
+
+        const totalPages = 5;
+        const minScale = 0.7;
+        const maxScale = 1.6;
+
+        const banglaNumbers = ["০", "১", "২", "৩", "৪", "৫"];
+        const root = document.documentElement;
+
+        /* পৃষ্ঠা পরিবর্তন */
+        function updatePaginationUI() {
+            document.querySelectorAll(".question-group").forEach(
+                function (page) {
+                    page.classList.remove("active-page");
+                }
+            );
+
+            const activePage = document.getElementById(
+                "page-" + currentPage
+            );
+
+            if (activePage) {
+                activePage.classList.add("active-page");
+            }
+
+            document.querySelectorAll(".page-number-btn").forEach(
+                function (button) {
+                    const pageNumber = Number(button.dataset.page);
+                    const isActive = pageNumber === currentPage;
+
+                    button.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        button.setAttribute("aria-current", "page");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                }
+            );
+
+            document.getElementById("prev-btn").disabled =
+                currentPage === 1;
+
+            document.getElementById("next-btn").disabled =
+                currentPage === totalPages;
+
+            document.getElementById("page-status").textContent =
+                "পৃষ্ঠা " + banglaNumbers[currentPage] +
+                " / " + banglaNumbers[totalPages];
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* নির্দিষ্ট পৃষ্ঠা */
+        function goToPage(page) {
+            if (
+                Number.isInteger(page) &&
+                page >= 1 &&
+                page <= totalPages
+            ) {
+                currentPage = page;
+                updatePaginationUI();
+            }
+        }
+
+        /* পরবর্তী পৃষ্ঠা */
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        /* পূর্ববর্তী পৃষ্ঠা */
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        /* ফন্ট ছোট-বড় */
+        function changeFontSize(delta) {
+            const newScale = Math.round(
+                (currentScale + delta) * 10
+            ) / 10;
+
+            if (newScale >= minScale && newScale <= maxScale) {
+                currentScale = newScale;
+
+                root.style.setProperty(
+                    "--font-scale",
+                    currentScale
+                );
+            }
+        }
+
+        /* ফন্টের মূল আকার */
+        function resetFontSize() {
+            currentScale = 1;
+
+            root.style.setProperty(
+                "--font-scale",
+                currentScale
+            );
+        }
+
+        /* কিবোর্ড দিয়ে পৃষ্ঠা পরিবর্তন */
+        document.addEventListener("keydown", function (event) {
+            const target = event.target;
+
+            if (
+                target instanceof HTMLElement &&
+                (
+                    target.isContentEditable ||
+                    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"]
+                        .includes(target.tagName)
+                )
+            ) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                nextPage();
+            } else if (event.key === "ArrowLeft") {
+                prevPage();
+            }
+        });
+
+        /* প্রথম পৃষ্ঠা চালু */
+        updatePaginationUI();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteNest — কওমি ও আলিয়া ডিজিটাল শিক্ষাগার</title>
+    <meta name="description" content="NoteNest — কওমি ও আলিয়া মাদ্রাসার শিক্ষার্থীদের জন্য একটি গোছানো ও আধুনিক ডিজিটাল শিক্ষাগার।">
+    <meta name="theme-color" content="#0B2E22">
+
+    <!-- Favicon & App Icons (icons/ ফোল্ডারে ফাইল রেখে লিংক করুন) -->
+    <link rel="icon" href="icons/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <!-- Open Graph Image (images/ ফোল্ডারে শেয়ার ছবি রাখুন) -->
+    <meta property="og:title" content="NoteNest — কওমি ও আলিয়া ডিজিটাল শিক্ষাগার">
+    <meta property="og:image" content="images/preview.jpg">
+
+    <!-- Google Fonts: Arabic & English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Kalpurush Bengali Font -->
+    <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fast Gaming-Style Preloader with Percentage -->
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-rings">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <span class="loader-percent" id="loaderPercent">0%</span>
+        </div>
+        <div class="loader-brand">Note<span>Nest</span></div>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar" id="loaderBar"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-badge">N</span>
+                <span>NoteNest</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+    <a href="index.html" class="active en-link">Home</a>
+    <a href="qawmi/index.html" class="en-link">Qawmi</a>
+    <a href="alia/index.html" class="en-link">Alia</a>
+    <a href="docs/index.html" class="en-link">PDF Library</a>
+    <a href="about/index.html" class="en-link">About</a>
+    <a href="contact/index.html" class="en-link">Contact</a>
+</nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="থিম পরিবর্তন করুন" title="থিম পরিবর্তন">☾</button>
+                <button class="icon-btn" id="menuToggle" aria-label="মেনু খুলুন">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <p class="bismillah reveal" style="--delay: 0.15s;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+                <!-- Dua Right at the Top -->
+                <div class="top-dua-box reveal" style="--delay: 0.38s;">
+                    <p class="top-dua-arabic">رَبِّ زِدْنِي عِلْمًا</p>
+                    <p class="top-dua-text">হে আমার প্রতিপালক! আমার জ্ঞান বৃদ্ধি করে দিন। (সূরা ত্বাহা: ১১৪)</p>
+                </div>
+
+                <h1 class="hero-title reveal" style="--delay: 0.62s;">NoteNest</h1>
+                <p class="hero-tagline reveal" style="--delay: 0.86s;">
+                    কওমি ও আলিয়া মাদ্রাসার শিক্ষার্থীদের জন্য এক ছাদের নিচে সকল কিতাব, বিষয়ভিত্তিক নোট ও প্রয়োজনীয় পিডিএফের আধুনিক ও গোছানো ডিজিটাল শিক্ষাগার।
+                </p>
+
+                <!-- Stylish Bangladesh Live Clock -->
+                <div class="clock-card reveal" style="--delay: 1.1s;">
+                    <div class="clock-time" id="clockTime">--:--:--</div>
+                    <div class="clock-date" id="clockDate">তারিখ লোড হচ্ছে...</div>
+                </div>
+
+                <!-- Search Bar -->
+                <form class="search-wrapper reveal" style="--delay: 1.35s;" id="searchForm">
+                    <input type="search" id="searchInput" placeholder="কিতাব, বিষয় বা নোটের নাম লিখুন...">
+                    <button type="submit" class="search-btn">খুঁজুন</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Categories / Hero Cards Section -->
+        <section class="section" id="departments">
+            <div class="container">
+                <div class="section-head reveal" style="--delay: 1.55s;">
+                    <h2>শিক্ষার বিভাগসমূহ</h2>
+                    <p>আপনার প্রয়োজনীয় বিভাগটি নির্বাচন করুন এবং পড়াশোনা শুরু করুন</p>
+                </div>
+
+                <!-- Dynamic Cards Container (Rendered via script.js) -->
+                <div class="cards-grid" id="cardsGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <p>© <span id="year">2026</span> <strong>NoteNest</strong> — All rights reserved</p>
+        <div class="footer-links">
+            <a href="qawmi/index.html">Qawmi</a>
+            <a href="alia/index.html">Alia</a>
+            <a href="docs/index.html">PDF Library</a>
+            <a href="about/index.html">About</a>
+            <a href="contact/index.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

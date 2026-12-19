@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>شرح العقائد النسفية — 1430 H Question Paper</title>
+
+<style>
+/* =========================
+   BASIC RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Kalpurush", "Noto Sans Bengali", "SolaimanLipi", sans-serif;
+    font-size: 25px;
+    line-height: 1.9;
+    background: #f7f8fa;
+    color: #20242a;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 5%;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #e2e5e9;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    backdrop-filter: blur(12px);
+}
+
+.top-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #263238;
+}
+
+.pdf-btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #1565c0, #512da8);
+    box-shadow: 0 5px 16px rgba(63,81,181,.25);
+    transition: .3s ease;
+}
+
+.pdf-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(63,81,181,.35);
+}
+
+/* =========================
+   MAIN BOOK
+========================= */
+.book {
+    width: min(1200px, 94%);
+    margin: 35px auto 60px;
+}
+
+/* =========================
+   COVER
+========================= */
+.cover {
+    background: white;
+    border-radius: 22px;
+    padding: 65px 30px;
+    text-align: center;
+    border: 1px solid #e4e7eb;
+    box-shadow: 0 12px 40px rgba(0,0,0,.07);
+    margin-bottom: 35px;
+}
+
+.cover-arabic {
+    direction: rtl;
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    font-size: clamp(34px, 6vw, 58px);
+    font-weight: bold;
+    color: #263238;
+    margin-bottom: 15px;
+}
+
+.cover h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    color: #1565c0;
+    margin-bottom: 8px;
+}
+
+.cover h2 {
+    font-size: clamp(21px, 3vw, 30px);
+    color: #546e7a;
+    font-weight: normal;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 7px 20px;
+    border-radius: 30px;
+    font-size: 19px;
+    background: #e8eaf6;
+    color: #3949ab;
+}
+
+/* =========================
+   QUESTION
+========================= */
+.question {
+    background: white;
+    margin-bottom: 35px;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #e1e5e9;
+    box-shadow: 0 8px 28px rgba(0,0,0,.055);
+    overflow: hidden;
+}
+
+.question-header {
+    position: relative;
+    margin: -35px -35px 30px;
+    padding: 17px 28px;
+    background: linear-gradient(135deg, #263238, #455a64);
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.question-header::before {
+    content: "📖 ";
+}
+
+/* =========================
+   ARABIC TEXT
+========================= */
+.arabic {
+    direction: rtl;
+    text-align: right;
+    font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+    line-height: 2.1;
+}
+
+.quoted-arabic {
+    direction: rtl;
+    text-align: center;
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    font-size: 27px;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-right: 5px solid #5c6bc0;
+    padding: 20px;
+    margin: 15px 0 28px;
+    border-radius: 12px;
+}
+
+/* =========================
+   SUB QUESTION
+========================= */
+.sub-question {
+    margin-top: 30px;
+}
+
+.sub-question-title {
+    color: #3949ab;
+    font-size: 26px;
+    font-weight: bold;
+    padding-bottom: 7px;
+    margin-bottom: 13px;
+    border-bottom: 2px solid #e8eaf6;
+}
+
+.answer {
+    margin-bottom: 22px;
+}
+
+.answer::before {
+    content: "উত্তর:";
+    display: block;
+    font-weight: bold;
+    color: #00897b;
+    margin-bottom: 4px;
+}
+
+.answer p {
+    margin-bottom: 14px;
+}
+
+/* =========================
+   IMPORTANT HIGHLIGHT
+========================= */
+.highlight {
+    background: #fff8e1;
+    border-left: 5px solid #ffb300;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.evidence {
+    background: #eef7ff;
+    border-left: 5px solid #1976d2;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.conclusion {
+    background: #edf8f3;
+    border-left: 5px solid #00897b;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* =========================
+   LIST
+========================= */
+ol,
+ul {
+    margin: 10px 0 18px 35px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #607d8b;
+    font-size: 18px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+}
+
+.reveal.left {
+    transform: translateX(-50px);
+}
+
+.reveal.right {
+    transform: translateX(50px);
+}
+
+.reveal.zoom {
+    transform: scale(.94);
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    body {
+        font-size: 22px;
+        line-height: 1.8;
+    }
+
+    .topbar {
+        padding: 10px 3%;
+    }
+
+    .top-title {
+        font-size: 17px;
+    }
+
+    .pdf-btn {
+        font-size: 16px;
+        padding: 8px 13px;
+    }
+
+    .book {
+        width: 96%;
+        margin-top: 20px;
+    }
+
+    .cover {
+        padding: 45px 18px;
+        border-radius: 16px;
+    }
+
+    .question {
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    .question-header {
+        margin: -22px -18px 22px;
+        padding: 14px 18px;
+        font-size: 24px;
+    }
+
+    .sub-question-title {
+        font-size: 23px;
+    }
+
+    .quoted-arabic {
+        font-size: 24px;
+        padding: 15px;
+    }
+
+    .arabic {
+        font-size: 23px;
+    }
+
+    ol,
+    ul {
+        margin-left: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 21px;
+    }
+
+    .top-title {
+        display: none;
+    }
+
+    .topbar {
+        justify-content: flex-end;
+    }
+
+    .question {
+        padding: 18px 14px;
+    }
+
+    .question-header {
+        margin: -18px -14px 18px;
+        font-size: 22px;
+    }
+
+    .quoted-arabic {
+        font-size: 22px;
+    }
+
+    .arabic {
+        font-size: 21px;
+    }
+
+    .answer::before {
+        font-size: 21px;
+    }
+}
+
+/* =========================
+   PRINT / PDF
+========================= */
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white !important;
+        font-size: 16pt;
+        line-height: 1.75;
+        color: #000;
+    }
+
+    .topbar {
+        display: none !important;
+    }
+
+    .book {
+        width: 100%;
+        margin: 0;
+    }
+
+    .cover,
+    .question {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+    }
+
+    .cover {
+        min-height: 240mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        page-break-after: always;
+    }
+
+    .question {
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .question-header {
+        margin: 0 0 20px;
+        color: #000;
+        background: #eee !important;
+        border-bottom: 2px solid #000;
+    }
+
+    .reveal,
+    .reveal.left,
+    .reveal.right,
+    .reveal.zoom {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .highlight,
+    .evidence,
+    .conclusion {
+        break-inside: avoid;
+    }
+
+    .sub-question {
+        break-inside: auto;
+    }
+
+    .footer {
+        font-size: 11pt;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     TOP BAR
+========================= -->
+<header class="topbar">
+    <div class="top-title">شرح العقائد النسفية — 1430 H</div>
+
+    <button class="pdf-btn" onclick="downloadPDF()">
+        ⬇ Download PDF
+    </button>
+</header>
+
+
+<main class="book">
+
+<!-- =========================
+     COVER
+========================= -->
+<section class="cover reveal zoom">
+
+    <div class="cover-arabic">
+        شرح العقائد النسفية
+    </div>
+
+    <h1>শরহুল আকাইদ আন-নাসাফিয়্যাহ</h1>
+
+    <h2>1430 H Question Paper</h2>
+
+    <span class="badge">প্রশ্নোত্তর সমাধান</span>
+
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–১
+========================================================= -->
+<section class="question reveal">
+
+    <div class="question-header">
+        প্রশ্ন–১
+    </div>
+
+    <div class="quoted-arabic">
+        قوله:
+        <br>
+        "فإن مبنى علم الشرائع والأحكام وأساس قواعد عقائد الإسلام هو علم التوحيد والصفات الموسوم بالكلام المنجي عن غياهب الشكوك وظلمات الأوهام، وإن المختصر المسمى بالعقائد للإمام الهمام قدوة علماء الإسلام نجم الملة والدين عمر النسفي أعلى الله درجته في دار السلام يشمل من هذا الفن على غرر الفرائد ودرر الفوائد"
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">(A) ترجم العبارة المذكورة.</div>
+
+        <div class="answer">
+
+            <p>
+                শরিয়তের বিধি-বিধান এবং ইসলামের আকীদার মূলনীতি যে বিদ্যার ওপর প্রতিষ্ঠিত,
+                তা হলো তাওহীদ ও সিফাতের জ্ঞান। এই বিদ্যাকে علم الكلام (ইলমুল কালাম)
+                বলা হয়। এটি সন্দেহের গভীর অন্ধকার এবং ভ্রান্ত ধারণার অন্ধকার থেকে মানুষকে মুক্তি দেয়।
+            </p>
+
+            <p>
+                ইমাম নাজমুল মিল্লাত ওয়াদ্দীন উমর আন-নাসাফী (رحمه الله)-এর রচিত
+                সংক্ষিপ্ত গ্রন্থ "العقائد"-এর মধ্যে এই বিদ্যার মূল্যবান ও দুর্লভ বিষয়সমূহ
+                এবং গুরুত্বপূর্ণ উপকারিতা অন্তর্ভুক্ত রয়েছে।
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (B) ما المراد بعلم الشرائع والأحكام؟ وما الفرق بينهما ؟ وما المراد بعلم التوحيد والصفات؟
+        </div>
+
+        <div class="answer">
+
+            <p>
+                علم الشرائع والأحكام দ্বারা শরিয়তের এমন জ্ঞান বোঝানো হয়েছে,
+                যা মানুষের আমল ও কাজের পদ্ধতির সঙ্গে সম্পর্কিত। এর মধ্যে নামাজ,
+                রোজা, হজ, লেনদেন ইত্যাদির বিধান অন্তর্ভুক্ত।
+            </p>
+
+            <p>
+                علم الشرائع দ্বারা মূলত শরিয়ত কর্তৃক নির্ধারিত মূল বিধানসমূহ বোঝায়,
+                আর علم الأحكام দ্বারা সেই বিধানগুলোর প্রয়োগ ও জ্ঞান বোঝায়।
+                এই দুটির মধ্যে মৌলিক বৈপরীত্য নেই; বরং শরিয়তের নির্ধারিত বিধান
+                এবং তা জানা—এই দুই দৃষ্টিকোণ থেকে নামের পার্থক্য।
+            </p>
+
+            <p>
+                আর علم التوحيد والصفات দ্বারা আল্লাহ তাআলার একত্ব, সত্তা,
+                গুণাবলি এবং আকীদার মৌলিক বিষয়সমূহের জ্ঞান বোঝায়।
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (C) أوضح معنى غياهب الشكوك وظلمات الأوهام، ثم اذكر كيف ينجي الكلام منها.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                غياهب الشكوك অর্থ হলো সন্দেহের গভীর অন্ধকার।
+            </p>
+
+            <p>
+                ظلمات الأوهام অর্থ হলো ভ্রান্ত ধারণা ও কুপ্লনার অন্ধকার।
+            </p>
+
+            <div class="evidence">
+                علم الكلام যুক্তি ও কাতে দলিল-প্রমাণের মাধ্যমে সঠিক আকীদা স্পষ্ট করে
+                এবং বাতিল شبهة (সন্দেহ) ও ভ্রান্ত ধারণার অবসান ঘটায়।
+                ফলে মানুষ সন্দেহ ও ভ্রান্ত বিশ্বাস থেকে মুক্ত হয়ে সঠিক আকীদার ওপর দৃঢ় থাকে।
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (D) لمَ مست الحاجة إلى تدوين علم الكلام؟ ومتى دوّن؟ وما الفرق بين كلام المتقدمين والمتأخرين؟
+        </div>
+
+        <div class="answer">
+
+            <p>
+                সাহাবায়ে কেরাম ও তাবেঈনের যুগে আকীদা ছিল অত্যন্ত পরিষ্কার।
+                রাসূলুল্লাহ ﷺ-এর যুগের নিকটবর্তী হওয়া এবং বিদআতের উপদ্রব কম থাকায়
+                তখন علم الكلام আলাদাভাবে সংকলনের প্রয়োজন ছিল না।
+                পরবর্তীতে বিভিন্ন ফিতনা, বিদআত ও বাতিল মতবাদের
+                (যেমন: মুতাযিলা, কাদরিয়্যা ইত্যাদি) আবির্ভাব ঘটলে আকীদা সংরক্ষণ
+                ও বাতিলের জবাব দেওয়ার জন্য علم الكلام সংকলনের প্রয়োজন দেখা দেয়।
+                এটি মূলত আব্বাসী যুগে নিয়মতান্ত্রিকভাবে সংকলিত হতে শুরু করে।
+            </p>
+
+            <p><strong>পার্থক্য:</strong></p>
+
+            <ol>
+                <li>
+                    كلام المتقدمين (প্রথম যুগের কালাম শাস্ত্র):
+                    এটি ছিল সরল, সংক্ষিপ্ত, কুরআন-হাদিসভিত্তিক এবং প্রতিপক্ষের
+                    সরাসরি প্রশ্নের জবাবে সীমাবদ্ধ।
+                </li>
+
+                <li>
+                    كلام المتأخرين (পরবর্তী যুগের কালাম শাস্ত্র):
+                    এটি গ্রীক দর্শন ও যুক্তিবিদ্যার اصطلاح (পরিভাষা) সমৃদ্ধ,
+                    অধিক তাত্ত্বিক এবং বিস্তৃত যুক্তিনির্ভর।
+                </li>
+            </ol>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–২
+========================================================= -->
+<section class="question reveal">
+
+    <div class="question-header">
+        প্রশ্ন–২
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (A) ما معنى الإلهام؟ وهل هو من أسباب العلم أم لا؟ اكتب مع اختلاف العلماء مفصلا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                الإلهام অর্থ হলো আল্লাহ তাআলার পক্ষ থেকে কোনো ধারণা বা অর্থ সরাসরি
+                কোনো মানুষের অন্তরে প্রক্ষিপ্ত হওয়া।
+            </p>
+
+            <p>
+                আহলে হকের নিকট সাধারণ মানুষের ক্ষেত্রে শরয়ী বিধান বা কোনো সত্য প্রমাণের
+                বাধ্যতামূলক ও সর্বজনীন মাধ্যম (سبب عام) হিসেবে الإلهام গ্রহণযোগ্য নয়।
+                অর্থাৎ কারও অন্তরে কোনো ইলহাম হলেই তা অন্যের ওপর حجت বা দলিল হতে পারে না।
+            </p>
+
+            <p>
+                তবে ইলহামপ্রাপ্ত ব্যক্তির নিজের জন্য তা ইলমের কারণ হতে পারে কি না—
+                এ বিষয়ে মতভেদ রয়েছে:
+            </p>
+
+            <ol>
+                <li>
+                    অধিকাংশ মুতাকাল্লিমীনের মতে:
+                    এটি সর্বসাধারণের জন্য ইলমের সর্বজনীন কারণ নয়।
+                </li>
+
+                <li>
+                    সুফিয়া ও কিছু আলেমের মতে:
+                    ইলহামপ্রাপ্ত ব্যক্তি নিজে ব্যক্তিগতভাবে এর দ্বারা নিশ্চিত ইলম
+                    ও আত্মতুষ্টি লাভ করতে পারেন।
+                </li>
+            </ol>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (B) ما الفرق بين العلم والمعرفة؟ اذكر موضحا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                সাধারণ আলোচনার ভিত্তিতে العلم ও المعرفة একই অর্থে ব্যবহৃত হয়।
+                তবে পরিভাষাগতভাবে কিছু পার্থক্য রয়েছে:
+            </p>
+
+            <ol>
+                <li>
+                    العلم: কোনো বিষয়কে তার প্রকৃত অবস্থা অনুযায়ী ব্যাপকভাবে জানা।
+                    এটি সাধারণত المركبات (যৌগিক বিষয়) এবং الكليات
+                    (সামগ্রিক বিষয়)-এর ক্ষেত্রে ব্যবহৃত হয়।
+                </li>
+
+                <li>
+                    المعرفة: কোনো নির্দিষ্ট বিষয় বা বস্তুর পরিচয় চিনে নেওয়া।
+                    এটি সাধারণত البسائط (সরল বিষয়) এবং الجزئيات
+                    (নির্দিষ্ট বিষয়)-এর জ্ঞানের ক্ষেত্রে ব্যবহৃত হয়।
+                </li>
+            </ol>
+
+            <p>
+                তবে شرح العقائد النسفية-এর এই আলোচনায় العلم ও المعرفة-এর মধ্যে
+                মৌলিক পার্থক্য উদ্দেশ্য নয়; বরং দুটোকেই সমার্থক হিসেবে ধরা হয়েছে।
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (C) كم قسما للعالم؟ وما هي؟ عرف كل قسم ممثلا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                'শরহুল আকাইদ'-এর ইবারত অনুযায়ী, العالم (সৃষ্টজগত) প্রধানত দুই ভাগে বিভক্ত:
+            </p>
+
+            <ol>
+                <li>الأعيان (অস্তিত্বশীল বস্তু/সত্তা)</li>
+                <li>الأعراض (অনুষঙ্গ বা গুণাবলি)</li>
+            </ol>
+
+            <p>
+                অতঃপর الأعيان আবার দুই প্রকার:
+            </p>
+
+            <p>
+                <strong>ক. المركب (যৌগিক):</strong>
+                যাকে 'الجسم' (জিসম) বলা হয়। অর্থাৎ যা দুই বা ততোধিক অংশ দ্বারা গঠিত
+                এবং স্থান দখল করে।
+            </p>
+
+            <p>
+                উদাহরণ: মানুষ, গাছপালা, পাথর ইত্যাদি।
+            </p>
+
+            <p>
+                <strong>খ. غير المركب (একক/অযৌগিক):</strong>
+                যাকে 'الجوهر الفرد' (জাওহারে ফারদ বা পরমাণু) বলা হয়।
+                অর্থাৎ এমন মৌলিক ক্ষুদ্রতম একক যা নিজে অবস্থান করে কিন্তু তাকে
+                আর কোনো অংশে বিভক্ত করা যায় না।
+            </p>
+
+            <p>
+                আর الأعراض হলো:
+                যা নিজে স্বাধীনভাবে বিদ্যমান থাকতে পারে না; বরং জিসম বা জাওহারের ওপর
+                আশ্রয় করে বিদ্যমান থাকে।
+            </p>
+
+            <p>
+                উদাহরণ: রঙ (সাদা/কালো), স্থিতি, গতি ইত্যাদি।
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (D) "والمحدث للعالم هو الله تعالى"؛ اشرح العبارة بحيث ينكشف المرام.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                العالم অর্থ আল্লাহ তাআলা ছাড়া সমগ্র সৃষ্টজগত। এটি حادث অর্থাৎ পূর্বে
+                ছিল না, পরবর্তীতে অস্তিত্ব লাভ করেছে। কারণ العالم মূলত جسم ও عرض-এর
+                সমষ্টি, আর এগুলো পরিবর্তনশীল ও حادث।
+            </p>
+
+            <p>
+                যৌক্তিক নিয়ম হলো—প্রত্যেক حادث-এর জন্য একজন محدث (সৃষ্টিকর্তা) আবশ্যক।
+                যেহেতু জগত নিজে নিজেকে সৃষ্টি করতে পারে না এবং تسلسل (অনন্ত ধারা)
+                ও دور (চক্রাকার নির্ভরতা) অসম্ভব, তাই অবশ্যই একজন অনাদি ও
+                স্বয়ংসম্পূর্ণ সৃষ্টিকর্তা প্রয়োজন।
+            </p>
+
+            <div class="conclusion">
+                সেই المحدث হলেন الله تعالى।তিনি واجب الوجود (যার অস্তিত্ব অপরিহার্য)।
+                সুতরাং উক্ত ইবারতের উদ্দেশ্য হলো—সমগ্র জগতের সৃষ্টিকর্তা ও
+                অস্তিত্বদানকারী কেবল আল্লাহ তাআলা।
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–৩
+========================================================= -->
+<section class="question reveal">
+
+    <div class="question-header">
+        প্রশ্ন–৩
+    </div>
+
+    <div class="quoted-arabic">
+        قوله:
+        <br>
+        "والقرآن كلام الله غير مخلوق"
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (A) لم عقب القرآن بكلام الله تعالى؟ ولما أقام غير المخلوق مقام غير الحادث؟
+        </div>
+
+        <div class="answer">
+
+            <p>
+                'القرآن' শব্দের সঙ্গে 'كلام الله تعالى' যুক্ত করার কারণ হলো:
+                'কুরআন' শব্দটি কখনো মানুষের উচ্চারিত পঠিত শব্দ ও আওয়াজকেও বোঝায়,
+                যা حادث। তাই ভুল বোঝাবুঝি দূর করে আল্লাহর অনাদি গুণ উদ্দেশ্য বোঝাতে
+                'كلام الله' বলা হয়েছে।
+            </p>
+
+            <p>
+                আর 'غير الحادث'-এর স্থানে 'غير المخلوق' ব্যবহার করার কারণ:
+            </p>
+
+            <ol>
+                <li>
+                    لأن الخلاف إنما وقع في هذا اللفظ
+                    (ঐতিহাসিক বিতর্কটি মূলত 'مخلوق' শব্দটি ব্যবহার করা না-করা নিয়েই সৃষ্টি হয়েছিল)।
+                    মুতাযিলারা কুরআনকে مخلوق বলত, তাই সেই বিতর্কিত শব্দটিকে সরাসরি
+                    খণ্ডন করতেই 'غير مخلوق' বলা হয়েছে।
+                </li>
+
+                <li>
+                    'غير مخلوق' বলা দ্বারা কালামুল্লাহ যে আল্লাহর অনাদি গুণ
+                    (صفة أزلية), তা আরও স্পষ্টভাবে প্রমানিত হয়।
+                </li>
+            </ol>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (B) اذكر الاختلاف في مسألة خلق القرآن مدللا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                মাসআলায়ে 'খলকে কুরআন'-এ মূল মতভেদ দুটি:
+            </p>
+
+            <div class="highlight">
+
+                <p>
+                    <strong>১. আহলে সুন্নাত ওয়াল জামাআতের আকীদা:</strong>
+                </p>
+
+                <p class="arabic">
+                    القرآن كلام الله غير مخلوق
+                </p>
+
+                <p>
+                    (কুরআন আল্লাহর কালাম, তা মাখলুক বা সৃষ্টি নয়)।
+                </p>
+
+                <p>
+                    দলিল: আল্লাহ তাআলা বলেন:
+                    ﴿أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ﴾।
+                    এখানে সৃষ্টি (الخلق) এবং নির্দেশ বা কালামকে (الأمر) আলাদা করা হয়েছে।
+                    কালাম যদি সৃষ্টি হতো তবে তাকে আলাদা উল্লেখ করা হতো না।
+                </p>
+
+            </div>
+
+            <div class="evidence">
+
+                <p>
+                    <strong>২. মুতাযিলা ও জাহমিয়া সম্প্রদায়ের মত:</strong>
+                </p>
+
+                <p>
+                    তাদের মতে কুরআন মাখলুক ও حادث।
+                </p>
+
+                <p>
+                    আহলে সুন্নাতের জবাব:
+                    কালাম যদি মাখলুক হয়, তবে আল্লাহর সত্তা মাখলুক ধারণকারী হয়ে যাবে,
+                    যা অসম্ভব। আল্লাহর সত্তা যেমন أزلي (অনাদি), তাঁর صفات-ও অনাদি।
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (C) بين معنى الكلام والحادث لغة واصطلاحا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                <strong>الكلام-এর লোগোভি ও পরিভাষাগত অর্থ:</strong>
+            </p>
+
+            <ul>
+                <li>
+                    لغة: কথা, বাক্য বা অর্থবোধক আওয়াজ।
+                </li>
+
+                <li>
+                    اصطلاحا: এমন একটি গুণ যার মাধ্যমে নির্দেশ, নিষেধ ও সংবাদ ব্যক্ত করা হয়।
+                </li>
+            </ul>
+
+            <p>
+                <strong>حادث-এর লোগোভি ও পরিভাষাগত অর্থ:</strong>
+            </p>
+
+            <ul>
+                <li>
+                    لغة: নতুন উদ্ভূত বিষয়।
+                </li>
+
+                <li>
+                    اصطلاحا: যার অস্তিত্বের পূর্বে অনস্তিত্ব (عدم) ছিল এবং
+                    পরবর্তীতে তা অস্তিত্ব লাভ করেছে।
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–৪
+========================================================= -->
+<section class="question reveal">
+
+    <div class="question-header">
+        প্রশ্ন–৪
+    </div>
+
+    <div class="quoted-arabic">
+        قوله:
+        <br>
+        "وله صفات أزلية"
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (A) ما معنى الأزلية؟ وصفات الله تعالى الأزلية كم هي وما هي؟
+        </div>
+
+        <div class="answer">
+
+            <p>
+                الأزلية অর্থ হলো অনাদি; যার শুরুর কোনো সূচনা বা প্রথম সময় নেই।
+            </p>
+
+            <p>
+                আল্লাহ তাআলার মৌলিক অনাদি সিফাত (صفات أزلية) ৮টি:
+            </p>
+
+            <ol>
+                <li>العلم (জ্ঞান)</li>
+                <li>القدرة (ক্ষমতা)</li>
+                <li>الحياة (জীবন)</li>
+                <li>السمع (শ্রবণ)</li>
+                <li>البصر (দর্শন)</li>
+                <li>الإرادة (ইচ্ছা)</li>
+                <li>التكوين (সৃষ্টি ও রূপদান)</li>
+                <li>الكلام (কথা)</li>
+            </ol>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (B) أثبت الدعوى بالدلائل، ثم اذكر خلاف من يخالف هذا الحق مع ردهم.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                আল্লাহ তাআলার সিফাতসমূহ অনাদি হওয়ার দলিল:
+            </p>
+
+            <div class="evidence arabic">
+                ﴿وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ﴾
+                <br>
+                ﴿إِنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ﴾
+            </div>
+
+            <p>
+                বিরোধীদের মত:
+                মুতাযিলারা দাবি করে যে, আল্লাহর আলাদা কোনো অনাদি সিফাত নেই;
+                বরং তাঁর ذات (সত্তা)-ই এই সিফাতগুলোর কাজ সম্পাদন করে।
+            </p>
+
+            <div class="conclusion">
+                আহলে সুন্নাতের জবাব:
+                সিফাতকে অস্বীকার করলে আল্লাহকে عالم বা قادر বলার প্রকৃত অর্থ
+                বাতিল হয়ে যায়। সিফাত আল্লাহর সত্তার অতিরিক্ত (زائد على الذات)
+                কিন্তু তা সত্তা থেকে সম্পূর্ণ বিচ্ছিন্ন কোনো কিছু নয়।
+                তাই এগুলো অনাদি বা أزلي।
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (C) صفة الكلام ما هي؟ هل هي غير العلم والإرادة أم لا؟ بين موضحا، ثم هات بالدلائل على أن الكلام من صفات الله تعالى الأزلية.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                صفة الكلام হলো আল্লাহ তাআলার একটি অনাদি সিফাত,
+                যার মাধ্যমে আদেশ, নিষেধ ও সংবাদ প্রকাশ পায়।
+            </p>
+
+            <p>
+                এটি العلم ও الإرادة থেকে সম্পূর্ণ ভিন্ন:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>العلم থেকে ভিন্ন:</strong>
+                    কারণ মানুষ এমন কথা বলতে পারে যা মিথ্যা বা যার বাস্তবতা সে জানে না।
+                </li>
+
+                <li>
+                    <strong>الإرادة থেকে ভিন্ন:</strong>
+                    কারণ মনিব কখনো ভৃত্যকে পরীক্ষা করার জন্য এমন কাজের আদেশ দেয়,
+                    যা বাস্তবায়িত হোক তা সে মন থেকে ইচ্ছা করে না।
+                </li>
+            </ul>
+
+            <p>
+                কালামুল্লাহ অনাদি (صفة أزلية) হওয়ার দলিল:
+            </p>
+
+            <ol>
+                <li>
+                    নক্‌লী (কুরআনী) দলিল:
+                    <span class="arabic">﴿وَكَلَّمَ اللَّهُ مُوسَى تَكْلِيمًا﴾</span>।
+                </li>
+
+                <li>
+                    আক্‌লী (যৌক্তিক) দলিল:
+                    আল্লাহর কালাম যদি حادث (নতুন) হতো, তবে আল্লাহর সত্তা
+                    حادث-এর স্থান (محل للحوادث) হয়ে যেত।
+                    আর "قيام الحوادث بذات الباري تعالى محال"
+                    (আল্লাহর অনাদি সত্তায় নতুন বিষয়ের অবস্থান বা পরিবর্তন হওয়া অসম্ভব)।
+                    সুতরাং আল্লাহর কালাম অনাদি বা أزلي।
+                </li>
+            </ol>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–৫
+========================================================= -->
+<section class="question reveal">
+
+    <div class="question-header">
+        প্রশ্ন–৫
+    </div>
+
+    <div class="quoted-arabic">
+        قوله:
+        <br>
+        "المقتول ميت بأجله، والموت قائم بالميت مخلوق الله تعالى، والأجل واحد"
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (A) الموت أمر وجودي أم عدمي؟ وما الاختلاف فيه بين العلماء؟ بين مدللا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                মৃত্যুর হাকীকত নিয়ে মতভেদ রয়েছে:
+            </p>
+
+            <ol>
+                <li>
+                    একদল আলেমের মতে:
+                    الموت أمر عدمي (মৃত্যু হলো জীবনের অনুপস্থিতি মাত্র)।
+                </li>
+
+                <li>
+                    জমহুর মুতাকাল্লিমীন ও শরহুল আকাইদের দৃষ্টিভঙ্গি:
+                    الموت أمر وجودي (মৃত্যু একটি অস্তিত্বশীল সৃষ্টি,
+                    যা মৃতের সাথে কায়েম হয়)।
+                </li>
+            </ol>
+
+            <div class="evidence">
+                দলিল: আল্লাহ তাআলা বলেন:
+                <span class="arabic">﴿الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ﴾</span>।
+                যেহেতু মৃত্যুকে 'সৃষ্টি' (خلق) বলা হয়েছে, আর যা অস্তিত্বহীন (عدمي)
+                তা সৃষ্টির অন্তর্ভুক্ত হতে পারে না; তাই মৃত্যু একটি أمر وجودي।
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal right">
+
+        <div class="sub-question-title">
+            (B) ما الاختلاف في كون المقتول ميتا بأجله؟ بينه مدللا ومرجحا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                নিহত ব্যক্তি স্বীয় নির্ধারিত অজলেই মারা গেছে কি না—এ নিয়ে মতভেদ:
+            </p>
+
+            <div class="highlight">
+
+                <p>
+                    <strong>
+                        ১. আহলে সুন্নাত ওয়াল জামাআতের মত (অধিক গ্রহণযোগ্য):
+                    </strong>
+                </p>
+
+                <p class="arabic">
+                    المقتول ميت بأجله
+                </p>
+
+                <p>
+                    (নিহত ব্যক্তি তার নির্ধারিত সময়েই মারা গেছে)।
+                    মানুষের সংনির্দিষ্ট অজল একটাই।
+                </p>
+
+                <p>
+                    দলিল:
+                    <span class="arabic">
+                        ﴿فَإِذَا جَاءَ أَجَلُهُمْ لَا يَسْتَأْخِرُونَ سَاعَةً وَلَا يَسْتَقْدِمُونَ﴾
+                    </span>।
+                </p>
+
+            </div>
+
+            <div class="evidence">
+
+                <p>
+                    <strong>২. মুতাযিলাদের মত:</strong>
+                </p>
+
+                <p>
+                    হত্যাকারী নিহতের অজলকে কেটে দিয়েছে।
+                    যদি সে হত্যা না করত, তবে নিহত ব্যক্তি তার স্বাভাবিক অজল পর্যন্ত বেঁচে থাকত।
+                </p>
+
+                <p>
+                    <strong>আহলে সুন্নাতের জবাব:</strong>
+                    হত্যাকাণ্ড আল্লাহর ইলম ও নির্ধারিত অজলের বাইরে নয়।
+                    হত্যাকারী তার অবৈধ কাজের জন্য অপরাধী ও শাস্তিযোগ্য;
+                    কিন্তু মৃত্যুর নির্ধারিত সময় বা অজল একটাই।
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="sub-question reveal left">
+
+        <div class="sub-question-title">
+            (C) الرزق ما هو؟ وهل الحرام رزق أم لا؟ اكتب موضحا.
+        </div>
+
+        <div class="answer">
+
+            <p>
+                <strong>الرزق-এর সংজ্ঞা:</strong>
+            </p>
+
+            <p>
+                আল্লাহ তাআলা জীবকূলকে যা দান করেন এবং জীব তা ভোগ বা ব্যবহার করে,
+                তাকেই 'রিযিক' বলা হয়।
+            </p>
+
+            <p>
+                <strong>হারাম বস্তু রিযিক কি না:</strong>
+            </p>
+
+            <ol>
+                <li>
+                    <strong>আহলে সুন্নাত ওয়াল জামাআতের মতে:</strong>
+                    الحرام رزق (হারাম বস্তুও রিযিকের অন্তর্ভুক্ত)।
+                    কারণ রিযিক হওয়ার জন্য তা হালাল বা মালিকানাধীন হওয়া শর্ত নয়;
+                    বরং উপকৃত হওয়া ও ভক্ষণ করাই শর্ত।
+                    তবে হারাম ভক্ষণ করার কারণে বান্দা গুনাহগার হবে।
+                </li>
+
+                <li>
+                    <strong>মুতাযিলাদের মতে:</strong>
+                    الحرام ليس برزق (হারাম বস্তু রিযিক নয়)।
+                    কারণ তাদের মতে রিযিক কেবল সেটাই যা বৈধভাবে ভোগ করা যায়।
+                </li>
+            </ol>
+
+            <div class="conclusion">
+                আহলে সুন্নাতের রাজেহ বা প্রাবল্যপ্রাপ্ত মত হলো—
+                আল্লাহই সকল প্রাণীর একমাত্র রিযিকদাতা,
+                তাই হারামও রিযিকের অন্তর্ভুক্ত।
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer class="footer">
+    شرح العقائد النسفية — 1430 H Question Paper
+    <br>
+    Prepared as a Digital Study Book
+</footer>
+
+</main>
+
+
+<script>
+/* ==========================================
+   SCROLL REVEAL ANIMATION
+========================================== */
+
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.08
+    }
+);
+
+document.querySelectorAll(".reveal").forEach((element) => {
+    observer.observe(element);
+});
+
+
+/* ==========================================
+   PDF DOWNLOAD
+   Browser-এর Print → Save as PDF ব্যবহার করে
+   selectable text-সহ PDF তৈরি করা হবে।
+========================================== */
+
+function downloadPDF() {
+
+    const oldTitle = document.title;
+
+    document.title =
+        "شرح العقائد النسفية - 1430 H Question Paper";
+
+    window.print();
+
+    setTimeout(() => {
+        document.title = oldTitle;
+    }, 1000);
+}
+
+
+/* ==========================================
+   PRINT BUTTON FRIENDLY
+========================================== */
+
+window.addEventListener("beforeprint", () => {
+    document.body.classList.add("printing");
+});
+
+window.addEventListener("afterprint", () => {
+    document.body.classList.remove("printing");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "NoteNest",
+  "short_name": "NoteNest",
+  "description": "কওমি ও আলিয়া মাদ্রাসার শিক্ষার্থীদের জন্য কিতাব, নোট ও পিডিএফ লাইব্রেরি",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040908",
+  "theme_color": "#0b5d44",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

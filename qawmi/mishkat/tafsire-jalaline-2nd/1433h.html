@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d5c3a">
+    <title>ইসলামিক প্রশ্নোত্তর</title>
+
+    <!-- বাংলা ও আরবি ফন্ট -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d5c3a;
+            --primary-dark: #084229;
+            --accent: #d4af37;
+            --question: #d32f2f;
+            --answer: #000000;
+            --text-dark: #1e293b;
+            --muted: #64748b;
+            --font-scale: 1;
+
+            --page-animation: 2.2s;
+            --item-animation: 1.8s;
+            --toolbar-animation: 2s;
+            --button-transition: 0.7s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Noto Serif Bengali', serif;
+            background: linear-gradient(
+                135deg,
+                #eef5f1 0%,
+                #f7f9f8 50%,
+                #eef3f0 100%
+            );
+            background-attachment: fixed;
+            color: var(--answer);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* =========================
+           উপরের কন্ট্রোল বার
+        ========================= */
+
+        .sticky-toolbar {
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 18px;
+            padding: 10px 14px;
+
+            border: 1px solid #e5d59b;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(13, 92, 58, 0.09);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            animation: toolbarEnter var(--toolbar-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .font-control-panel,
+        .page-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .font-btn,
+        .nav-btn,
+        .page-number-btn {
+            min-height: 38px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 9px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.15);
+
+            transition:
+                background var(--button-transition) ease,
+                color var(--button-transition) ease,
+                transform var(--button-transition)
+                    cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow var(--button-transition) ease;
+        }
+
+        .font-btn:hover,
+        .nav-btn:hover:not(:disabled),
+        .page-number-btn:hover {
+            background: var(--accent);
+            color: #111111;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .page-number-btn.active {
+            background: var(--accent);
+            color: var(--primary-dark);
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        /* =========================
+           মূল কনটেইনার
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            animation: containerEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           কিতাবের পরিচিতি
+        ========================= */
+
+        .book-header {
+            text-align: center;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .book-label {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-family: 'Amiri', serif;
+            font-size: calc(30px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .book-name {
+            color: var(--text-dark);
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 700;
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .book-year {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: calc(16px * var(--font-scale));
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+        }
+
+        /* =========================
+           প্রধান শিরোনাম
+        ========================= */
+
+        .main-title {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--primary);
+            font-size: calc(27px * var(--font-scale));
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 85px;
+            height: 3px;
+            margin: 7px auto 0;
+            border-radius: 5px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--accent),
+                transparent
+            );
+        }
+
+        /* =========================
+           প্রশ্নের পৃষ্ঠা
+        ========================= */
+
+        .question-group {
+            display: none;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 22px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .question-group.active-page {
+            display: block;
+
+            animation: pageEnter var(--page-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           আরবি ইবারত
+        ========================= */
+
+        .ibarot {
+            width: 100%;
+            margin-bottom: 18px;
+            padding: 16px;
+
+            border-right: 5px solid var(--primary);
+            border-radius: 8px;
+            background: #f8faf9;
+
+            color: #0f2d24;
+            font-family: 'Amiri', serif;
+            font-size: calc(28px * var(--font-scale));
+            line-height: 1.9;
+            text-align: right;
+
+            overflow-wrap: anywhere;
+        }
+
+        .question-group.active-page .ibarot {
+            animation: arabicEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        /* =========================
+           প্রশ্ন নম্বর
+        ========================= */
+
+        .section-number {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 16px;
+
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(17px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.12);
+        }
+
+        .question-group.active-page .section-number {
+            animation: numberEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        /* =========================
+           প্রশ্ন ও উত্তর
+        ========================= */
+
+        .qa-item {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 14px 4px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .qa-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .sub-question {
+            margin: 0 0 8px;
+            color: var(--question);
+            font-size: calc(21px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .answer {
+            margin: 0;
+            color: var(--answer);
+            font-size: calc(19px * var(--font-scale));
+            line-height: 1.9;
+            text-align: justify;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* প্রশ্নগুলো একটির পর একটি ধীরে দেখা যাবে */
+
+        .question-group.active-page .qa-item:nth-of-type(1) {
+            animation: answerEnter 1.9s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(2) {
+            animation: answerEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(3) {
+            animation: answerEnter 2.1s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(4) {
+            animation: answerEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.55s both;
+        }
+
+        /* =========================
+           নিচের পৃষ্ঠা নিয়ন্ত্রণ
+        ========================= */
+
+        .bottom-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px dashed #cbd5e1;
+
+            animation: textEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .page-status {
+            color: var(--primary);
+            font-size: calc(16px * var(--font-scale));
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* =========================
+           ধীর অ্যানিমেশন
+        ========================= */
+
+        @keyframes toolbarEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes containerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes arabicEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes numberEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes answerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 5px 4px;
+                background-attachment: scroll;
+            }
+
+            .sticky-toolbar {
+                top: 3px;
+                justify-content: center;
+                gap: 8px;
+                padding: 8px 5px;
+                margin-bottom: 10px;
+                border-radius: 10px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 5px;
+            }
+
+            .font-btn,
+            .nav-btn,
+            .page-number-btn {
+                min-height: 38px;
+                padding: 6px 9px;
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 14px 9px;
+                border-radius: 10px;
+            }
+
+            .book-header {
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+            }
+
+            .book-label {
+                font-size: calc(27px * var(--font-scale));
+            }
+
+            .book-name {
+                font-size: calc(21px * var(--font-scale));
+            }
+
+            .book-year {
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .main-title {
+                margin-bottom: 17px;
+                font-size: calc(23px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 12px 8px;
+                margin-bottom: 12px;
+                border-radius: 9px;
+            }
+
+            .ibarot {
+                padding: 12px 9px;
+                margin-bottom: 14px;
+                font-size: calc(23px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .section-number {
+                padding: 5px 13px;
+                font-size: calc(15px * var(--font-scale));
+            }
+
+            .qa-item {
+                padding: 12px 2px;
+                margin-bottom: 8px;
+            }
+
+            .sub-question {
+                margin-bottom: 6px;
+                font-size: calc(18px * var(--font-scale));
+                line-height: 1.75;
+            }
+
+            .answer {
+                font-size: calc(17px * var(--font-scale));
+                line-height: 1.8;
+                text-align: start;
+            }
+
+            .bottom-pagination {
+                justify-content: space-between;
+                gap: 8px;
+                margin-top: 16px;
+                padding-top: 12px;
+            }
+
+            .page-status {
+                font-size: calc(14px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ছোট মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 360px) {
+            body {
+                padding: 3px;
+            }
+
+            .sticky-toolbar {
+                gap: 5px;
+                padding: 6px 3px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 4px;
+            }
+
+            .font-btn,
+            .page-number-btn {
+                min-height: 34px;
+                padding: 5px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+
+            .container {
+                padding: 10px 6px;
+            }
+
+            .book-name {
+                font-size: calc(19px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 10px 6px;
+            }
+
+            .bottom-pagination .nav-btn {
+                padding: 6px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ট্যাবলেট
+        ========================= */
+
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                max-width: 850px;
+                padding: 22px;
+            }
+
+            .sticky-toolbar {
+                max-width: 850px;
+            }
+
+            .question-group {
+                padding: 20px;
+            }
+        }
+
+        /* =========================
+           কম্পিউটার ও ল্যাপটপ
+        ========================= */
+
+        @media screen and (min-width: 901px) {
+            body {
+                padding: 22px;
+            }
+
+            .container {
+                max-width: 1100px;
+                padding: 30px;
+            }
+
+            .sticky-toolbar {
+                max-width: 1100px;
+                padding: 12px 18px;
+            }
+
+            .question-group {
+                padding: 26px;
+                margin-bottom: 20px;
+            }
+
+            .ibarot {
+                padding: 20px;
+                font-size: calc(30px * var(--font-scale));
+            }
+
+            .sub-question {
+                font-size: calc(22px * var(--font-scale));
+            }
+
+            .answer {
+                font-size: calc(20px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .qa-item {
+                padding: 18px 5px;
+            }
+        }
+
+        /* অ্যানিমেশন কম পছন্দ করেন এমন ব্যবহারকারীদের জন্য */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- উপরের কন্ট্রোল বার -->
+    <nav class="sticky-toolbar" aria-label="লেখা ও পৃষ্ঠা নিয়ন্ত্রণ">
+
+        <div class="font-control-panel">
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(-0.1)"
+                    title="লেখা ছোট করুন">A−</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="resetFontSize()"
+                    title="মূল আকারে ফিরুন">Reset</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(0.1)"
+                    title="লেখা বড় করুন">A+</button>
+        </div>
+
+        <div class="page-indicators" aria-label="পৃষ্ঠা নির্বাচন">
+            <button class="page-number-btn active"
+                    type="button" data-page="1"
+                    onclick="goToPage(1)">1</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="2"
+                    onclick="goToPage(2)">2</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="3"
+                    onclick="goToPage(3)">3</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="4"
+                    onclick="goToPage(4)">4</button>
+
+          
+        </div>
+    </nav>
+
+    <!-- মূল কনটেইনার -->
+    <main class="container">
+
+        <header class="book-header">
+            <div class="book-label" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <div class="book-name">
+                তাফসীরে জালালাইন ২য় খণ্ড
+            </div>
+
+            <div class="book-year">
+                হিজরি সন: 1433
+            </div>
+        </header>
+
+        <h1 class="main-title">বোর্ড পরীক্ষার প্রশ্ন+উত্তর (তানজীম বোর্ড)</h1>
+
+
+
+
+        
+        
+        
+        
+      <!-- পৃষ্ঠা ১ -->
+        <section class="question-group active-page"
+                 id="page-1" aria-label="১ নম্বর প্রশ্ন">
+
+            <div class="ibarot" dir="rtl" lang="ar">
+                إِنَّ الَّذِينَ جَاءُوا بِالإفْكِ عُصْبَةٌ مِنْكُمْ لا تَحْسَبُوهُ شَرًّا لَكُمْ بَلْ هُوَ خَيْرٌ لَكُمْ لِكُلِّ امْرِئٍ مِنْهُمْ مَا اكْتَسَبَ مِنَ الإِثْمِ وَالَّذِي تَوَلَّى كِبْرَهُ مِنْهُمْ لَهُ عَذَابٌ عَظِيمٌ
+            </div>
+
+            <div class="section-number">১ নং প্রশ্ন + উত্তর...</div>
+
+            <article class="qa-item">
+                <h2 class="sub-question">১ নং প্রশ্ন A: تَرْجِمِ الآيَةَ مَعَ ذِكْرِ قِصَّةِ الإِفْكِ؟</h2>
+                <p class="answer"><strong>অনুবাদ:</strong> "নিশ্চয়ই যারা এই অপবাদ রটিয়েছে, তারা তোমাদেরই একটি দল; একে তোমরা তোমাদের জন্য ক্ষতিকর মনে করো না, বরং এটা তোমাদের জন্য কল্যাণকর। তাদের মধ্যে প্রত্যেক ব্যক্তি তার কৃত পাপের ফল পাবে এবং তাদের মধ্যে যে এ ব্যাপারে প্রধান ভূমিকা গ্রহণ করেছে, তার জন্য রয়েছে মহাশাস্তি।"<br><br><strong>ইফকের বা অপবাদের ঘটনা (قصة الإفك):</strong><br>৫ম হিজরীতে বনী মুস্তালিক যুদ্ধ থেকে মদীনায় ফেরার পথে এক মঞ্জিলে কাফেলা যাত্রা বিরতি করে। উম্মুল মুমিনীন হযরত আয়েশা (রা.) প্রাকৃতিক প্রয়োজনে কাফেলার বাইরে যান এবং ঘটনাক্রমে তাঁর গলার হারটি হারিয়ে যায়। তিনি হার খুঁজতে গিয়ে ফিরতে দেরি করেন। এদিকে কাফেলার লোকেরা ভাবলেন তিনি উটের হাওদার ভেতরেই আছেন (কারণ তিনি ওজনে খুব হালকা ছিলেন) এবং তাঁরা উট নিয়ে রওনা হয়ে যান। হযরত আয়েশা (রা.) ফিরে এসে কাফেলা না পেয়ে সেখানেই অপেক্ষা করতে করতে ঘুমিয়ে পড়েন। সাহাবী হযরত সাফওয়ান ইবনুল মুয়াত্তাল (রা.), যাঁর দায়িত্ব ছিল কাফেলার পেছনে ফেলে যাওয়া জিনিসপত্র কুড়িয়ে নেওয়া, তিনি এসে হযরত আয়েশা (রা.)-কে চিনে ফেলেন এবং নিজের উটে চড়িয়ে মদীনায় নিয়ে আসেন। এই ঘটনাকে কেন্দ্র করে মদীনার মুনাফিক সর্দার আবদুল্লাহ ইবনে উবাই হযরত আয়েশা (রা.)-এর পবিত্র চরিত্রে মিথ্যা অপবাদ রটায়, যা মুসলমানদের ভীষণ ব্যথিত করেছিল। দীর্ঘ এক মাস পর আল্লাহ তাআলা আয়াত নাজিল করে তাঁর পবিত্রতা ঘোষণা করেন।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">১ নং প্রশ্ন B: مَا حُكْمُ الزَّانِيَةِ وَالزَّانِي؟ وَكَيْفَ يَثْبُتُ الزَّنَا؟</h2>
+                <p class="answer"><strong>১. ব্যভিচারীর হুকুম বা শাস্তি (حكم الزانية والزاني):</strong><br>অপরাধীর বৈবাহিক অবস্থাভেদে শরীয়তে ব্যভিচারের শাস্তি দুই প্রকার:<br>* অবিবাহিত হলে (البكر): ব্যভিচারী পুরুষ বা নারী অবিবাহিত হলে তাদের শাস্তি হলো ১০০ বেত্রাঘাত (جلد مائة)।<br>* বিবাহিত হলে (المحصن): অপরাধী বিবাহিত হলে হানাফি মাজহাব ও জমহুর ওলামাদের মতে তার শাস্তি হলো রজম (رجم) বা পাথর ছুড়ে মৃত্যুদণ্ড দেওয়া।<br><br><strong>২. ব্যভিচার যেভাবে প্রমাণিত হয় (كيف يثبت الزنا):</strong><br>ইসলামী শরীয়তে অত্যন্ত কঠোর নিয়মে ব্যভিচার প্রমাণিত হয়। এর দুটি পদ্ধতি রয়েছে:<br>* চারজন চাক্ষুষ সাক্ষী: এমন চারজন নির্ভরযোগ্য মুসলিম পুরুষ সাক্ষী লাগবে, যাঁরা একদম সচক্ষে অপরাধটি সংঘটিত হতে দেখেছেন।<br>* চারবার অপরাধ স্বীকার করা (الإقرار): অপরাধী নিজেই যদি সুস্থ মস্তিষ্কে আদালতের কাছে চারবার স্বীকারোক্তি দেয় যে সে ব্যভিচার করেছে।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">১ নং প্রশ্ন C: عُصْبَةٌ مِنْكُمْ مَا مَعْنَى الْعُصْبَةِ؟ وَمَنْ كَانُوا فِيهَا ؟</h2>
+                <p class="answer"><strong>১. 'উসবাহ' (العصبة) শব্দের অর্থ:</strong><br>আরবী ব্যাকরণ ও তাফসীরে জালালাইনের পরিভাষা অনুযায়ী, 'উসবাহ' বলা হয় এমন একটি শক্তিশালী সংঘ বা দলকে, যাদের সংখ্যা <strong>১০ থেকে ৪০ জনের মধ্যে</strong> হয়ে থাকে (جماعة من العشرة إلى الأربعين)। তারা ঐক্যবদ্ধ হয়ে যেকোনো কাজ বা ষড়যন্ত্রে লিপ্ত হয়।<br><br><strong>২. অপবাদ রটনাকারী দলে যারা শামিল ছিল (ومن كانوا فيها):</strong><br>হযরত আয়েশা (রা.)-এর বিরুদ্ধে অপবাদ রটানোর পেছনে মূল হোতা ও পরিকল্পনাকারী ছিল মুনাফিকরা, তবে কিছু সরলমনা মুসলমানও অসতর্কতাবশত তাদের প্রচারণায় বিভ্রান্ত হয়ে পড়েছিলেন। প্রধান ব্যক্তিদের নাম নিচে দেওয়া হলো:<br>* মুনাফিকদের মধ্যে: মুনাফিক সর্দার <strong>عبد الله بن أبي ابن سلول</strong> (আবদুল্লাহ ইবনে উবাই)। সেই এই অপবাদের প্রধান রূপকার ছিল, যার দিকে আয়াতে 'মহাশাস্তি'-এর ইশারা করা হয়েছে।<br>* মুসলমানদের মধ্যে (যাঁরা পরে তওবা করেছিলেন এবং শাস্তি পেয়েছিলেন): বিখ্যাত কবি <strong>حسان بن ثابت</strong> (হাসসান ইবনে ছাবিত), <strong>مسطح بن أثاثة</strong> (মিস্তাহ ইবনে উছাহা) এবং নারী সাহাবী <strong>حمنة بن جحش</strong> (হামনাহ বিনতে জাহশ)।</p>
+            </article>
+        </section>
+
+
+
+
+
+
+
+        <!-- পৃষ্ঠা ২ -->
+        <section class="question-group"
+                 id="page-2" aria-label="২ নম্বর প্রশ্ন">
+
+            <div class="ibarot" dir="rtl" lang="ar">
+                وَعِبَادُ الرَّحْمَنِ الَّذِينَ يَمْشُونَ عَلَى الأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا * وَالَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا * وَالَّذِينَ يَقُولُونَ رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ إِنَّ عَذَابَهَا كَانَ غَرَامًا
+            </div>
+
+            <div class="section-number">২ নং প্রশ্ন + উত্তর...</div>
+
+            <article class="qa-item">
+                <h2 class="sub-question">২ নং প্রশ্ন A: تَرْجِعِ الْآيَاتِ الْمَذْكُورَةَ فَصِيحَةً؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> উদ্দীপকে উল্লেখিত সূরা আল-ফুরক্বানের ৬৩-৬৫ নম্বর আয়াতগুলোর প্রমিত ও সাবলীল বাংলা অনুবাদ নিচে দেওয়া হলো:<br><br>"আর পরম দয়াময়ের বান্দা তারাই, যারা পৃথিবীর বুকে নম্রভাবে চলাফেরা করে এবং অজ্ঞ লোকেরা যখন তাদের সম্বোধন করে, তখন তারা বলে, সালাম। আর যারা তাদের রবের উদ্দেশ্যে সেজদাবনত হয়ে ও দাঁড়িয়ে রাত যাপন করে। এবং যারা বলে, হে আমাদের রব! আমাদের থেকে জাহান্নামের আজাব দূর করে দিন, নিশ্চয়ই এর আজাব হলো অবধারিত ও চিরস্থায়ী।"</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">২ নং প্রশ্ন B: بَيِّنُ شَأْنَ نُزُولِهَا؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> তাফসীরে জালালাইনের পটভূমি অনুযায়ী এই আয়াতগুলোর শানে নুযূল নিচে উল্লেখ করা হলো:<br><br>মক্কার কাফের ও মুশরিকরা অহংকার, আত্মগর্ব ও দাম্ভিকতায় মত্ত ছিল। তারা আল্লাহর অবাধ্যতা করত এবং রাসুলুল্লাহ ﷺ ও সাহাবীগণকে দেখলে ঠাট্টা-বিদ্রূপ ও মূর্খতাসুলভ আচরণ করত। এমনকি যখন সূরা ফুরক্বানের ৬০ নম্বর আয়াতে তাদের বলা হলো—"তোমরা পরম দয়াময় (রহমান)-কে সেজদা করো", তখন তারা অহংকারবশত বলেছিল—"রহমান আবার কে?" কাফেরদের এই ঔদ্ধত্যের বিপরীতে মুমিনদের উচ্চ নৈতিক চরিত্র ও শ্রেষ্ঠত্ব তুলে ধরার জন্য আল্লাহ তাআলা এই আয়াতগুলো অবতীর্ণ করেন। এখানে কাফেরদের দাম্ভিকতার বিপরীতে মুমিনদের নম্রতা ও উত্তম গুণাবলীর প্রশংসা করা হয়েছে।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">২ নং প্রশ্ন C: كمْ عَلامَةُ لِعِبَادِ الرَّحْمَنِ؟ حَرْرٌ مُفصَّلًا وَمُتَفَكَّرًا؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> সূরা আল-ফুরক্বানের ৬৩ নম্বর আয়াত থেকে নিয়ে সূরার শেষ পর্যন্ত গভীর চিন্তাভাবনা ও মুফাসসিরগণের বিশ্লেষণ অনুযায়ী খাঁটি ঈমানদার বা 'ইবাদুর রহমান'-এর <strong>১১টি প্রধান বৈশিষ্ট্য বা আলামত</strong> বিস্তারিতভাবে বর্ণনা করা হয়েছে। সেগুলো নিচে ক্রমানুসারে উল্লেখ করা হলো:<br><br>১. নম্রতা ও বিনয়: তারা পৃথিবীতে দম্ভ বা অহংকার ছাড়াই অত্যন্ত শান্ত, ভদ্র ও নম্রভাবে চলাফেরা করে।<br>২. সহনশীলতা ও মূর্খদের পরিহার: জাহেল বা মূর্খ লোকেরা যখন তাদের সাথে তর্কে জড়াতে চায়, তখন তারা ঝগড়া না করে শান্তির কথা (সালাম) বলে বিদায় নেয়।<br>৩. তাহাজ্জুদ ও নৈশ ইবাদত: তারা রাতের অন্ধকার কাটায় তাদের রবের সামনে সেজদা ও রুকু-কিয়ামের মাধ্যমে অর্থাৎ গভীর রাতে সালাত আদায় করে।<br>৪. জাহান্নামের ভয়: এত ইবাদত করার পরও তারা অহংকার করে না, বরং সর্বদা আল্লাহর কাছে বিনয়ের সাথে জাহান্নামের আজাব থেকে মুক্তির দোয়া করে।<br>৫. ব্যয়ে মধ্যপন্থা অবলম্বন: তারা নিজেদের ধন-সম্পদ খরচের ক্ষেত্রে অপব্যয়ও করে না, আবার কৃপণতাও করে না; বরং উভয়ের মাঝে ভারসাম্য বজায় রাখে।<br>৬. শিরকমুক্ত জীবন: তারা একমাত্র আল্লাহর ইবাদত করে এবং তাঁর সাথে অন্য কোনো উপাস্য বা দেব-দেবীকে শরিক করে না।<br>৭. অন্যায় রক্তপাত থেকে বিরত থাকা: আল্লাহ তাআলা যে প্রাণ হত্যা করা হারাম করেছেন, শরয়ী কারণ (যেমন কিসাস) ছাড়া তারা কখনো কোনো মানুষকে হত্যা করে না।<br>৮. ব্যভিচার ও অশ্লীলতা বর্জন: তারা চরম চারিত্রিক পবিত্রতা রক্ষা করে এবং ব্যভিচার বা যিনা থেকে সম্পূর্ণ দূরে থাকে।<br>৯. মিথ্যা সাক্ষ্য না দেওয়া: তারা কোনো মিথ্যা মামলা, বানোয়াট সাক্ষ্য বা কোনো পাপাচারের মজলিশে উপস্থিত হয় না।<br>১০. ফালতু ও অসার ক্রিয়াকলাপ এড়িয়ে চলা: পথে চলতে চলতে কোনো অনর্থক ও বাজে কাজের মুখোমুখি হলে তারা অত্যন্ত ভদ্রভাবে সসম্মানে তা এড়িয়ে চলে।<br>১১. আল্লাহর আয়াতের প্রতি সংবেদনশীলতা: যখন তাদের সামনে আল্লাহর বাণী বা কুরআন তিলাওয়াত করা হয়, তখন তারা অন্ধ ও বধিরদের মতো আচরণ করে না; বরং গভীর মনোযোগ দিয়ে তা শোনে এবং উপদেশ গ্রহণ করে।</p>
+            </article>
+        </section>
+
+
+
+
+
+
+
+       <!-- পৃষ্ঠা ৩ -->
+        <section class="question-group"
+                 id="page-3" aria-label="৩ নম্বর প্রশ্ন">
+
+            <div class="ibarot" dir="rtl" lang="ar">
+                إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا * لِيَغْفِرَ لَكَ اللهُ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ وَيُتِمَّ نِعْمَتَهُ عَلَيْكَ وَيَهْدِيَكَ صِرَاطًا مُسْتَقِيمًا
+            </div>
+
+            <div class="section-number">৩ নং প্রশ্ন + উত্তর...</div>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৩ নং প্রশ্ন A: فَسْرِ الْآيَتَيْنِ الْكَرِيمَتَيْنِ مَعَ بَيَانِ شَأْنِ النُّزُولِ؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> সূরা আল-ফাতহের শুরুতে অবতীর্ণ এই আয়াতদ্বয়ের শানে নুযূল ও তাফসীর নিচে উপস্থাপন করা হলো:<br><br><strong>শানে নুযূল:</strong> ৬ষ্ঠ হিজরীর জিলকদ মাসে রাসুলুল্লাহ ﷺ চৌদ্দশত সাহাবীকে সাথে নিয়ে উমরার উদ্দেশ্যে মক্কার অভিমুখে যাত্রা করেন। কিন্তু কুরাইশরা তাঁদের মক্কায় প্রবেশ করতে বাধা দেয়। দীর্ঘ আলোচনার পর 'হুদায়বিয়া' নামক স্থানে একটি চুক্তি স্বাক্ষরিত হয়, যা বাহ্যিকভাবে মুসলমানদের বিপক্ষে ছিল। সাহাবীগণ অত্যন্ত বিষণ্ণ মনে মদীনায় ফিরে যাওয়ার পথে অবতীর্ণ হয়ে আল্লাহ তাআলা এই চুক্তিকে প্রকাশ্য বিজয় বলে ঘোষণা করেন।<br><br><strong>তাফসীর:</strong><br>১. إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا: অর্থাৎ নিশ্চয়ই আমি আপনার জন্য হুদায়বিয়ার সন্ধির মাধ্যমে একটি সুস্পষ্ট বিজয়ের ফয়সালা করে দিয়েছি।<br>২. لِيَغْفِرَ لَكَ اللهُ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ: নবীগণ নিষ্পাপ (معصوم)। এখানে 'ذنب' (গুনাহ) বলতে নবীজির পূর্বের ও পরের এমন সব বিষয়কে বোঝানো হয়েছে যা উত্তম কাজের পরিপন্থী (خلاف الأولى)। এটি রাসুলুল্লাহ ﷺ-এর মর্যাদা বৃদ্ধির জন্য আল্লাহর একটি বিশেষ ঘোষণা।<br>৩. وَيُتِمَّ نِعْمَتَهُ عَلَيْكَ: এবং আল্লাহ মক্কা বিজয় ও ইসলামের প্রসারের মাধ্যমে আপনার প্রতি তাঁর দ্বীনি ও দুনিয়াবী নেয়ামত পরিপূর্ণ করবেন।<br>৪. وَيَهْدِيَكَ صِرَاطًا مُسْتَقِيمًا: এবং আপনাকে ইসলামের সত্য ও সরল পথে সর্বদা অবিচল রাখবেন।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৩ নং প্রশ্ন B: مَتَى وَقَعَ صُلْحُ الحُدَيْنِيَةِ؟ وَكَمِ الْمَسَافَةُ بَيْنَ مَكَّةَ وَالحُدَيْبِيَةِ؟ ثُمَّ حَرِّرْ شَرَائِطَ الصُّلْحِ مُفَصَّلًا?</h2>
+                <p class="answer"><strong>উত্তর:</strong> হুদায়বিয়ার সন্ধির সময়কাল, দূরত্ব এবং এর শর্তসমূহ নিচে বিস্তারিতভাবে দেওয়া হলো:<br><br><strong>সংঘটিত হওয়ার সময়:</strong> হুদায়বিয়ার সন্ধি ৬ষ্ঠ হিজরীর জিলকদ মাসে (ইংরেজি ৬২৮ খ্রিষ্টাব্দে) সংঘটিত হয়。<br><strong>মক্কা থেকে দূরত্ব:</strong> মক্কা মুকাররমা থেকে হুদায়বিয়ার দূরত্ব আনুমানিক ২২ কিলোমিটার (১৪ মাইল)।<br><br><strong>সন্ধির শর্তসমূহ (شرائط الصلح):</strong><br>* আগামী ১০ বছর উভয় পক্ষ যুদ্ধ ও রক্তপাত বন্ধ রাখবে এবং পরস্পর শান্তিতে বসবাস করবে।<br>* মুসলমানরা এই বছর উমরা না করেই মদীনায় ফিরে যাবেন।<br>* আগামী বছর তাঁরা উমরার জন্য আসতে পারবেন এবং মাত্র ৩ দিন মক্কায় অবস্থান করতে পারবেন।<br>* উমরার সময় মুসলমানরা তলোয়ার ব্যতীত অন্য কোনো অস্ত্র সাথে আনতে পারবেন না, আর তলোয়ারও খাপের ভেতরে রাখতে হবে।<br>* মক্কার কোনো ব্যক্তি (নাবালক বা নারী) যদি অভিভাবকের অনুমতি ছাড়া মদীনায় আশ্রয় নেয়, তবে তাকে মক্কায় ফেরত দিতে হবে। কিন্তু মদীনার কোনো ব্যক্তি মক্কায় আশ্রয় নিলে কুরাইশরা তাকে ফেরত দেবে না।<br>* আরবের যেকোনো গোত্র চাইলে মুসলমানদের সাথে বা কুরাইশদের সাথে চুক্তিবদ্ধ হতে পারবে।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৩ নং প্রশ্ন C: كَيْفَ سَمَّى اللهُ تَعَالَى هذا الصلح فَتْحًا مُبِينًا والظَّاهِرُ أَنَّهُ كَانَ هَزِيمَةً لِلْمُسْلِمِينَ؟ أَجِبْ مُتَفَكَّرًا؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> হুদায়বিয়ার সন্ধির শর্তগুলো বাহ্যিকভাবে মুসলমানদের জন্য অপমানজনক ও পরাজয়মূলক মনে হলেও আল্লাহ তাআলা একে দূরदर्शी হিকমতের কারণে 'ফাতহাম মুবীনা' বা সুস্পষ্ট বিজয় বলেছেন। এর কারণসমূহ নিচে বিশ্লেষণ করা হলো:<br><br>১. কুরাইশদের পক্ষ থেকে স্বীকৃতি: এই চুক্তির মাধ্যমে মক্কার কাফেররা ইসলামের রাজনৈতিক ও রাষ্ট্রীয় অস্তিত্বকে প্রথমবারের মতো আনুষ্ঠানিকভাবে স্বীকার করে নেয়।<br>২. নির্ভীক দ্বীন প্রচারের সুযোগ: যুদ্ধ বন্ধ থাকার ফলে কাফের ও মুসলমানদের মাঝে দীর্ঘদিনের সামাজিক দূরত্ব ও শত্রুতা দূর হয়। কাফেররা মুসলমানদের সাথে মন খুলে মেলামেশার সুযোগ পায় এবং ইসলামের সৌন্দর্য খুব কাছ থেকে দেখার সুযোগ লাভ করে।<br>৩. রেকর্ড সংখ্যক মানুষের ইসলাম গ্রহণ: ইসলামের ইতিহাসে হুদায়বিয়ার সন্ধি থেকে মক্কা বিজয় পর্যন্ত (মাত্র দুই বছর) যত মানুষ ইসলাম গ্রহণ করেছে, তা পূর্ববর্তী ১৯ বছরের সংখ্যার চেয়েও অনেক বেশি। হযরত খালেদ ইবনুল ওয়ালীদ ও আমর ইবনুল আসের মতো বীর যোদ্ধারা এই অন্তর্বর্তী সময়েই ইসলাম গ্রহণ করেন।<br>৪. মক্কা বিজয়ের পথ সুগম হওয়া: এই সন্ধির ফলেই পরবর্তীতে কুরাইশরা চুক্তি ভঙ্গ করলে রাসুলুল্লাহ ﷺ ১০,০০০ সাহাবীর বিশাল বাহিনী নিয়ে বিনা রক্তপাতে মক্কা বিজয় করতে সক্ষম হন। সুতরাং, হুদায়বিয়ার সন্ধিই ছিল মক্কা বিজয়ের মূল চাবিকাঠি।</p>
+            </article>
+        </section>
+
+
+
+        <!-- পৃষ্ঠা ৪ -->
+        <section class="question-group"
+                 id="page-4" aria-label="৪ নম্বর প্রশ্ন">
+
+            <div class="ibarot" dir="rtl" lang="ar">
+                قَوْلُهُ تَعَالَى: اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+            </div>
+
+            <div class="section-number">৪ নং প্রশ্ন + উত্তর...</div>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৪ নং প্রশ্ন A: ما مَعْنَى الهِدَايَةِ وَالصِّرَاطِ وَمَا الْمُرَادُ بِالصِرَاطِ الْمُسْتَقِيمِ؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> আয়াতে উল্লেখিত শব্দ ও পরিভাষাসমূহের আভিধানিক ও তাফসীরী অর্থ নিচে দেওয়া হলো:<br><br><strong>১. হেদায়াত (الهداية)-এর অর্থ:</strong> এর আভিধানিক অর্থ পথ দেখানো বা প্রদর্শন করা (الإرشاد)। তাফসীরের পরিভাষায় এর অর্থ হলো—কাঙ্ক্ষিত লক্ষ্যে পৌঁছানোর জন্য দয়া ও অনুগ্রহের সাথে কাউকে সরল পথ দেখিয়ে দেওয়া এবং সেই পথে চলার তাওফীক দান করা।<br><br><strong>২. সিরাত (الصراط)-এর অর্থ:</strong> এর আভিধানিক ও ব্যবহারিক অর্থ হলো স্পষ্ট ও প্রশস্ত রাস্তা বা পথ (الطريق الواضح)।<br><br><strong>৩. 'সিরাতুল মুস্তাকীম' (الصراط المستقيم) দ্বারা উদ্দেশ্য:</strong> তাফসীরে জালালাইনের অকাট্য বিবরণ অনুযায়ী এর দ্বারা উদ্দেশ্য হলো <strong>'إسلام' (ইসলাম দ্বীন)</strong>। অর্থাৎ এমন এক সরল-সঠিক পথ যার মধ্যে কোনো বক্রতা, জটিলতা বা সংশয় নেই, যা বান্দাকে সরাসরি আল্লাহর সন্তুষ্টি ও জান্নাতের দিকে নিয়ে যায়।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৪ নং প্রশ্ন B: الْمُؤْمِنُونَ هُمُ الْمُهْتَدُونَ، فَمَا مَعْنَى طلبهم الهدَايَةَ اذْكُرُ مُوَضِحًا؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> মুমিন ব্যক্তি অলরেডি ঈমান এনে হেদায়াত বা সঠিক পথের ওপর প্রতিষ্ঠিত থাকার পরও প্রতিদিন সালাতে "اهْدِنَا" (আমাদের হেদায়াত দিন) বলে দোয়া করার গভীর তাৎপর্য ও অর্থ নিচে স্পষ্ট করা হলো:<br><br><strong>১. দৃঢ়তা ও অবিচলতা প্রার্থনা (الثبات والدوام):</strong> এখানে হেদায়াত চাওয়ার অর্থ নতুন করে ঈমান আনা নয়; বরং যে সত্য ও সরল পথের সন্ধান আল্লাহ অলরেডি দিয়েছেন, সেই পথের ওপর যেন জীবনের শেষ মুহূর্ত পর্যন্ত দৃঢ়তা, অবিচলতা এবং স্থায়িত্ব লাভ করা যায়, সেই প্রার্থনা করা। আরবী ব্যাকরণে বর্তমান থাকা বিষয়ের ওপর নির্দেশ করলে তা স্থায়িত্ব বোঝায়।<br><br><strong>২. হেদায়াতের স্তর বৃদ্ধি (زيادة الهدى):</strong> হেদায়াত ও আল্লাহর মারেফাতের কোনো শেষ সীমানা নেই। মুমিন ব্যক্তি এই দোয়ার মাধ্যমে প্রতিদিন আল্লাহর নিকট তার ঈমানী ইলম, আমল ও তাকওয়ার স্তর আরও বৃদ্ধি করার তৌফিক কামনা করে। যেমন কুরআনে বলা হয়েছে: وَالَّذِينَ اهْتَدَوْا زَادَهُمْ هُدًى (যারা হেদায়াতপ্রাপ্ত হয়েছে, আল্লাহ তাদের হেদায়াত আরও বাড়িয়ে দেন)।</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৪ নং প্রশ্ন C: سُورَةُ الْفَاتِحَةِ مَكَّيَّةً أَمْ مَدَنِيَّةٌ؟</h2>
+                <p class="answer"><strong>উত্তর:</strong> সূরা আল-ফাতিহা মাক্কী নাকি মাদানী তা নিয়ে মুফাসসিরগণের মাঝে মতভেদ থাকলেও তাফসীরে জালালাইনের লেখক আল্লামা জালালুদ্দিন সুয়ূতী (র.)-এর নিকট রাজেহ ও গ্রহণযোগ্য মত হলো—<strong>সূরা আল-ফাতিহা একটি 'মাক্কী সূরা' (مكية)</strong>। এটি হিজরতের পূর্বে মক্কা মুকাররমায় অবতীর্ণ হয়েছে。</p>
+            </article>
+
+            <article class="qa-item">
+                <h2 class="sub-question">৪ নং প্রশ্ন D: لِمَ فَسَّرَهَا الْمُصَنِّفُ الْعَلامُ فِي تَفْسِيرِهِ مُؤَخَّرًا مَعَ أَنَّهَا فِي أَوَّلِ الْقُرْآنِ جَمْعًا؟ أَجِبْ مُتَفَكَّرًا?</h2>
+                <p class="answer"><strong>উত্তর:</strong> সংকলনের দিক থেকে সূরা আল-ফাতিহা কুরআনের প্রথমে থাকা সত্ত্বেও তাফসীরে জালালাইনের অন্যতম লেখক আল্লামা জালালুদ্দিন সুয়ূতী (র.) কেন এটি সবার শেষে তাফসীর করেছেন, তার পেছনে কিতাবটির সংকলন ইতিহাসের এক ঐতিহাসিক ও যৌক্তিক কারণ রয়েছে:<br><br><strong>১. তাফসীরে জালালাইনের লিখন ইতিহাস:</strong> এই কালজয়ী তাফসীরগ্রন্থটি একক কোনো মুসান্নিফের লেখা নয়; বরং দুই 'জালাল' বা দুজন আল্লামা মিলে এটি লিখেছেন। প্রথমে আল্লামা জালালুদ্দিন মাহাল্লী (র.) সূরা কাহাফ থেকে নিয়ে সূরা নাস পর্যন্ত (কুরআনের শেষ অর্ধেক) এবং এরপর একদম শুরুতে থাকা সূরা আল-ফাতিহার তাফসীর সম্পন্ন করে ওফাত পান।<br><br><strong>২. আল্লামা সুয়ূতী (র.)-এর দায়িত্ব গ্রহণ:</strong> আল্লামা জালালুদ্দিন মাহাল্লী (র.)-এর ওফাতের পর কিতাবটি অসমাপ্ত থেকে যায় (সূরা বাকারা থেকে সূরা বনী ইসরাঈল পর্যন্ত তাফসীর বাকি ছিল)। পরবর্তীতে তাঁরই সুযোগ্য ছাত্র আল্লামা জালালুদ্দিন সুয়ূতী (র.) হুবহু শিক্ষকের শৈলী ও সংক্ষিপ্ত ধারা বজায় রেখে বাকি থাকা প্রথমার্ধের (সূরা বাকারা থেকে সূরা বনী ইসরাঈল) তাফসীর মাত্র ৪০ দিনে সম্পন্ন করেন।<br><br><strong>৩. শেষে তাফসীর করার কারণ (مؤخراً):</strong> যেহেতু আল্লামা জালালুদ্দিন মাহাল্লী (র.) শুরুতেই সূরা আল-ফাতিহার তাফসীর লিখে গিয়েছিলেন, তাই আল্লামা সুয়ূতী (র.) যখন সূরা বাকারা থেকে তাঁর অংশের লিখন শুরু করেন, তখন তিনি সূরা ফাতিহা স্পর্শ করেননি। তিনি যখন সূরা বনী ইসরাঈল পর্যন্ত লিখে তাঁর খণ্ডটি শেষ করেন, তখন সংকলনের ধারাবাহিকতা মেলাতে গিয়ে তাঁর লিখিত অংশের শেষে শিক্ষকের লেখা সূরা ফাতিহাটিকে জুড়ে দেওয়া হয়। এই ঐতিহাসিক লিখন ও সংকলন প্রক্রিয়ার কারণেই তাফসীরে জালালাইনের মূল পাণ্ডুলিপিতে সূরা আল-ফাতিহার তাফসীরটি সবার শেষে স্থান পেয়েছে。</p>
+            </article>
+        </section>
+
+        <!-- নিচের নেভিগেশন -->
+        <footer class="bottom-pagination">
+
+            <button class="nav-btn"
+                    id="prev-btn"
+                    type="button"
+                    onclick="prevPage()"
+                    disabled>« Previous</button>
+
+            <span class="page-status"
+                  id="page-status"
+                  aria-live="polite">পৃষ্ঠা ১ / ৫</span>
+
+            <button class="nav-btn"
+                    id="next-btn"
+                    type="button"
+                    onclick="nextPage()">Next »</button>
+
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        let currentPage = 1;
+        let currentScale = 1;
+
+        const totalPages = 5;
+        const minScale = 0.7;
+        const maxScale = 1.6;
+
+        const banglaNumbers = ["০", "১", "২", "৩", "৪", "৫"];
+        const root = document.documentElement;
+
+        /* পৃষ্ঠা পরিবর্তন */
+        function updatePaginationUI() {
+            document.querySelectorAll(".question-group").forEach(
+                function (page) {
+                    page.classList.remove("active-page");
+                }
+            );
+
+            const activePage = document.getElementById(
+                "page-" + currentPage
+            );
+
+            if (activePage) {
+                activePage.classList.add("active-page");
+            }
+
+            document.querySelectorAll(".page-number-btn").forEach(
+                function (button) {
+                    const pageNumber = Number(button.dataset.page);
+                    const isActive = pageNumber === currentPage;
+
+                    button.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        button.setAttribute("aria-current", "page");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                }
+            );
+
+            document.getElementById("prev-btn").disabled =
+                currentPage === 1;
+
+            document.getElementById("next-btn").disabled =
+                currentPage === totalPages;
+
+            document.getElementById("page-status").textContent =
+                "পৃষ্ঠা " + banglaNumbers[currentPage] +
+                " / " + banglaNumbers[totalPages];
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* নির্দিষ্ট পৃষ্ঠা */
+        function goToPage(page) {
+            if (
+                Number.isInteger(page) &&
+                page >= 1 &&
+                page <= totalPages
+            ) {
+                currentPage = page;
+                updatePaginationUI();
+            }
+        }
+
+        /* পরবর্তী পৃষ্ঠা */
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        /* পূর্ববর্তী পৃষ্ঠা */
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        /* ফন্ট ছোট-বড় */
+        function changeFontSize(delta) {
+            const newScale = Math.round(
+                (currentScale + delta) * 10
+            ) / 10;
+
+            if (newScale >= minScale && newScale <= maxScale) {
+                currentScale = newScale;
+
+                root.style.setProperty(
+                    "--font-scale",
+                    currentScale
+                );
+            }
+        }
+
+        /* ফন্টের মূল আকার */
+        function resetFontSize() {
+            currentScale = 1;
+
+            root.style.setProperty(
+                "--font-scale",
+                currentScale
+            );
+        }
+
+        /* কিবোর্ড দিয়ে পৃষ্ঠা পরিবর্তন */
+        document.addEventListener("keydown", function (event) {
+            const target = event.target;
+
+            if (
+                target instanceof HTMLElement &&
+                (
+                    target.isContentEditable ||
+                    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"]
+                        .includes(target.tagName)
+                )
+            ) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                nextPage();
+            } else if (event.key === "ArrowLeft") {
+                prevPage();
+            }
+        });
+
+        /* প্রথম পৃষ্ঠা চালু */
+        updatePaginationUI();
+    </script>
+
+</body>
+</html>

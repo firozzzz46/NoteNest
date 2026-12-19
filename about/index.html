@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — NoteNest</title>
+    <meta name="description" content="NoteNest সম্পর্কে জানুন — কওমি ও আলিয়া পড়াশোনার ব্যক্তিগত খাতা ও ডিজিটাল ব্যাগ।">
+    <meta name="theme-color" content="#0B2E22">
+
+    <!-- Parent folder icons & manifest -->
+    <link rel="icon" href="../icons/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../icons/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+
+    <!-- Main CSS from root -->
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .about-wrap {
+            padding: 46px 0 64px;
+        }
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .about-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .about-hero p {
+            max-width: 740px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1.08rem;
+            line-height: 1.9;
+        }
+
+        .profile-card {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 28px;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 28px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 26px;
+        }
+
+        .profile-photo-box {
+            width: 220px;
+            height: 240px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--accent-gold);
+            background: rgba(16, 185, 129, 0.08);
+            display: grid;
+            place-items: center;
+        }
+
+        .profile-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-tag {
+            display: inline-block;
+            font-size: 0.88rem;
+            color: var(--accent-gold-soft);
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+
+        .profile-info h2 {
+            font-size: 1.55rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+            font-size: 1.04rem;
+            line-height: 1.92;
+            margin-bottom: 10px;
+        }
+
+        .about-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 26px 24px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-card h3 {
+            font-size: 1.32rem;
+            color: var(--accent-gold-soft);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            line-height: 1.9;
+        }
+
+        .warning-card {
+            margin-top: 24px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(16, 185, 129, 0.08));
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 20px;
+            padding: 24px 26px;
+        }
+
+        .warning-card h3 {
+            font-size: 1.35rem;
+            color: var(--accent-gold-soft);
+            margin-bottom: 8px;
+        }
+
+        .warning-card p {
+            color: var(--text-primary);
+            font-size: 1.04rem;
+            line-height: 1.92;
+        }
+
+        .about-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .btn-main,
+        .btn-alt {
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--accent-emerald), #0A6347);
+            color: #fff;
+        }
+
+        .btn-alt {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-main:hover,
+        .btn-alt:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-gold);
+        }
+
+        @media (max-width: 720px) {
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-photo-box {
+                margin: 0 auto;
+                width: 190px;
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">
+                <span class="logo-badge">N</span>
+                <span>NoteNest</span>
+            </a>
+
+            
+
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="থিম পরিবর্তন করুন" title="থিম পরিবর্তন">☾</button>
+                <button class="icon-btn" id="menuToggle" aria-label="মেনু খুলুন">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="about-wrap">
+        <div class="container">
+            <section class="about-hero reveal" style="--delay: 0.1s;">
+                <p class="bismillah">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+                <h1>About NoteNest</h1>
+                <p>
+                    পড়াশোনার নোট, কিতাবের সারসংক্ষেপ ও প্রয়োজনীয় ফাইল গুছিয়ে রাখার ব্যক্তিগত খাতা ও ডিজিটাল ব্যাগ।
+                </p>
+            </section>
+
+            <!-- Photo + Personal Bag Intro -->
+            <section class="profile-card reveal" style="--delay: 0.25s;">
+                <div class="profile-photo-box">
+                    <img src="FirozAbout.jpg" alt="NoteNest Profile Photo">
+                </div>
+                <div class="profile-info">
+                    <span class="profile-tag">ব্যক্তিগত খাতা ও ডিজিটাল ব্যাগ</span>
+                    <h2>কেন এই NoteNest?</h2>
+                    <p>
+                        NoteNest মূলত একটি ব্যক্তিগত খাতা ও ব্যাগের মতো করে তৈরি করা হয়েছে—যাতে পড়াশোনার সময় দরকারি নোট, ইবারতের টীকা, অনুবাদ বা পিডিএফ ফাইলগুলো এলোমেলো না হয়ে হাতের কাছেই সহজে খুঁজে পাওয়া যায়।
+                    </p>
+                    <p>
+                        পরিচিতি, আইডি বা সরাসরি যোগাযোগের বিস্তারিত তথ্য এই পাতায় না রেখে আলাদাভাবে <strong>Contact</strong> পেজের জন্য রাখা হয়েছে।
+                    </p>
+                </div>
+            </section>
+
+            <!-- Core Sections -->
+            <section class="about-sections">
+                <article class="about-card reveal" style="--delay: 0.4s;">
+                    <h3>উদ্দেশ্য ও বিভাগসমূহ</h3>
+                    <p>
+                        কওমি ও আলিয়া—উভয় ধারার পড়াশোনার সাথে যুক্ত বিষয়গুলো এক জায়গায় সাজিয়ে রাখাই এর লক্ষ্য। কওমি বিভাগে জামাতভিত্তিক কিতাবের নোট, আলিয়া বিভাগে শ্রেণিভিত্তিক পাঠ্যবই ও সহায়ক নোট এবং পিডিএফ লাইব্রেরিতে প্রয়োজনীয় ডকুমেন্টস রাখা যায়।
+                    </p>
+                </article>
+
+                <article class="about-card reveal" style="--delay: 0.55s;">
+                    <h3>ব্যবহারের ধরন ও আপডেট</h3>
+                    <p>
+                        নিজের রিভিশন, দ্রুত মনে করিয়ে দেওয়া এবং দরকারি রেফারেন্স মুহূর্তে খুলে দেখার সুবিধার জন্য এটি সাজানো। সময়ের সাথে নতুন জামাত, বিষয়, নোট ও ফাইল ধারাবাহিকভাবে যুক্ত হতে থাকবে।
+                    </p>
+                </article>
+
+                <article class="about-card reveal" style="--delay: 0.7s;">
+                    <h3>সংরক্ষণ ও নীতিমালা</h3>
+                    <p>
+                        এখানে সংরক্ষিত নোটগুলো ব্যক্তিগত পড়াশোনা ও শেখার সহায়ক হিসেবে ব্যবহৃত হয়। কোনো লেখায় ভুল বা টাইপিং ত্রুটি নজরে এলে তা সংশোধন করে নেওয়া হয় এবং মূল উৎসের মর্যাদা বজায় রাখা হয়।
+                    </p>
+                </article>
+            </section>
+
+            <!-- Mandatory Kitab & Scholar Verification Note -->
+            <section class="warning-card reveal" style="--delay: 0.85s;">
+                <h3>গুরুত্বপূর্ণ সতর্কতা — মূল কিতাবের বিকল্প নয়</h3>
+                <p>
+                    NoteNest-এর কোনো নোট, সারসংক্ষেপ বা সংকলনই কোনোভাবেই মূল কিতাবের বিকল্প নয়। ইবারত বোঝা, মাসআলা-মাসায়েল যাচাই বা বাস্তব জীবনে আমল করার ক্ষেত্রে অবশ্যই মূল কিতাব এবং সম্মানিত আলেম, উস্তাদ ও বিজ্ঞ ব্যক্তিদের কাছ থেকে ভালোভাবে যাচাই ও অনুধাবন করে নিতে হবে।
+                </p>
+            </section>
+
+            <div class="about-actions reveal" style="--delay: 1s;">
+                <a href="../index.html" class="btn-main">হোমপেজে ফিরুন</a>
+                <a href="../contact/" class="btn-alt">Contact পেজে যান</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <p>© <span id="year">2026</span> <strong>NoteNest</strong> — All rights reserved</p>
+        <div class="footer-links">
+            <a href="qawmi/index.html">Qawmi</a>
+            <a href="alia/index.html">Alia</a>
+            <a href="docs/index.html">PDF Library</a>
+            <a href="about/index.html">About</a>
+            <a href="contact/index.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        requestAnimationFrame(() => document.body.classList.add("loaded"));
+
+        const themeToggle = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem("notenest-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        if (themeToggle) {
+            themeToggle.textContent = savedTheme === "dark" ? "☾" : "☀";
+            themeToggle.addEventListener("click", () => {
+                const current = document.documentElement.getAttribute("data-theme");
+                const next = current === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                localStorage.setItem("notenest-theme", next);
+                themeToggle.textContent = next === "dark" ? "☾" : "☀";
+            });
+        }
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+        }
+
+        const yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        document.addEventListener("contextmenu", (e) => e.preventDefault());
+        document.addEventListener("copy", (e) => e.preventDefault());
+        document.addEventListener("cut", (e) => e.preventDefault());
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "x"].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

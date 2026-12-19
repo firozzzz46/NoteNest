@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>শরহুল আকাইদ আন-নাসাফিয়্যাহ — ১৪৩১ হি. প্রশ্নপত্র</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kalpurush&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Kalpurush", "Noto Sans Bengali", sans-serif;
+    font-size:25px;
+    line-height:1.9;
+    color:#222;
+    background:#f7f8fa;
+    padding:25px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:#fff;
+    padding:45px;
+    border-radius:22px;
+    box-shadow:0 8px 35px rgba(0,0,0,.08);
+}
+
+.top-bar{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:20px;
+}
+
+.pdf-btn{
+    border:none;
+    background:linear-gradient(135deg,#1769aa,#1976d2);
+    color:white;
+    padding:12px 24px;
+    border-radius:12px;
+    font-family:inherit;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(25,118,210,.25);
+    transition:.3s;
+}
+
+.pdf-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 22px rgba(25,118,210,.35);
+}
+
+.book-title{
+    text-align:center;
+    color:#123b63;
+    font-size:34px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:35px;
+    font-size:23px;
+}
+
+.question{
+    margin-top:50px;
+    padding:20px 25px;
+    border-left:7px solid #1769aa;
+    background:linear-gradient(90deg,#eef6ff,#ffffff);
+    border-radius:12px;
+    color:#123b63;
+    font-size:29px;
+    font-weight:bold;
+}
+
+.section{
+    margin-top:32px;
+}
+
+.section-title{
+    color:#8a4b08;
+    font-size:27px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.sub-title{
+    color:#1769aa;
+    font-size:26px;
+    font-weight:bold;
+    margin-top:22px;
+    margin-bottom:8px;
+}
+
+.answer{
+    margin-bottom:20px;
+}
+
+.answer-label{
+    color:#167044;
+    font-weight:bold;
+}
+
+.arabic{
+    direction:rtl;
+    unicode-bidi:embed;
+    font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic",serif;
+    font-size:28px;
+}
+
+.highlight{
+    background:#fff5c7;
+    border-left:5px solid #e3aa00;
+    padding:12px 18px;
+    border-radius:8px;
+    margin:15px 0;
+}
+
+.evidence{
+    background:#f1f8f4;
+    border-left:5px solid #218838;
+    padding:15px 20px;
+    border-radius:9px;
+    margin:15px 0;
+}
+
+.note{
+    background:#f4f1ff;
+    border-left:5px solid #7652c7;
+    padding:15px 20px;
+    border-radius:9px;
+    margin:15px 0;
+}
+
+ul{
+    margin:8px 0 15px 35px;
+}
+
+li{
+    margin-bottom:7px;
+}
+
+.divider{
+    height:2px;
+    background:linear-gradient(90deg,transparent,#b9c4d0,transparent);
+    margin:45px 0;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:800px){
+    body{
+        padding:10px;
+        font-size:22px;
+        line-height:1.8;
+    }
+
+    .container{
+        padding:25px 18px;
+        border-radius:14px;
+    }
+
+    .book-title{
+        font-size:28px;
+    }
+
+    .subtitle{
+        font-size:20px;
+    }
+
+    .question{
+        font-size:25px;
+        padding:15px 18px;
+    }
+
+    .section-title,
+    .sub-title{
+        font-size:24px;
+    }
+
+    .arabic{
+        font-size:25px;
+    }
+
+    .pdf-btn{
+        font-size:18px;
+        padding:10px 18px;
+    }
+}
+
+@media(max-width:480px){
+    body{
+        font-size:20px;
+    }
+
+    .container{
+        padding:20px 14px;
+    }
+
+    .book-title{
+        font-size:25px;
+    }
+
+    .question{
+        font-size:23px;
+    }
+
+    .section-title,
+    .sub-title{
+        font-size:22px;
+    }
+
+    .arabic{
+        font-size:23px;
+    }
+
+    ul{
+        margin-left:25px;
+    }
+}
+
+@media print{
+    @page{
+        size:A4;
+        margin:15mm;
+    }
+
+    body{
+        background:white;
+        padding:0;
+        font-size:18px;
+        line-height:1.7;
+    }
+
+    .container{
+        box-shadow:none;
+        padding:0;
+        max-width:none;
+    }
+
+    .top-bar{
+        display:none;
+    }
+
+    .question{
+        font-size:22px;
+        break-before:auto;
+    }
+
+    .section-title,
+    .sub-title{
+        break-after:avoid;
+    }
+
+    .answer,
+    .highlight,
+    .evidence,
+    .note{
+        break-inside:avoid;
+    }
+
+    .reveal{
+        opacity:1 !important;
+        transform:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <button class="pdf-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+    </div>
+
+    <h1 class="book-title reveal">
+        শরহুল আকাইদ আন-নাসাফিয়্যাহ — ১৪৩১ হি. প্রশ্নপত্র
+    </h1>
+
+    <p class="subtitle reveal">
+        প্রশ্নোত্তর সমাধান
+    </p>
+
+    <!-- প্রশ্ন ১ -->
+    <div class="question reveal">
+        প্রশ্ন–১: <span class="arabic">قوله: "حقائق الأشياء ثابتة"</span>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(A) সোফিস্তাইয়া কারা এবং তারা বিশ্বে আছে কি না?</div>
+
+        <div class="sub-title">(১) সোফিস্তাইয়া কারা?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            "সুফাস্তা" গ্রিক শব্দ। অর্থ:
+            <span class="arabic">الحكمة المموهة</span>
+            (ভ্রান্ত ও প্রতারণাপূর্ণ হিকমত)। যারা বস্তুর হাকিকত ও তার জ্ঞান অস্বীকার করে বা তাতে সন্দেহ করে, তাদের
+            <span class="arabic">سوفسطائية</span> বলে।
+        </div>
+
+        <div class="sub-title">(২) তারা বিশ্বে আছে কি না? (দলিলসহ)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            হ্যাঁ, তারা ছিল এবং তাদের মতবাদ ছিল।
+        </div>
+
+        <div class="evidence">
+            <b>দলিল:</b>
+            <ul>
+                <li>ইমাম নাসাফি (রহ.) <span class="arabic">"خلافا للسوفسطائية"</span> বলে তাদেরকে বাস্তব প্রতিপক্ষ ধরে খণ্ডন করেছেন।</li>
+                <li>ইতিহাসে গ্রিক সোফিস্ট দার্শনিকরা পরিচিত।</li>
+            </ul>
+            <b>অন্য মত:</b> কারও কারও মতে সত্যিকারভাবে এ বিশ্বাস কেউ রাখে না। যারা অস্বীকার করে, তারা জিদবশত করে।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(B) তাদের বাতিল আকিদা কী কী?</div>
+
+        <div class="sub-title">(১) প্রথম দল: <span class="arabic">عنادية</span> (ইনাদিয়া)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <span class="arabic">عناد</span> অর্থ জিদ। তারা বলে, বস্তুর কোনো বাস্তব সত্তা নেই। সবই কল্পনা ও وهم।
+        </div>
+
+        <div class="sub-title">(২) দ্বিতীয় দল: <span class="arabic">عندية</span> (ইনদিয়া)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            তারা বলে, হাকিকত বিশ্বাসের অনুগামী। যে যা বিশ্বাস করে, তার কাছে তা-ই সত্য। কেউ কোনো বস্তুকে জাওহার ভাবলে তা জাওহার, আরায ভাবলে আরায, কাদীম ভাবলে কাদীম, হাদিস ভাবলে হাদিস।
+        </div>
+
+        <div class="sub-title">(৩) তৃতীয় দল: <span class="arabic">لاأدرية</span> (লা-আদরিয়া)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            তারা সন্দেহবাদী। বলে, "আমরা জানি না যে আমরা জানি কি না।" নিজেরা সন্দেহে থাকে এবং অন্যদেরও সন্দেহে ফেলে।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(C) হাকিকত ও মাহিয়্যাতের অর্থ এবং পার্থক্য</div>
+
+        <div class="sub-title">(১) অর্থ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <span class="arabic">ما به الشيء هو هو</span> — যার দ্বারা বস্তু সে-ই বস্তু হয়। যেমন মানুষের জন্য
+            <span class="arabic">حيوان ناطق</span>।
+            <ul>
+                <li>মাহিয়্যাত: যা <span class="arabic">"ما هو؟"</span> প্রশ্নের জবাবে বলা হয়। শব্দটি <span class="arabic">ما هو</span> থেকে।</li>
+                <li>হাকিকত: <span class="arabic">حق</span> (সাব্যস্ত) থেকে। বাস্তবে সাব্যস্ত হওয়ার দিক বিবেচনায়।</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(২) পার্থক্য</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            দুটির মূল সত্তা এক। পার্থক্য কেবল বিবেচনার
+            <span class="arabic">(اعتباري)</span>।
+            <span class="arabic">"ما هو"</span> এর জবাব হওয়ার বিবেচনায় মাহিয়্যাত, আর বাহিরে সাব্যস্ত হওয়ার বিবেচনায় হাকিকত।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(D) হুকামার ইখতিলাফ, গৃহীত মত ও সোফিস্তাইয়ার খণ্ডন</div>
+
+        <div class="sub-title">(১) ইখতিলাফ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            সংক্ষিপ্ত উত্তর: বস্তুর হাকিকত সাব্যস্ত এবং তার জ্ঞান সম্ভব — এটাই আহলে হক ও আহলুস সুন্নাহর মত।
+            <ul>
+                <li>আহলে হক: হাকিকত সাব্যস্ত, জ্ঞান অর্জনযোগ্য।</li>
+                <li>সোফিস্তাইয়া: ইনাদিয়া অস্বীকার করে, ইনদিয়া বিশ্বাসের অধীন বলে, লা-আদরিয়া সন্দেহ করে।</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(২) গৃহীত মত</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আহলে হকের মতই গ্রহণযোগ্য। দলিল: জ্ঞানের তিনটি সূত্র:
+            ক) হাওয়াস (ইন্দ্রিয়), খ) খবরে সাদিক, গ) আকল। এগুলো দ্বারা হাকিকতের জ্ঞান নিশ্চিত হয়।
+        </div>
+
+        <div class="sub-title">(৩) সোফিস্তাইয়ার খণ্ডন</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <ul>
+                <li><b>ইনাদিয়া:</b> "কোনো হাকিকত নেই" দাবিটিও একটি বিষয়। এটা সত্য হলে অন্তত একটি হাকিকত সাব্যস্ত হয়ে গেল, আর মিথ্যা হলে দাবি বাতিল। তাছাড়া আগুনের পোড়ানো, ক্ষুধা-তৃষ্ণা স্বতঃসিদ্ধ।</li>
+                <li><b>ইনদিয়া:</b> বিশ্বাসও একটি হাকিকত। আর মানুষের বিশ্বাস পরস্পরবিরোধী হয়। সবই সত্য হলে বিপরীত দুটি বিষয় একসাথে সত্য হয়, যা অসম্ভব।</li>
+                <li><b>লা-আদরিয়া:</b> "জানি না" বলাতেই সন্দেহের জ্ঞান সাব্যস্ত হলো। সন্দেহ আছে কি না, তাতেও নিশ্চিত হলে জ্ঞান মানা হলো, না হলে দাবিই অর্থহীন।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- প্রশ্ন ২ -->
+    <div class="question reveal">
+        প্রশ্ন–২: <span class="arabic">قوله: "الواحد"</span>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(A) ওয়াহিদের অর্থ, মত ও তামানু'র দলিল</div>
+
+        <div class="sub-title">(১) الواحد এর অর্থ ও মত-সংখ্যা</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            তিনটি অর্থ বলা হয়:
+            <ul>
+                <li>ক) যা বিভাজ্য নয় (<span class="arabic">لا ينقسم</span>)</li>
+                <li>খ) যার কোনো শরিক নেই (<span class="arabic">لا شريك له</span>)</li>
+                <li>গ) যার কোনো সদৃশ নেই (<span class="arabic">لا نظير له</span>)</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(২) "ওয়াহিদ" দ্বারা উদ্দেশ্য কী?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আল্লাহ তাআলা <span class="arabic">الوهية</span>-তে একক, তাঁর কোনো শরিক নেই। অর্থাৎ ওয়াজিবুল উজুদ হওয়া এবং ইবাদতের একমাত্র যোগ্য হওয়ার ক্ষেত্রে তিনি এক।
+        </div>
+
+        <div class="sub-title">(৩) আয়াতসহ বুরহানে তামানু' (বিস্তারিত)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আয়াত:
+            <div class="highlight arabic">
+                "لو كان فيهما آلهة إلا الله لفسدتا"
+            </div>
+            (সূরা আম্বিয়া, ২২)। অর্থ: আসমান-জমিনে আল্লাহ ছাড়া একাধিক ইলাহ থাকলে উভয়ই ধ্বংস হয়ে যেত।
+            এখানে إلا শব্দটি غير (ব্যতীত) অর্থে সিফাত।
+        </div>
+
+        <div class="evidence">
+            <b>বুরহান:</b>
+            দুই ইলাহ ধরলে দুজনই কাদির ও মুখতার। তাই তাদের মধ্যে ইচ্ছার বিরোধ সম্ভব। ধরা যাক, একজন চায় যায়েদ নড়ুক, অন্যজন চায় স্থির থাকুক। তখন তিন সম্ভাবনা:
+            <ul>
+                <li>ক) দুজনের ইচ্ছাই পূর্ণ হলে নড়া ও স্থির একসাথে হবে। এটা <span class="arabic">اجتماع الضدين</span>, অসম্ভব।</li>
+                <li>খ) কারও ইচ্ছাই পূর্ণ না হলে দুজনই অক্ষম। অক্ষম ইলাহ হতে পারে না।</li>
+                <li>গ) একজনের ইচ্ছা পূর্ণ হলে অপরজন অক্ষম, সে ইলাহ নয়।</li>
+            </ul>
+            সুতরাং একাধিক ইলাহ অসম্ভব, ইলাহ একজনই।
+        </div>
+
+        <div class="sub-title">(৪) কিতাবের সংক্ষিপ্ত (إجمالي) রূপ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            দুই ইলাহ হলে <span class="arabic">تمانَع</span> (বিরোধ) সম্ভব। বিরোধ হলে হয় দুই বিপরীত বিষয় একসাথে হবে, নয়তো অন্তত একজন অক্ষম প্রমাণিত হবে। দুটোই বাতিল। তাই একাধিক ইলাহ বাতিল।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(B) তামানু'র তাকরিরে কয়টি ইশকাল দূর হলো?</div>
+
+        <div class="sub-title">(১) প্রথম ইশকাল</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <b>ইশকাল:</b> দুই ইলাহ মতভেদ না করে একমতও হতে পারে। তাই ফাসাদ আবশ্যক নয়।
+            <br>
+            <b>দূর হওয়ার কারণ:</b> প্রমাণ মতভেদ ঘটার ওপর নয়, মতভেদের সম্ভাবনার (<span class="arabic">إمكان التمانع</span>) ওপর। প্রত্যেকে কাদির ও মুখতার, তাই বিপরীত ইচ্ছা সম্ভব।
+        </div>
+
+        <div class="sub-title">(২) দ্বিতীয় ইশকাল</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <b>ইশকাল:</b> ফাসাদ বাস্তবে ঘটেনি, তাহলে দলিল কীভাবে?
+            <br>
+            <b>দূর হওয়ার কারণ:</b> আয়াতে শর্তবাক্য (<span class="arabic">لو</span>)। শর্ত (একাধিক ইলাহ) বাতিল হওয়ায় ফাসাদ ঘটেনি। এটাই একাধিক ইলাহ না থাকার প্রমাণ।
+        </div>
+
+        <div class="sub-title">(৩) তৃতীয় ইশকাল</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <b>ইশকাল:</b> একজন ইলাহ আর অপরজন তার অধীন হতে পারে।
+            <br>
+            <b>দূর হওয়ার কারণ:</b> অধীন বা অক্ষম সত্তা ইলাহ নয়। ইলাহের জন্য পূর্ণ কুদরত শর্ত।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(C) হুজ্জাতে ইকনাইয়্যাহ</div>
+
+        <div class="sub-title">(১) অর্থ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            যে দলিল দ্বারা প্রতিপক্ষকে সন্তুষ্ট ও নিরুত্তর করা যায়, কিন্তু যার মুকাদ্দিমা পুরোপুরি ক্বাত'ঈ নয়। এটা ক্বাত'ঈর বিপরীত।
+        </div>
+
+        <div class="sub-title">(২) আয়াতটি ক্বাত'ঈ না ইকনাঈ?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            শরহে আকাইদের বক্তব্য অনুযায়ী আয়াতটি হুজ্জাতে ইকনাইয়্যাহ। কারণ আয়াতে ফাসাদের আবশ্যকতা সাধারণ বোধ ও অভ্যাসভিত্তিক।
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- প্রশ্ন ৩ -->
+    <div class="question reveal">
+        প্রশ্ন–৩: <span class="arabic">قوله: "القرآن كلام الله تعالى غير مخلوق"</span>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(A) কুরআনকে কালামুল্লাহ দ্বারা সীমাবদ্ধ করার কারণ</div>
+
+        <div class="sub-title">(১) সীমাবদ্ধ করার কারণ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            "কুরআন" শব্দ দুই অর্থে ব্যবহৃত হয়:
+            <ul>
+                <li>ক) কালামে নাফসি (আল্লাহর কাদীম সিফাত)</li>
+                <li>খ) কালামে লফযি (শব্দ ও অক্ষর, যা হাদিস)</li>
+            </ul>
+            "কালামুল্লাহ" বলে বোঝানো হয়েছে যে "গায়রে মাখলুক" এর হুকুম প্রথম অর্থের জন্য।
+        </div>
+
+        <div class="sub-title">(২) তাওজিহ কয়টি?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <ul>
+                <li>ক) ইশতিরাক দূর করা। "কুরআন" শব্দে নাফসি ও লফযি দুটোই আসে, তাই কালামুল্লাহ বলে নাফসিকে নির্দিষ্ট করা হয়েছে।</li>
+                <li>খ) কুরআন যে আল্লাহর সিফাত, তাঁর সত্তার সাথে প্রতিষ্ঠিত, তাই মাখলুক নয় — এটা বোঝানো।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(B) এ মাসআলা "খালকুল কুরআন" নামকরণের কারণ</div>
+
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            মাসআলার মূল প্রশ্ন ছিল কুরআন মাখলুক না গায়রে মাখলুক। মুতাযিলারা "কুরআন মাখলুক" বলত। আব্বাসি খলিফা মামুনের আমলে (২১৮ হি.) এটা রাষ্ট্রীয় আকিদা করা হয়। ইমাম আহমদ ইবনে হাম্বল (রহ.) এটা না মানায় নির্যাতিত হন। তাই "ফিতনায়ে খালকিল কুরআন" নামে এটি প্রসিদ্ধ।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(C) মাসআলা, ইখতিলাফ ও দলিল</div>
+
+        <div class="sub-title">(১) সংক্ষিপ্ত উত্তর</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আহলুস সুন্নাহর মতে কুরআন আল্লাহর কালাম, কাদীম ও গায়রে মাখলুক। তবে পঠিত ও লিখিত শব্দাবলি হাদিস।
+        </div>
+
+        <div class="sub-title">(২) আহলুস সুন্নাহ (আশআরি-মাতুরিদি)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            কালাম আল্লাহর সিফাতে কাদীমা, যা তাঁর সত্তার সাথে প্রতিষ্ঠিত। দলিল:
+        </div>
+
+        <div class="evidence">
+            <ul>
+                <li>
+                    <span class="arabic">"ألا له الخلق والأمر"</span> (আরাফ, ৫৪) — সৃষ্টি ও আদেশ আলাদা। কালাম "আমর", তাই খালক নয়।
+                </li>
+                <li>
+                    <span class="arabic">"وكلم الله موسى تكليما"</span> (নিসা, ১৬৪) — কালাম আল্লাহর সিফাত।
+                </li>
+                <li>
+                    <span class="arabic">"إنما قولنا لشيء... كن فيكون"</span> (নাহল, ৪০) — "কুন" যদি মাখলুক হতো, তার জন্য আরেক "কুন" লাগত, এতে <span class="arabic">تسلسل</span> আবশ্যক হতো।
+                </li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(৩) মুতাযিলা</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            তাদের মতে কালাম মানে অক্ষর ও আওয়াজ, যা হাদিস। কুরআন মাখলুক। তারা কালামে নাফসি মানে না।
+        </div>
+
+        <div class="evidence">
+            <b>তাদের দলিল:</b>
+            <ul>
+                <li><span class="arabic">"إنا جعلناه قرآنا عربيا"</span> (যুখরুফ, ৩) — "জাআল" মানে সৃষ্টি করা।</li>
+                <li><span class="arabic">"ما يأتيهم من ذكر من ربهم محدث"</span> (আম্বিয়া, ২)।</li>
+            </ul>
+
+            <b>জবাব:</b>
+            <ul>
+                <li>"জাআল" এখানে "নামকরণ করা"/"পরিণত করা" অর্থে।</li>
+                <li>"মুহদাস" এর অর্থ পঠিত শব্দ বা নাযিল হওয়ার দিক, মূল সিফাত নয়।</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(৪) কিছু হাম্বলী</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            তারা অক্ষর ও আওয়াজকেও কাদীম বলে। এটা ঠিক নয়। কারণ অক্ষর ও আওয়াজ ক্রমানুসারে আসে ও চলে যায়, যা হাদিসের আলামত।
+        </div>
+
+        <div class="sub-title">(৫) গৃহীত মত</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আহলুস সুন্নাহর মতই গ্রহণযোগ্য।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(D) কালামে লফযি হাদিস কি না এবং ইখতিলাফ</div>
+
+        <div class="sub-title">(১) সংক্ষিপ্ত উত্তর</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আহলুস সুন্নাহর মতে কালামে লফযি (পঠিত অক্ষর ও শব্দ) হাদিস। কালামে নাফসি কাদীম।
+        </div>
+
+        <div class="sub-title">(২) ইখতিলাফ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <ul>
+                <li>আশআরি ও মাতুরিদি: লফযি হাদিস, নাফসি কাদীম।</li>
+                <li>মুতাযিলা: কালাম মানেই অক্ষর ও আওয়াজ, তাই পুরো কুরআন হাদিস ও মাখলুক।</li>
+                <li>কিছু হাম্বলী: অক্ষর ও আওয়াজও কাদীম। দলিল: অক্ষর ক্রমিক ও পরিবর্তনশীল, তাই হাদিস।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- প্রশ্ন ৪ -->
+    <div class="question reveal">
+        প্রশ্ন–৪: <span class="arabic">قوله: "رؤية الله تعالى جائزة في العقل"</span>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(A) রুইয়াতের অর্থ</div>
+
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            ভাষায়: চোখে দেখা। পরিভাষায়: দৃষ্টিশক্তির দ্বারা পূর্ণ প্রকাশ (<span class="arabic">انكشاف</span>)। আল্লাহকে দেখা হবে কোনো বেষ্টনী, দিক, সামনে হওয়া বা ধরনের (<span class="arabic">كيف</span>) ধারণা ছাড়া।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(B) রুইয়াত অস্বীকারকারী, কারণ ও জবাব</div>
+
+        <div class="sub-title">(১) কারা অস্বীকার করে?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            মুতাযিলা, জাহমিয়া, খারিজি ও শিয়াদের একটি অংশ।
+        </div>
+
+        <div class="sub-title">(২) কেন অস্বীকার করে? শুবহা ও জবাব</div>
+
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+
+            <div class="highlight">
+                <b>শুবহা-১:</b> দেখার জন্য দিক ও সামনে হওয়া শর্ত। আল্লাহ দিক থেকে পবিত্র, তাই দেখা অসম্ভব।
+                <br>
+                <b>জবাব:</b> এটা পার্থিব অভ্যাস (عادة) মাত্র, আকলী শর্ত নয়। আল্লাহ দিক ছাড়াও দেখার শক্তি সৃষ্টি করতে পারেন।
+            </div>
+
+            <div class="highlight">
+                <b>শুবহা-২:</b> দেখতে হলে আলো চোখে পৌঁছাতে হবে ও বস্তু শরীরী হতে হবে।
+                <br>
+                <b>জবাব:</b> এটাও আদত-ভিত্তিক। আখিরাতে আদত ভিন্ন।
+            </div>
+
+            <div class="highlight">
+                <b>শুবহা-৩:</b> দেখা মানে পরিবেষ্টন (<span class="arabic">إحاطة</span>), আল্লাহ অসীম।
+                <br>
+                <b>জবাব:</b> পরিবেষ্টন ছাড়াও দেখা সম্ভব, যেমন সূর্য দেখলেও তার পূর্ণ সত্তা বেষ্টন করা যায় না।
+            </div>
+
+            <div class="highlight">
+                <b>শুবহা-৪ (নকলি):</b>
+                <span class="arabic">"لن تراني"</span> (আরাফ, ১৪৩) এবং
+                <span class="arabic">"لا تدركه الأبصار"</span> (আনআম, ১০৩)।
+                <br>
+                <b>জবাব:</b>
+                <ul>
+                    <li>"লান" সর্বদা চিরস্থায়ী নেতিবাচক নয়। এটা দুনিয়ার জন্য।</li>
+                    <li>মুসা (আ.) কে বলা হয়েছিল, পাহাড় স্থির থাকলে দেখা যাবে। অর্থাৎ রুইয়াত একটি সম্ভব বিষয়ের ওপর ঝোলানো, তাই সম্ভব।</li>
+                    <li>"ইদরাক" মানে পরিবেষ্টন, আর তা নেই।</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(C) নকলি ও আকলী দলিল</div>
+
+        <div class="sub-title">(১) আকলী দলিল</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আমরা জাওহার ও আরায দেখি। দেখার যোগ্যতার কারণ "উজুদ" (অস্তিত্ব), "হুদুস" নয়। উজুদ আল্লাহ ও সৃষ্টির মধ্যে সমান। তাই আল্লাহ দৃশ্যমান হতে পারেন। আরও: দেখা অসম্ভব হলে মুসা (আ.) চাইতেন না।
+        </div>
+
+        <div class="sub-title">(২) নকলি দলিল</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <ul>
+                <li><span class="arabic">"وجوه يومئذ ناضرة إلى ربها ناظرة"</span> (কিয়ামাহ, ২২-২৩)।</li>
+                <li><span class="arabic">"للذين أحسنوا الحسنى وزيادة"</span> (ইউনুস, ২৬) — "যিয়াদাহ" এর তাফসির আল্লাহর চেহারা দেখা (সহিহ মুসলিম, সুহাইব (রা.))।</li>
+                <li>হাদিস: <span class="arabic">"إنكم سترون ربكم كما ترون القمر ليلة البدر"</span> (বুখারি ও মুসলিম)।</li>
+                <li>মুসা (আ.) এর প্রার্থনা (আরাফ, ১৪৩)।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(D) মুমিনরা আখিরাতে আল্লাহকে দেখবে কি না</div>
+
+        <div class="sub-title">(১) সংক্ষিপ্ত উত্তর</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            হ্যাঁ, আখিরাতে মুমিনরা আল্লাহকে চোখে দেখবে, তবে দিক, ধরন ও বেষ্টনী ছাড়া।
+        </div>
+
+        <div class="sub-title">(২) আহলুস সুন্নাহ</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            রুইয়াত কুরআন ও মুতাওয়াতির হাদিস দ্বারা সাব্যস্ত। দলিল উপরে উল্লিখিত।
+        </div>
+
+        <div class="sub-title">(৩) বিরোধী মত</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            মুতাযিলা, জাহমিয়া ও খারিজিরা রুইয়াত অস্বীকার করে। তারা "নাযিরাহ" এর অর্থ "অপেক্ষমাণ" বলে।
+            <br>
+            জবাব: "নযর" যখন "ইলা" দ্বারা সংযুক্ত এবং চেহারার সাথে আসে, তখন চোখে দেখা বোঝায়।
+        </div>
+
+        <div class="sub-title">(৪) গৃহীত মত</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আহলুস সুন্নাহর মতই গ্রহণযোগ্য।
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- প্রশ্ন ৫ -->
+    <div class="question reveal">
+        প্রশ্ন–৫: <span class="arabic">قوله: "والكبيرة"</span>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(A) কবীরা গুনাহ</div>
+
+        <div class="sub-title">(১) সংজ্ঞা</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            ভাষায়: বড় গুনাহ। পরিভাষায়: যে গুনাহের জন্য কুরআন-হাদিসে জাহান্নামের শাস্তি, হদ বা লানতের হুমকি এসেছে।
+        </div>
+
+        <div class="sub-title">(২) সংজ্ঞায় মত-সংখ্যা</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <ul>
+                <li>ক) যার জন্য শরিয়তে হদ নির্ধারিত।</li>
+                <li>খ) যার জন্য জাহান্নামের হুমকি বা লানত এসেছে।</li>
+                <li>গ) কারও মতে আল্লাহর নিষিদ্ধ প্রতিটি কাজই বড়, কারণ আদেশ লঙ্ঘন।</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(৩) কবীরা কয়টি?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            নির্দিষ্ট সংখ্যা নেই। হাদিসে সাতটি (<span class="arabic">السبع الموبقات</span>) উল্লেখ আছে: শিরক, জাদু, অন্যায় হত্যা, সুদ, ইয়াতিমের মাল খাওয়া, যুদ্ধ থেকে পলায়ন, সতী নারীকে অপবাদ। ইবনে আব্বাস (রা.): সাতের চেয়ে সত্তর/সাতশ'র নিকটবর্তী।
+        </div>
+
+        <div class="sub-title">(৪) এখানে কবীরা দ্বারা উদ্দেশ্য কী?</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            কুফর ছাড়া অন্য বড় গুনাহ, যা হালাল মনে করা ছাড়া করা হয়েছে। হালাল মনে করলে কুফর।
+        </div>
+    </div>
+
+    <div class="section reveal">
+        <div class="section-title">(B) কবীরা কি ঈমান থেকে বের করে? ইখতিলাফ ও দলিল</div>
+
+        <div class="sub-title">(১) সংক্ষিপ্ত উত্তর</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            না। কবীরা গুনাহকারী মুমিনই থাকে, কাফির হয় না।
+        </div>
+
+        <div class="sub-title">(২) আহলুস সুন্নাহ (হানাফি-মাতুরিদি)</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            ঈমান হলো তাসদিক (অন্তরে বিশ্বাস) ও ইকরার। আমল ঈমানের মূল অংশ নয়, পূর্ণতার অংশ। ফাসিক মুমিন থাকে। দলিল:
+        </div>
+
+        <div class="evidence">
+            <ul>
+                <li><span class="arabic">"إن الله لا يغفر أن يشرك به ويغفر ما دون ذلك لمن يشاء"</span> (নিসা, ৪৮)।</li>
+                <li><span class="arabic">"وإن طائفتان من المؤمنين اقتتلوا"</span> (হুজুরাত, ৯) — যুদ্ধরতদেরও "মুমিন" বলা হয়েছে।</li>
+                <li><span class="arabic">"يا أيها الذين آمنوا كتب عليكم القصاص"</span> (বাকারা, ১৭৮) — হত্যাকারীদেরও "মুমিন"।</li>
+                <li>হাদিস: <span class="arabic">"من قال لا إله إلا الله دخل الجنة وإن زنى وإن سرق"</span> (বুখারি ও মুসলিম)।</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(৩) খারিজি</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            কবীরাকারী কাফির এবং চিরস্থায়ী জাহান্নামী। দলিল:
+            <span class="arabic">"ومن لم يحكم بما أنزل الله فأولئك هم الكافرون"</span> (মায়িদা, ৪৪)।
+        </div>
+
+        <div class="sub-title">(৪) মুতাযিলা</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            কবীরাকারী মুমিনও না, কাফিরও না, বরং <span class="arabic">"المنزلة بين المنزلتين"</span>। পরকালে চিরস্থায়ী জাহান্নামী। দলিল:
+            <span class="arabic">"ومن يقتل مؤمنا متعمدا فجزاؤه جهنم خالدا فيها"</span> (নিসা, ৯৩) ও
+            <span class="arabic">"ومن يعص الله ورسوله... خالدا فيها"</span> (নিসা, ১৪)।
+        </div>
+
+        <div class="sub-title">(৫) তাদের দলিলের জবাব</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            <ul>
+                <li>"খালিদান" এর অর্থ দীর্ঘ সময় থাকা, অথবা হালাল মনে করে করার ক্ষেত্রে চিরস্থায়ী।</li>
+                <li>হাদিস <span class="arabic">"لا يزني الزاني حين يزني وهو مؤمن"</span> দ্বারা ঈমানের পূর্ণতা নেই বোঝানো হয়েছে, ঈমান মূলত নেই — এটা নয়।</li>
+                <li>মায়িদা ৪৪ আয়াতের অর্থ: হালাল মনে করে হুকুম বর্জন করলে কুফর।</li>
+            </ul>
+        </div>
+
+        <div class="sub-title">(৬) গৃহীত মত</div>
+        <div class="answer">
+            <span class="answer-label">উত্তর:</span>
+            আহলুস সুন্নাহর মতই গ্রহণযোগ্য। কবীরাকারী মুমিন। আল্লাহ চাইলে মাফ করবেন, চাইলে শাস্তি দেবেন। শাস্তি পেলেও চিরস্থায়ী জাহান্নামী হবে না।
+        </div>
+    </div>
+
+</div>
+
+<script>
+function downloadPDF(){
+    /*
+      Browser-এর Print → Save as PDF ব্যবহার করা হচ্ছে।
+      এতে বাংলা ও আরবি Text selectable/copyable থাকে।
+    */
+    window.print();
+}
+
+const observer = new IntersectionObserver(
+    entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add("show");
+            }
+        });
+    },
+    {
+        threshold:0.08
+    }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>

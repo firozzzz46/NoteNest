@@ -1,0 +1,1418 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d5c3a">
+    <title>ইসলামিক প্রশ্নোত্তর</title>
+
+    <!-- বাংলা ও আরবি ফন্ট -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d5c3a;
+            --primary-dark: #084229;
+            --accent: #d4af37;
+            --question: #d32f2f;
+            --answer: #000000;
+            --text-dark: #1e293b;
+            --muted: #64748b;
+            --font-scale: 1;
+
+            --page-animation: 2.2s;
+            --item-animation: 1.8s;
+            --toolbar-animation: 2s;
+            --button-transition: 0.7s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Noto Serif Bengali', serif;
+            background: linear-gradient(
+                135deg,
+                #eef5f1 0%,
+                #f7f9f8 50%,
+                #eef3f0 100%
+            );
+            background-attachment: fixed;
+            color: var(--answer);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* =========================
+           উপরের কন্ট্রোল বার
+        ========================= */
+
+        .sticky-toolbar {
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 18px;
+            padding: 10px 14px;
+
+            border: 1px solid #e5d59b;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(13, 92, 58, 0.09);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            animation: toolbarEnter var(--toolbar-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .font-control-panel,
+        .page-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .font-btn,
+        .nav-btn,
+        .page-number-btn {
+            min-height: 38px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 9px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.15);
+
+            transition:
+                background var(--button-transition) ease,
+                color var(--button-transition) ease,
+                transform var(--button-transition)
+                    cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow var(--button-transition) ease;
+        }
+
+        .font-btn:hover,
+        .nav-btn:hover:not(:disabled),
+        .page-number-btn:hover {
+            background: var(--accent);
+            color: #111111;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .page-number-btn.active {
+            background: var(--accent);
+            color: var(--primary-dark);
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        /* =========================
+           মূল কনটেইনার
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            animation: containerEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           কিতাবের পরিচিতি
+        ========================= */
+
+        .book-header {
+            text-align: center;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .book-label {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-family: 'Amiri', serif;
+            font-size: calc(30px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .book-name {
+            color: var(--text-dark);
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 700;
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .book-year {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: calc(16px * var(--font-scale));
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+        }
+
+        /* =========================
+           প্রধান শিরোনাম
+        ========================= */
+
+        .main-title {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--primary);
+            font-size: calc(27px * var(--font-scale));
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 85px;
+            height: 3px;
+            margin: 7px auto 0;
+            border-radius: 5px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--accent),
+                transparent
+            );
+        }
+
+        /* =========================
+           প্রশ্নের পৃষ্ঠা
+        ========================= */
+
+        .question-group {
+            display: none;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 22px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .question-group.active-page {
+            display: block;
+
+            animation: pageEnter var(--page-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           আরবি ইবারত
+        ========================= */
+
+        .ibarot {
+            width: 100%;
+            margin-bottom: 18px;
+            padding: 16px;
+
+            border-right: 5px solid var(--primary);
+            border-radius: 8px;
+            background: #f8faf9;
+
+            color: #0f2d24;
+            font-family: 'Amiri', serif;
+            font-size: calc(28px * var(--font-scale));
+            line-height: 1.9;
+            text-align: right;
+
+            overflow-wrap: anywhere;
+        }
+
+        .question-group.active-page .ibarot {
+            animation: arabicEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        /* =========================
+           প্রশ্ন নম্বর
+        ========================= */
+
+        .section-number {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 16px;
+
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(17px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.12);
+        }
+
+        .question-group.active-page .section-number {
+            animation: numberEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        /* =========================
+           প্রশ্ন ও উত্তর
+        ========================= */
+
+        .qa-item {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 14px 4px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .qa-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .sub-question {
+            margin: 0 0 8px;
+            color: var(--question);
+            font-size: calc(21px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .answer {
+            margin: 0;
+            color: var(--answer);
+            font-size: calc(19px * var(--font-scale));
+            line-height: 1.9;
+            text-align: justify;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* প্রশ্নগুলো একটির পর একটি ধীরে দেখা যাবে */
+
+        .question-group.active-page .qa-item:nth-of-type(1) {
+            animation: answerEnter 1.9s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(2) {
+            animation: answerEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(3) {
+            animation: answerEnter 2.1s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(4) {
+            animation: answerEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.55s both;
+        }
+
+        /* =========================
+           নিচের পৃষ্ঠা নিয়ন্ত্রণ
+        ========================= */
+
+        .bottom-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px dashed #cbd5e1;
+
+            animation: textEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .page-status {
+            color: var(--primary);
+            font-size: calc(16px * var(--font-scale));
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* =========================
+           ধীর অ্যানিমেশন
+        ========================= */
+
+        @keyframes toolbarEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes containerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes arabicEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes numberEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes answerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 5px 4px;
+                background-attachment: scroll;
+            }
+
+            .sticky-toolbar {
+                top: 3px;
+                justify-content: center;
+                gap: 8px;
+                padding: 8px 5px;
+                margin-bottom: 10px;
+                border-radius: 10px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 5px;
+            }
+
+            .font-btn,
+            .nav-btn,
+            .page-number-btn {
+                min-height: 38px;
+                padding: 6px 9px;
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 14px 9px;
+                border-radius: 10px;
+            }
+
+            .book-header {
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+            }
+
+            .book-label {
+                font-size: calc(27px * var(--font-scale));
+            }
+
+            .book-name {
+                font-size: calc(21px * var(--font-scale));
+            }
+
+            .book-year {
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .main-title {
+                margin-bottom: 17px;
+                font-size: calc(23px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 12px 8px;
+                margin-bottom: 12px;
+                border-radius: 9px;
+            }
+
+            .ibarot {
+                padding: 12px 9px;
+                margin-bottom: 14px;
+                font-size: calc(23px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .section-number {
+                padding: 5px 13px;
+                font-size: calc(15px * var(--font-scale));
+            }
+
+            .qa-item {
+                padding: 12px 2px;
+                margin-bottom: 8px;
+            }
+
+            .sub-question {
+                margin-bottom: 6px;
+                font-size: calc(18px * var(--font-scale));
+                line-height: 1.75;
+            }
+
+            .answer {
+                font-size: calc(17px * var(--font-scale));
+                line-height: 1.8;
+                text-align: start;
+            }
+
+            .bottom-pagination {
+                justify-content: space-between;
+                gap: 8px;
+                margin-top: 16px;
+                padding-top: 12px;
+            }
+
+            .page-status {
+                font-size: calc(14px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ছোট মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 360px) {
+            body {
+                padding: 3px;
+            }
+
+            .sticky-toolbar {
+                gap: 5px;
+                padding: 6px 3px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 4px;
+            }
+
+            .font-btn,
+            .page-number-btn {
+                min-height: 34px;
+                padding: 5px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+
+            .container {
+                padding: 10px 6px;
+            }
+
+            .book-name {
+                font-size: calc(19px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 10px 6px;
+            }
+
+            .bottom-pagination .nav-btn {
+                padding: 6px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ট্যাবলেট
+        ========================= */
+
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                max-width: 850px;
+                padding: 22px;
+            }
+
+            .sticky-toolbar {
+                max-width: 850px;
+            }
+
+            .question-group {
+                padding: 20px;
+            }
+        }
+
+        /* =========================
+           কম্পিউটার ও ল্যাপটপ
+        ========================= */
+
+        @media screen and (min-width: 901px) {
+            body {
+                padding: 22px;
+            }
+
+            .container {
+                max-width: 1100px;
+                padding: 30px;
+            }
+
+            .sticky-toolbar {
+                max-width: 1100px;
+                padding: 12px 18px;
+            }
+
+            .question-group {
+                padding: 26px;
+                margin-bottom: 20px;
+            }
+
+            .ibarot {
+                padding: 20px;
+                font-size: calc(30px * var(--font-scale));
+            }
+
+            .sub-question {
+                font-size: calc(22px * var(--font-scale));
+            }
+
+            .answer {
+                font-size: calc(20px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .qa-item {
+                padding: 18px 5px;
+            }
+        }
+
+        /* অ্যানিমেশন কম পছন্দ করেন এমন ব্যবহারকারীদের জন্য */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- উপরের কন্ট্রোল বার -->
+    <nav class="sticky-toolbar" aria-label="লেখা ও পৃষ্ঠা নিয়ন্ত্রণ">
+
+        <div class="font-control-panel">
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(-0.1)"
+                    title="লেখা ছোট করুন">A−</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="resetFontSize()"
+                    title="মূল আকারে ফিরুন">Reset</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(0.1)"
+                    title="লেখা বড় করুন">A+</button>
+        </div>
+
+        <div class="page-indicators" aria-label="পৃষ্ঠা নির্বাচন">
+            <button class="page-number-btn active"
+                    type="button" data-page="1"
+                    onclick="goToPage(1)">1</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="2"
+                    onclick="goToPage(2)">2</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="3"
+                    onclick="goToPage(3)">3</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="4"
+                    onclick="goToPage(4)">4</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="5"
+                    onclick="goToPage(5)">5</button>
+        </div>
+    </nav>
+
+    <!-- মূল কনটেইনার -->
+    <main class="container">
+
+        <header class="book-header">
+            <div class="book-label" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <div class="book-name">
+                আল - ফাউজুল কাবীর
+            </div>
+
+            <div class="book-year">
+                হিজরি সন: 1437
+            </div>
+        </header>
+
+        <h1 class="main-title">বোর্ড পরীক্ষার প্রশ্ন+উত্তর (তানজীম বোর্ড)</h1>
+
+        <!-- পৃষ্ঠা ১ -->
+<section class="question-group active-page"
+         id="page-1" aria-label="১ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿الم﴾ (اللَّهُ أَعْلَمُ بِمُرَادِهِ بِذَٰلِكَ) ﴿ذَٰلِكَ﴾ (أَيْ: هَٰذَا) ﴿الْكِتَابُ﴾ (الَّذِي يَقْرَؤُهُ مُحَمَّدٌ) ﴿لَا رَيْبَ﴾ (شَكَّ) ﴿فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ﴾
+    </div>
+
+    <div class="section-number">১ নং প্রশ্ন ও উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">১ নং প্রশ্ন (A): تَرْجِمِ الْآيَةَ الْمَذْكُورَةَ ثُمَّ فَسِّرْهَا مَعَ ذِكْرِ سَبَبِ نُزُولِهَا.</h2>
+        <div class="answer">
+            <p><strong>আয়াতদ্বয়ের অনুবাদ:</strong><br>
+            “আলিফ-লাম-মীম। এটি সেই কিতাব, যাতে কোনো সন্দেহ নেই; মুত্তাকিদের জন্য পথনির্দেশক।”</p>
+
+            <p><strong>শানে নুজুল:</strong><br>
+            ১. মক্কায় কাফির ও মুশরিকরা মহানবী (সা.)-এর নবুওয়ত এবং কুরআনের সত্যতা নিয়ে সন্দেহ পোষণ করত এবং বলত যে, এটি মুহাম্মদ (সা.)-এর স্বরচিত বাণী। তাদের এই সন্দেহ ও অপপ্রচার দূর করে কুরআনের চিরন্তন সত্যতা ঘোষণা করার জন্য আল্লাহ তাআলা এই আয়াত নাজিল করেন।<br>
+            ২. এছাড়াও ইবনে আব্বাস (রা.)-এর বর্ণনা অনুযায়ী, ইহুদি পণ্ডিতরা তাওরাত ও ইঞ্জিলে বর্ণিত আখেরি নবীর কিতাবের অপেক্ষায় ছিল। কুরআন নাজিল হওয়ার পর এই আয়াতের মাধ্যমে তাদের জানিয়ে দেওয়া হয় যে, এটিই সেই প্রতিশ্রুত কিতাব।</p>
+
+            <p><strong>তাফসীরে জালালাইন অনুযায়ী আয়াতদ্বয়ের তাফসীর:</strong><br>
+            ১. <span dir="rtl" lang="ar">﴿الم﴾</span>-এর ব্যাখ্যা: এটি হুরুফে মুকাত্তাআত বা বিচ্ছিন্ন বর্ণমালার অন্তর্ভুক্ত। এর প্রকৃত অর্থ ও উদ্দেশ্য একমাত্র আল্লাহ তাআলাই সর্বাধিক অবগত।<br>
+            ২. <span dir="rtl" lang="ar">﴿ذَٰلِكَ الْكِتَابُ﴾</span>-এর তাৎপর্য: এখানে দূরবর্তী ইঙ্গিতবাচক সর্বনাম <span dir="rtl" lang="ar">ذَٰلِكَ</span> ব্যবহৃত হয়েছে নিকটবর্তী <span dir="rtl" lang="ar">هَٰذَا</span> (এই কিতাব) অর্থে, যা মুহাম্মদ (সা.) তিলাওয়াত করেন। কুরআনের উচ্চ মর্যাদা ও শ্রেষ্ঠত্ব বোঝানোর জন্য নিকটবর্তী বস্তুকে দূরবর্তী সর্বনাম দ্বারা নির্দেশ করা হয়েছে।<br>
+            ৩. <span dir="rtl" lang="ar">﴿لَا رَيْبَ فِيهِ﴾</span>-এর ব্যাখ্যা: এই কিতাব যে মহান আল্লাহর পক্ষ থেকে অবতীর্ণ, সে বিষয়ে বিন্দুমাত্র সন্দেহ বা সংশয়ের অবকাশ নেই। এখানে <span dir="rtl" lang="ar">لَا رَيْبَ فِيهِ</span> বাক্যটি প্রথম খবর এবং <span dir="rtl" lang="ar">هُدًى</span> দ্বিতীয় খবর।<br>
+            ৪. <span dir="rtl" lang="ar">﴿هُدًى لِّلْمُتَّقِينَ﴾</span>-এর ব্যাখ্যা: এখানে <span dir="rtl" lang="ar">هُدًى</span> শব্দটি মাসদার হওয়া সত্ত্বেও অতিশয়োক্তি বোঝানোর জন্য ইসমে ফায়েল অর্থে ব্যবহৃত হয়েছে; অর্থাৎ কুরআন নিজেই পরিপূর্ণ হিদায়াত দানকারী। আর মুত্তাকি বলতে ওইসব মানুষকে বোঝানো হয়েছে, যারা আল্লাহর আদেশ পালন ও নিষেধ বর্জনের মাধ্যমে নিজেদেরকে জাহান্নামের আজাব থেকে রক্ষা করে।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">১ নং প্রশ্ন (B): مَا مَعْنَى الْوَحْيِ لُغَةً وَاصْطِلَاحًا؟ وَمَا ضَرُورَتُهُ؟ اُكْتُبْ مَعَ بَيَانِ أَقْسَامِهِ وَكَيْفِيَّةِ طُرُقِ نُزُولِهِ بِالتَّفْصِيلِ.</h2>
+        <div class="answer">
+            <p><strong>ওহির আভিধানিক অর্থ:</strong><br>
+            আরবি ভাষায় ওহি শব্দের অর্থ হলো গোপন ইশারা, দ্রুত সংবাদ পৌঁছানো, প্রেরণ করা বা অন্তরে কোনো বিষয় ঢেলে দেওয়া।</p>
+
+            <p><strong>ওহির পারিভাষিক অর্থ:</strong><br>
+            শরিয়তের পরিভাষায় আল্লাহ তাআলা তাঁর নবী ও রাসূলগণের নিকট সরাসরি বা ফেরেশতার মাধ্যমে গোপনে যেসব বিধান ও সংবাদ প্রেরণ করেন, তাকে ওহি বলে।</p>
+
+            <p><strong>ওহির প্রয়োজনীয়তা:</strong><br>
+            মানুষের বিবেক-বুদ্ধি ও পঞ্চইন্দ্রিয় সীমাবদ্ধ। মানুষ নিজের বুদ্ধি দিয়ে পার্থিব জীবনের সাধারণ ভালো-মন্দ বুঝতে পারলেও স্রষ্টার পরিচয়, ইবাদতের সঠিক পদ্ধতি, পরকালীন জীবন, জান্নাত-জাহান্নাম এবং হালাল-হারামের সূক্ষ্ম বিধানাবলি নিজ থেকে জানতে অক্ষম। তাই মানবজাতিকে সঠিক পথের দিশা দিতে এবং দুনিয়া ও আখিরাতের কল্যাণ নিশ্চিত করতে আল্লাহর পক্ষ থেকে ওহির আগমন অপরিহার্য।</p>
+
+            <p><strong>ওহির প্রকারভেদ:</strong><br>
+            ওহি প্রধানত দুই প্রকার। যথা—<br>
+            ১. <span dir="rtl" lang="ar">الوحي المتلو</span> (তিলাওয়াতকৃত ওহি): যে ওহির শব্দ ও অর্থ উভয়ই সরাসরি আল্লাহর পক্ষ থেকে অবতীর্ণ, যা নামাজে তিলাওয়াত করা হয় এবং যার প্রতিটি হরফ পাঠে সাওয়াব পাওয়া যায়। যেমন— পবিত্র কুরআনুল কারীম।<br>
+            ২. <span dir="rtl" lang="ar">الوحي غير المتلو</span> (অতিলাওয়াতকৃত ওহি): যে ওহির মূল ভাব ও অর্থ আল্লাহর পক্ষ থেকে প্রদত্ত, কিন্তু শব্দগুলো রাসূলুল্লাহ (সা.)-এর নিজস্ব; যা নামাজে তিলাওয়াত করা হয় না। যেমন— হাদিসে নববী ও হাদিসে কুদসি।</p>
+
+            <p><strong>ওহি অবতীর্ণ হওয়ার পদ্ধতিসমূহ:</strong><br>
+            সূরা আশ-শূরার ৫১ নং আয়াত এবং সহীহ হাদিসের আলোকে নবীগণের নিকট ওহি অবতীর্ণ হওয়ার প্রধান পদ্ধতিগুলো নিচে দেওয়া হলো—<br>
+            ১. সত্য স্বপ্নের মাধ্যমে (<span dir="rtl" lang="ar">الرؤيا الصادقة</span>): নবুওয়তের সূচনালগ্নে রাসূলুল্লাহ (সা.) ঘুমের মধ্যে যে স্বপ্ন দেখতেন, তা ভোরের আলোর মতো বাস্তবে সত্য প্রমাণিত হতো।<br>
+            ২. অন্তরে নিক্ষেপের মাধ্যমে (<span dir="rtl" lang="ar">الإلقاء في الروع</span>): ফেরেশতাকে না দেখে সরাসরি নবীর অন্তরে কোনো বিষয় জাগ্রত করে দেওয়া বা ঢেলে দেওয়া।<br>
+            ৩. পর্দার আড়াল থেকে সরাসরি কথোপকথন: যেভাবে আল্লাহ তাআলা তূর পাহাড়ে হযরত মূসা (আ.)-এর সাথে এবং মিরাজের রাতে আমাদের নবী (সা.)-এর সাথে সরাসরি কথা বলেছিলেন।<br>
+            ৪. ফেরেশতার মাধ্যমে ওহি প্রেরণ: হযরত জিবরাইল (আ.)-এর মাধ্যমে ওহি আসত, যা আবার কয়েকভাবে হতো—<br>
+            - ঘণ্টার ধ্বনির মতো আওয়াজের মাধ্যমে: এটি ছিল রাসূল (সা.)-এর জন্য সবচেয়ে কঠিন অবস্থা। প্রচণ্ড শীতের দিনেও তাঁর কপাল ঘেমে যেত।<br>
+            - মানুষের আকৃতি ধারণ করে: জিবরাইল (আ.) কখনো সাহাবি দিহইয়া কালবী (রা.) বা অপরিচিত মানুষের বেশে এসে ওহি পৌঁছে দিতেন।<br>
+            - নিজস্ব আসল আকৃতিতে: জিবরাইল (আ.) তাঁর ৬০০ ডানাবিশিষ্ট আসল রূপে এসে ওহি পৌঁছে দিতেন। রাসূল (সা.) তাঁকে এ অবস্থায় দুবার দেখেছিলেন।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">১ নং প্রশ্ন (C): عَرِّفِ التَّفْسِيرَ، وَالتَّأْوِيلَ، وَالسُّورَةَ، وَالْآيَةَ، وَالْمَكِّيَّ، وَالْمَدَنِيَّ، ثُمَّ اذْكُرِ الْفَرْقَ بَيْنَ التَّفْسِيرِ وَالتَّأْوِيلِ وَالتَّحْرِيفِ مُوَضِّحًا.</h2>
+        <div class="answer">
+            <p><strong>পরিভাষাগুলোর সংজ্ঞা:</strong><br>
+            ১. <span dir="rtl" lang="ar">التفسير</span> (তাফসীর): যে শাস্ত্রের মাধ্যমে পবিত্র কুরআনের শব্দাবলির অর্থ, শানে নুজুল, এবং এর অন্তর্নিহিত বিধানাবলি মানুষের সাধ্যানুযায়ী অনুধাবন করা যায়, তাকে তাফসীর বলে।<br>
+            ২. <span dir="rtl" lang="ar">التأويل</span> (তাওয়িল): কুরআনের কোনো আয়াতের একাধিক সম্ভাব্য অর্থের মধ্য থেকে কুরআন ও সুন্নাহর দলিলের ভিত্তিতে কোনো একটি উপযুক্ত অর্থকে নির্ধারণ করাকে তাওয়িল বলে।<br>
+            ৩. <span dir="rtl" lang="ar">السورة</span> (সূরা): কুরআনের এমন একটি স্বতন্ত্র অংশ, যার শুরু ও শেষ নির্ধারিত রয়েছে এবং যা কমপক্ষে তিনটি আয়াতের সমষ্টি। পবিত্র কুরআনে মোট ১১৪টি সূরা রয়েছে।<br>
+            ৪. <span dir="rtl" lang="ar">الآية</span> (আয়াত): সূরার অন্তর্ভুক্ত এমন একটি বাক্য বা বাক্যাংশ, যা পূর্ববর্তী ও পরবর্তী অংশ থেকে বিরতি চিহ্নের মাধ্যমে পৃথক থাকে।<br>
+            ৫. <span dir="rtl" lang="ar">المكي</span> (মাক্কী): হিজরতের পূর্বে অবতীর্ণ সূরা বা আয়াতসমূহকে মাক্কী বলা হয়, যদিও তা মক্কার বাইরে অবতীর্ণ হয়ে থাকে।<br>
+            ৬. <span dir="rtl" lang="ar">المدني</span> (মাদানী): হিজরতের পরে অবতীর্ণ সূরা বা আয়াতসমূহকে মাদানী বলা হয়, যদিও তা মদিনার বাইরে (যেমন মক্কা বিজয়ের সময় বা বিদায় হজে) অবতীর্ণ হয়ে থাকে।</p>
+
+            <p><strong>তাফসীর, তাওয়িল ও তাহরিফের মধ্যকার পার্থক্য:</strong><br>
+            ১. উৎস ও ভিত্তিগত পার্থক্য: তাফসীর সরাসরি কুরআনের সুস্পষ্ট শব্দ, আরবি ব্যাকরণ এবং রাসূল (সা.) ও সাহাবিদের বর্ণনার ওপর ভিত্তি করে করা হয়। তাওয়িল গভীর চিন্তাভাবনা ও ইজতিহাদের মাধ্যমে আয়াতের সম্ভাব্য অর্থগুলোর মধ্য থেকে একটিকে প্রাধান্য দেওয়ার মাধ্যমে করা হয়। পক্ষান্তরে তাহরিফ হলো নিজের প্রবৃত্তি ও ভ্রান্ত মতবাদ প্রতিষ্ঠার জন্য কুরআনের শব্দ বা অর্থের ইচ্ছাকৃত বিকৃতি সাধন করা।<br>
+            ২. শরিয়তের বিধানগত পার্থক্য: বিশুদ্ধ তাফসীর ও তাওয়িল শরিয়তে প্রশংসনীয় ও গ্রহণযোগ্য। কিন্তু তাহরিফ সম্পূর্ণ হারাম এবং কুফরি তুল্য অপরাধ।<br>
+            ৩. ব্যবহারক্ষেত্র: তাফসীর সাধারণত কুরআনের প্রকাশ্য ও সুস্পষ্ট অর্থবোধক (<span dir="rtl" lang="ar">محكم</span>) আয়াতসমূহের ক্ষেত্রে প্রযোজ্য। আর তাওয়িল অস্পষ্ট বা রূপক অর্থবোধক (<span dir="rtl" lang="ar">متشابه</span>) আয়াতসমূহের ব্যাখ্যায় ব্যবহৃত হয়।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">১ নং প্রশ্ন (D): مَا مَعْنَى التَّفْسِيرِ بِالرَّأْيِ؟ وَكَمْ قِسْمًا لَهُ وَمَا هِيَ؟ وَضِّحْ مَعَ بَيَانِ حُكْمِهَا.</h2>
+        <div class="answer">
+            <p><strong>তাফসীর বির-রায়-এর অর্থ:</strong><br>
+            আরবি ভাষায় ‘রায়’ অর্থ হলো মতামত, চিন্তাভাবনা ও ইজতিহাদ। পরিভাষায়, কুরআন ও সুন্নাহর বর্ণিত ব্যাখ্যার পাশাপাশি মুফাসসিরের নিজস্ব জ্ঞান, আরবি ভাষাতত্ত্ব ও ইজতিহাদের আলোকে কুরআনের ব্যাখ্যা করাকে তাফসীর বির-রায় বলে।</p>
+
+            <p><strong>তাফসীর বির-রায়-এর প্রকারভেদ ও বিধান:</strong><br>
+            তাফসীর বির-রায় প্রধানত দুই প্রকার। যথা—</p>
+
+            <p>১. <span dir="rtl" lang="ar">التفسير بالرأي المحمود</span> বা <span dir="rtl" lang="ar">الجائز</span> (প্রশংসনীয় বা বৈধ তাফসীর বির-রায়):<br>
+            - পরিচয়: যে তাফসীর কুরআন-সুন্নাহর মূলনীতি, সাহাবায়ে কিরামের বর্ণনা এবং আরবি ভাষা ও ব্যাকরণের নিয়মাবলির সাথে সামঞ্জস্যপূর্ণ হয়ে মুফাসসিরের ইজতিহাদের মাধ্যমে করা হয়, তাকে প্রশংসনীয় তাফসীর বির-রায় বলে।<br>
+            - বিধান: এই প্রকার তাফসীর করা কেবল জায়েজই নয়, বরং যোগ্য আলেমদের জন্য অত্যন্ত প্রশংসনীয় ও জরুরি। কেননা আল্লাহ তাআলা কুরআন নিয়ে গভীর চিন্তাভাবনা (<span dir="rtl" lang="ar">تدبر</span>) করার নির্দেশ দিয়েছেন।</p>
+
+            <p>২. <span dir="rtl" lang="ar">التفسير بالرأي المذموم</span> বা <span dir="rtl" lang="ar">المحرم</span> (নিন্দনীয় বা অবৈধ তাফসীর বির-রায়):<br>
+            - পরিচয়: যে তাফসীর আরবি ভাষা ও শরিয়তের মূলনীতি সম্পর্কে অজ্ঞতা সত্ত্বেও কেবল ব্যক্তিগত খেয়ালখুশি, প্রবৃত্তির অনুসরণ কিংবা কোনো ভ্রান্ত মতবাদ প্রতিষ্ঠার উদ্দেশ্যে করা হয়, তাকে নিন্দনীয় তাফসীর বির-রায় বলে।<br>
+            - বিধান: এই প্রকার তাফসীর করা সম্পূর্ণ হারাম ও কবিরা গুনাহ। এ প্রসঙ্গে রাসূলুল্লাহ (সা.) কঠোর হুঁশিয়ারি উচ্চারণ করে বলেছেন—<br>
+            <span dir="rtl" lang="ar">«مَنْ قَالَ فِي الْقُرْآنِ بِرَأْيِهِ فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ»</span><br>
+            অর্থ: যে ব্যক্তি ইলম ছাড়া নিজের মনগড়া মতামত দিয়ে কুরআনের তাফসীর করবে, সে যেন জাহান্নামে তার ঠিকানা বানিয়ে নেয়। (সুনানে তিরমিযী)</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">১ নং প্রশ্ন (E): اُكْتُبْ نُبْذَةً مِنْ أَحْوَالِ الْمُفَسِّرِ الْعَلَّامِ جَلَالِ الدِّينِ السُّيُوطِيِّ وَخُصُوصِيَّاتِ تَفْسِيرِ الْجَلَالَيْنِ.</h2>
+        <div class="answer">
+            <p><strong>আল্লামা জালালুদ্দিন সুয়ূতী (রহ.)-এর সংক্ষিপ্ত জীবনী:</strong><br>
+            ১. নাম ও বংশপরিচয়: তাঁর প্রকৃত নাম আব্দুর রহমান, উপনাম আবুল ফজল এবং উপাধি জালালুদ্দিন। পিতার নাম কামালুদ্দিন আবু বকর। মিসরের ‘আসয়ূত’ শহরের দিকে সম্বন্ধ করে তাঁকে সুয়ূতী বলা হয়।<br>
+            ২. জন্ম: তিনি ৮৪৯ হিজরি সনের ১লা রজব মিসরের কায়রো শহরে জন্মগ্রহণ করেন। মাত্র ছয় বছর বয়সে তাঁর পিতা ইন্তেকাল করেন এবং তিনি এতিম অবস্থায় বেড়ে ওঠেন।<br>
+            ৩. শিক্ষাজীবন: আট বছর বয়সের আগেই তিনি সম্পূর্ণ পবিত্র কুরআন হিফজ করেন। এরপর তিনি তৎকালীন শ্রেষ্ঠ আলেমগণের নিকট থেকে তাফসীর, হাদিস, ফিকহ, উসুল, নাহু, সরফ ও বালাগাত শাস্ত্রে অগাধ পাণ্ডিত্য অর্জন করেন।<br>
+            ৪. রচনাবলি: তিনি ইসলামি জ্ঞানের প্রায় সকল শাখায় প্রায় ৫০০-এর অধিক মূল্যবান গ্রন্থ রচনা করেছেন। তন্মধ্যে তাফসীরে জালালাইন (প্রথমাংশ), আল-ইতকান ফি উলূমিল কুরআন, আদ-দুররুল মানসূর এবং তাদরীবুর রাবী বিশ্ববিখ্যাত।<br>
+            ৫. ইন্তেকাল: এই মহান মনীষী ৯১১ হিজরি সনের ১৯ জমাদিউল উলা কায়রোতে ইন্তেকাল করেন।</p>
+
+            <p><strong>তাফসীরে জালালাইনের বৈশিষ্ট্যসমূহ:</strong><br>
+            ১. দুই জালালুদ্দিনের যৌথ রচনা: এই তাফসীর গ্রন্থটি দুইজন প্রখ্যাত মুফাসসির— আল্লামা জালালুদ্দিন মহল্লী (রহ.) এবং তাঁর সুযোগ্য ছাত্র আল্লামা জালালুদ্দিন সুয়ূতী (রহ.)-এর যৌথ রচনা। এজন্য এর নাম ‘জালালাইন’ বা দুই জালালের তাফসীর।<br>
+            ২. সংক্ষিপ্ততা ও পূর্ণাঙ্গতা: এটি অত্যন্ত সংক্ষিপ্ত হওয়া সত্ত্বেও কুরআনের প্রায় প্রতিটি শব্দের অর্থ, ব্যাকরণগত বিশ্লেষণ এবং মূল ভাব অত্যন্ত নিখুঁতভাবে ফুটিয়ে তুলেছে।<br>
+            ৩. শব্দের সমতুল্যতা: কুরআনের মূল শব্দসংখ্যার সাথে তাফসীরের শব্দসংখ্যার আশ্চর্যজনক সামঞ্জস্য রয়েছে, যা একে পাঠক ও শিক্ষার্থীদের কাছে অত্যন্ত জনপ্রিয় করে তুলেছে।<br>
+            ৪. অপ্রয়োজনীয় আলোচনা বর্জন: এতে দুর্বল ইসরাইলি বর্ণনা বা অপ্রাসঙ্গিক দীর্ঘ বিতর্ক পরিহার করে কেবল বিশুদ্ধ ও প্রামাণ্য তাফসীর সংকলন করা হয়েছে।<br>
+            ৫. কিরআত ও নাহু-সরফের ইঙ্গিত: জটিল শব্দগুলোর ইরাব (ব্যাকরণগত অবস্থা) এবং প্রসিদ্ধ কিরআতগুলোর পার্থক্য অত্যন্ত সংক্ষেপে ও স্পষ্টভাবে তুলে ধরা হয়েছে।</p>
+        </div>
+    </article>
+</section>
+
+
+<!-- পৃষ্ঠা ২ -->
+<section class="question-group"
+         id="page-2" aria-label="২ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ﴾ (جَبَلَانِ بِمَكَّةَ) ﴿مِن شَعَائِرِ اللَّهِ﴾ (أَعْلَامِ دِينِهِ، جَمْعُ شَعِيرَةٍ) ﴿فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ﴾ (أَيْ: تَلَبَّسَ بِالْحَجِّ أَوِ الْعُمْرَةِ، وَأَصْلُهُمَا الْقَصْدُ وَالزِّيَارَةُ) ﴿فَلَا جُنَاحَ﴾ (إِثْمَ) ﴿عَلَيْهِ أَن يَطَّوَّفَ﴾ (فِيهِ إِدْغَامُ التَّاءِ فِي الْأَصْلِ فِي الطَّاءِ) ﴿بِهِمَا﴾ (بِأَنْ يَسْعَى بَيْنَهُمَا سَبْعًا) ﴿وَمَن تَطَوَّعَ﴾ (وَفِي قِرَاءَةٍ بِالتَّحْتَانِيَّةِ وَتَشْدِيدِ الطَّاءِ مَجْزُومًا) ﴿خَيْرًا﴾ (أَيْ: بِخَيْرٍ، أَيْ: فَعَلَ مَا لَمْ يَجِبْ عَلَيْهِ مِنْ طَوَافٍ وَغَيْرِهِ) ﴿فَإِنَّ اللَّهَ شَاكِرٌ﴾ (لِعَمَلِهِ بِالْإِثَابَةِ عَلَيْهِ) ﴿عَلِيمٌ﴾ (بِهِ)
+    </div>
+
+    <div class="section-number">২ নং প্রশ্ন ও উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">২ নং প্রশ্ন (A): اُذْكُرْ سَبَبَ نُزُولِ الْآيَةِ الْكَرِيمَةِ وَمُنَاسَبَتَهَا بِمَا قَبْلَهَا بَعْدَ تَشْكِيلِ الْعِبَارَةِ الْمَذْكُورَةِ.</h2>
+        <div class="answer">
+            <p><strong>১. উল্লিখিত ইবারতের হরকত (<span dir="rtl" lang="ar">تشكيل</span>):</strong><br>
+            <span dir="rtl" lang="ar">﴿إِنَّ الصَّفَا وَالْمَرْوَةَ﴾ (جَبَلَانِ بِمَكَّةَ) ﴿مِنْ شَعَائِرِ اللَّهِ﴾ (أَعْلَامِ دِينِهِ، جَمْعُ شَعِيرَةٍ) ﴿فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ﴾ (أَيْ: تَلَبَّسَ بِالْحَجِّ أَوِ الْعُمْرَةِ، وَأَصْلُهُمَا الْقَصْدُ وَالزِّيَارَةُ) ﴿فَلَا جُنَاحَ﴾ (إِثْمَ) ﴿عَلَيْهِ أَنْ يَطَّوَّفَ﴾ (فِيهِ إِدْغَامُ التَّاءِ فِي الْأَصْلِ فِي الطَّاءِ) ﴿بِهِمَا﴾ (بِأَنْ يَسْعَى بَيْنَهُمَا سَبْعًا) ﴿وَمَنْ تَطَوَّعَ﴾ (وَفِي قِرَاءَةٍ بِالتَّحْتَانِيَّةِ وَتَشْدِيدِ الطَّاءِ مَجْزُومًا) ﴿خَيْرًا﴾ (أَيْ: بِخَيْرٍ، أَيْ: فَعَلَ مَا لَمْ يَجِبْ عَلَيْهِ مِنْ طَوَافٍ وَغَيْرِهِ) ﴿فَإِنَّ اللَّهَ شَاكِرٌ﴾ (لِعَمَلِهِ بِالْإِثَابَةِ عَلَيْهِ) ﴿عَلِيمٌ﴾ (بِهِ)</span></p>
+
+            <p><strong>২. শানে নুজুল:</strong><br>
+            জাহেলি যুগে মক্কার মুশরিকরা সাফা পাহাড়ে ‘ইসাফ’ (<span dir="rtl" lang="ar">إساف</span>) এবং মারওয়া পাহাড়ে ‘নায়িলা’ (<span dir="rtl" lang="ar">نائلة</span>) নামক দুটি মূর্তি স্থাপন করেছিল এবং সেগুলোর পূজা ও স্পর্শ করার উদ্দেশ্যে উভয় পাহাড়ের মাঝে সাঈ করত। ইসলাম গ্রহণের পর সাহাবায়ে কিরাম এই ভেবে দ্বিধা ও সংকোচ বোধ করতে লাগলেন যে, উক্ত পাহাড় দুটির মাঝে সাঈ করলে হয়তো জাহেলি যুগের শিরকি প্রথার সাদৃশ্য হয়ে যাবে ও গুনাহ হবে। হযরত উরওয়া ইবনে যুবাইর (রা.) তাঁর খালা উম্মুল মুমিনীন হযরত আয়েশা (রা.)-কে এ বিষয়ে জিজ্ঞাসা করলে তিনি এই শানে নুজুল বর্ণনা করেন। সাহাবিদের এই মনের সংকোচ দূর করার জন্য আল্লাহ তাআলা উক্ত আয়াত নাজিল করেন।</p>
+
+            <p><strong>৩. পূর্ববর্তী আয়াতের সাথে যোগসূত্র (মুনাসাবাত):</strong><br>
+            এই আয়াতের ঠিক পূর্বে বায়তুল্লাহ শরিফকে মুসলমানদের কিবলা হিসেবে নির্ধারণ করার আলোচনা করা হয়েছে। যেহেতু কিবলা ও বায়তুল্লাহর সাথে হজ এবং ওমরাহর বিধানাবলি ওতপ্রোতভাবে জড়িত, আর হজ ও ওমরাহর অন্যতম গুরুত্বপূর্ণ আমল হলো সাফা ও মারওয়ার মাঝে সাঈ করা— তাই কিবলা পরিবর্তনের আলোচনার পরপরই সাফা ও মারওয়ার সাঈ-এর বিধান বর্ণনা করে পূর্ববর্তী আয়াতের সাথে চমৎকার যোগসূত্র স্থাপন করা হয়েছে।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">২ নং প্রশ্ন (B): أَوْضِحْ مَعْنَى الْآيَةِ الشَّرِيفَةِ مَعَ الْعِبَارَاتِ التَّفْسِيرِيَّةِ.</h2>
+        <div class="answer">
+            <p><strong>আয়াতটির অর্থ ও তাফসীরমূলক বাক্যাংশের ব্যাখ্যা:</strong><br>
+            পবিত্র আয়াতটির অর্থ হলো: “নিশ্চয়ই সাফা ও মারওয়া আল্লাহর নিদর্শনসমূহের অন্তর্ভুক্ত। সুতরাং যে ব্যক্তি বাইতুল্লাহর হজ অথবা ওমরাহ পালন করে, তার জন্য এতদুভয়ের মাঝে সাতবার সাঈ করায় কোনো গুনাহ নেই। আর যে ব্যক্তি স্বতঃস্ফূর্তভাবে কোনো নফল সৎকাজ করে, তবে নিশ্চয়ই আল্লাহ তার আমলের উত্তম প্রতিদানদাতা এবং সে সম্পর্কে সর্বজ্ঞ।”</p>
+
+            <p><strong>তাফসীরমূলক বাক্যাংশসমূহের ব্যাখ্যা:</strong><br>
+            ১. <span dir="rtl" lang="ar">جَبَلَانِ بِمَكَّةَ</span>: ‘সাফা’ ও ‘মারওয়া’ কী— তা অপরিচিত পাঠকের কাছে স্পষ্ট করার জন্য মুফাসসির উল্লেখ করেছেন যে, এ দুটি মক্কা মুকাররমায় অবস্থিত দুটি প্রসিদ্ধ পাহাড়।<br>
+            ২. <span dir="rtl" lang="ar">أَعْلَامِ دِينِهِ، جَمْعُ شَعِيرَةٍ</span>: শায়াঈরুল্লাহ অর্থ আল্লাহর দ্বীনের নিদর্শনসমূহ এবং এটি একবচন ‘শাঈরাহ’ শব্দের বহুবচন— তা ব্যাখ্যা করা হয়েছে।<br>
+            ৩. <span dir="rtl" lang="ar">أَيْ تَلَبَّسَ بِالْحَجِّ أَوِ الْعُمْرَةِ، وَأَصْلُهُمَا الْقَصْدُ وَالزِّيَارَةُ</span>: হজ ও ওমরাহ দ্বারা এখানে হজ ও ওমরাহর ইহরাম বেঁধে তা পালনে ব্রতী হওয়াকে বোঝানো হয়েছে। আর আভিধানিকভাবে হজ অর্থ ইচ্ছা করা এবং ওমরাহ অর্থ জিয়ারত বা সাক্ষাৎ করা।<br>
+            ৪. <span dir="rtl" lang="ar">إِثْمَ</span>: আয়াতে ব্যবহৃত <span dir="rtl" lang="ar">جُنَاحَ</span> শব্দের অর্থ স্পষ্ট করতে এর প্রতিশব্দ <span dir="rtl" lang="ar">إِثْمَ</span> (গুনাহ বা পাপ) উল্লেখ করা হয়েছে।<br>
+            ৫. <span dir="rtl" lang="ar">فِيهِ إِدْغَامُ التَّاءِ فِي الْأَصْلِ فِي الطَّاءِ</span>: এখানে সরফগত পরিবর্তন দেখানো হয়েছে যে, <span dir="rtl" lang="ar">يَطَّوَّفَ</span> শব্দটির মূল রূপ ছিল <span dir="rtl" lang="ar">يَتَطَوَّفُ</span>। অতঃপর তা-কে তা-এর কাছাকাছি মাখরাজ ত্ব-এর মধ্যে ইদগাম করে পড়া হয়েছে।<br>
+            ৬. <span dir="rtl" lang="ar">بِأَنْ يَسْعَى بَيْنَهُمَا سَبْعًا</span>: তাওয়াফ শব্দটি সাধারণত কাবা শরিফ প্রদক্ষিণের ক্ষেত্রে ব্যবহৃত হয়, কিন্তু সাফা ও মারওয়ার ক্ষেত্রে তাওয়াফ দ্বারা কী বোঝানো হয়েছে— তা স্পষ্ট করতে মুফাসসির বলেছেন যে, এর অর্থ হলো উভয় পাহাড়ের মাঝে সাতবার সাঈ বা দৌড়াদৌড়ি করা।<br>
+            ৭. <span dir="rtl" lang="ar">وَفِي قِرَاءَةٍ بِالتَّحْتَانِيَّةِ وَتَشْدِيدِ الطَّاءِ مَجْزُومًا</span>: তাতাওয়াআ শব্দের অপর একটি প্রসিদ্ধ কিরআত হলো <span dir="rtl" lang="ar">يَطَّوَّعْ</span> (ইয়া এবং তাশদীদযুক্ত ত্ব ও সাকিনসহ)।<br>
+            ৮. <span dir="rtl" lang="ar">أَيْ بِخَيْرٍ، أَيْ فَعَلَ مَا لَمْ يَجِبْ عَلَيْهِ مِنْ طَوَافٍ وَغَيْرِهِ</span>: খাইরান শব্দটির ব্যাকরণগত অবস্থান (নাজউল খাফিদ বা মাফউল মুতলাক) এবং এর দ্বারা ফরজ-ওয়াজিবের অতিরিক্ত নফল তাওয়াফ, সাঈ বা অন্যান্য নেক আমল উদ্দেশ্য— তা স্পষ্ট করা হয়েছে।<br>
+            ৯. <span dir="rtl" lang="ar">لِعَمَلِهِ بِالْإِثَابَةِ عَلَيْهِ</span>: আল্লাহ ‘শাকির’ বা কৃতজ্ঞ— এর প্রকৃত অর্থ হলো আল্লাহ বান্দার নেক আমলের কদর করেন এবং এর বিনিময়ে উত্তম সাওয়াব দান করেন।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">২ নং প্রশ্ন (C): اُكْتُبْ أَقْوَالَ الْفُقَهَاءِ الْكِرَامِ فِي حُكْمِ السَّعْيِ بَيْنَ الصَّفَا وَالْمَرْوَةِ بِالْأَدِلَّةِ مَعَ تَرْجِيحِ مَذْهَبِكَ مُفَصَّلًا.</h2>
+        <div class="answer">
+            <p>সাফা ও মারওয়ার মাঝে সাঈ করার বিধান সম্পর্কে ফকিহগণের তিনটি প্রসিদ্ধ মতামত রয়েছে:</p>
+
+            <p><strong>১. প্রথম মত (ইমাম শাফেয়ী, ইমাম মালিক ও ইমাম আহমদ রহ.-এর মত):</strong><br>
+            তাঁদের মতে, সাফা ও মারওয়ার মাঝে সাঈ করা হজ ও ওমরাহর রুকন বা ফরজ। এটি ছাড়া হজ ও ওমরাহ আদায় হবে না।<br>
+            - দলিল: রাসূলুল্লাহ (সা.) হজের সময় সাঈ করেছেন এবং বলেছেন—<br>
+            <span dir="rtl" lang="ar">«اسْعَوْا فَإِنَّ اللَّهَ كَتَبَ عَلَيْكُمُ السَّعْيَ»</span><br>
+            অর্থ: তোমরা সাঈ করো, কেননা আল্লাহ তাআলা তোমাদের ওপর সাঈ করা ফরজ করেছেন। (মুসনাদে আহমদ)</p>
+
+            <p><strong>২. দ্বিতীয় মত (ইবনে আব্বাস, আনাস ইবনে মালিক ও ইবনে যুবাইর রা.-এর একটি বর্ণনা):</strong><br>
+            তাঁদের মতে, সাফা ও মারওয়ার সাঈ করা নফল বা মুস্তাহাব। এটি ছেড়ে দিলে কোনো দম (কুরবানি) ওয়াজিব হয় না।<br>
+            - দলিল: কুরআনের বাণী— <span dir="rtl" lang="ar">﴿فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا﴾</span> (এতদুভয়ের মাঝে সাঈ করায় কোনো গুনাহ নেই)। আর ‘গুনাহ নেই’ কথাটি সাধারণত মুবাহ বা নফল কাজের ক্ষেত্রে ব্যবহৃত হয়।</p>
+
+            <p><strong>৩. তৃতীয় মত ও হানাফি মাজহাবের প্রাধান্যপ্রাপ্ত মত (ইমাম আবু হানিফা রহ. ও জমহুরের মত):</strong><br>
+            হানাফি মাজহাব অনুযায়ী, সাফা ও মারওয়ার মাঝে সাঈ করা হজ ও ওমরাহর ওয়াজিব; রুকন বা ফরজ নয়। সুতরাং কেউ যদি ওজর ব্যতীত সাঈ ছেড়ে দেয়, তবে তার হজ আদায় হয়ে যাবে, কিন্তু ওয়াজিব তরক করার কারণে তার ওপর একটি ‘দম’ (পশু কুরবানি) ওয়াজিব হবে।</p>
+
+            <p><strong>হানাফি মাজহাবের মতকে প্রাধান্য দেওয়ার বিস্তারিত দলিল:</strong><br>
+            - প্রথম দলিল (কুরআনের আয়াত): পবিত্র কুরআনে সাঈ-এর ক্ষেত্রে <span dir="rtl" lang="ar">﴿فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا﴾</span> বলা হয়েছে। যদি সাঈ হজের রুকন বা ফরজ হতো, তবে কুরআনে একে কেবল ‘গুনাহ নেই’ বলে উল্লেখ করা হতো না; বরং সরাসরি আদেশসূচক শব্দ ব্যবহার করা হতো। এই আয়াত প্রমাণ করে যে এটি রুকন বা ফরজ নয়।<br>
+            - দ্বিতীয় দলিল (হাদিস ও আরাফায় অবস্থান): রাসূলুল্লাহ (সা.) বলেছেন, <span dir="rtl" lang="ar">«الْحَجُّ عَرَفَةُ»</span> (আরাফায় অবস্থানই হলো মূল হজ)। তাছাড়া কুরআনে হজের ফরজ রুকন হিসেবে তাওয়াফে জিয়ারতের কথা স্পষ্টভাবে এসেছে (<span dir="rtl" lang="ar">وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ</span>), কিন্তু সাঈ-এর কথা ফরজ হিসেবে আসেনি।<br>
+            - তৃতীয় দলিল (খবরে ওয়াহিদের বিধান): বিরোধীদের পেশকৃত হাদিস <span dir="rtl" lang="ar">«اسْعَوْا فَإِنَّ اللَّهَ كَتَبَ عَلَيْكُمُ السَّعْيَ»</span> হলো খবরে ওয়াহিদ। উসুলুল ফিকহের সর্বসম্মত নীতি অনুযায়ী, খবরে ওয়াহিদ দ্বারা কোনো আমল ওয়াজিব প্রমাণিত হয়, ফরজ বা রুকন প্রমাণিত হয় না।<br>
+            সুতরাং উভয় পক্ষের দলিলগুলোর সমন্বয় সাধন করলে হানাফি মাজহাবের মতটিই (সাঈ করা ওয়াজিব, ফরজ নয়) সর্বাধিক যুক্তিযুক্ত ও শক্তিশালী প্রমাণিত হয়।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">২ নং প্রশ্ন (D): مَا اسْتَفَدْتَ مِنَ الْآيَةِ الْمَذْكُورَةِ فِي حُكْمِ السَّعْيِ بَيْنَ الصَّفَا وَالْمَرْوَةِ؟ اُكْتُبْ مَعَ بَيَانِ وَجْهِ تَسْمِيَةِ الْجَبَلَيْنِ بِهِمَا.</h2>
+        <div class="answer">
+            <p><strong>১. উল্লিখিত আয়াত থেকে সাঈ-এর বিধান সম্পর্কে লব্ধ শিক্ষা:</strong><br>
+            - সাফা ও মারওয়া পাহাড় দুটি জাহেলি যুগের কোনো নিদর্শন নয়; বরং এ দুটি মহান আল্লাহর দ্বীনের অন্যতম নিদর্শন (<span dir="rtl" lang="ar">شعائر الله</span>)।<br>
+            - হজ ও ওমরাহ পালনকারীর জন্য এই দুই পাহাড়ের মাঝে সাতবার সাঈ করা শরিয়তসম্মত একটি গুরুত্বপূর্ণ ইবাদত এবং এতে কোনো প্রকার পাপ বা শিরকের আশঙ্কা নেই।<br>
+            - সাঈ-এর বিধানটি ফরজ বা রুকন পর্যায়ের নয়; বরং তা ওয়াজিব পর্যায়ের ইবাদত, যা হজ ও ওমরাহর পূর্ণতার জন্য অপরিহার্য।<br>
+            - নির্ধারিত সাত চক্কর সাঈ-এর অতিরিক্ত কেউ যদি স্বতঃস্ফূর্তভাবে নফল তাওয়াফ বা অন্যান্য সৎকাজ করে, তবে আল্লাহ তাআলা তার পূর্ণ প্রতিদান প্রদান করেন।</p>
+
+            <p><strong>২. পাহাড় দুটির ‘সাফা’ ও ‘মারওয়া’ নামকরণের কারণ (<span dir="rtl" lang="ar">وجه التسمية</span>):</strong><br>
+            - ঐতিহাসিক ও আভিধানিক কারণ: আরবি ভাষায় ‘সাফা’ (<span dir="rtl" lang="ar">الصفا</span>) শব্দের অর্থ হলো মসৃণ ও স্বচ্ছ পাথর এবং ‘মারওয়া’ (<span dir="rtl" lang="ar">المروة</span>) শব্দের অর্থ হলো সাদা ও চকচকে পাথর। যেহেতু সাফা পাহাড়টি মসৃণ পাথরে গঠিত এবং মারওয়া পাহাড়টি সাদা পাথরে গঠিত, তাই ভৌগোলিক ও পাথরের বৈশিষ্ট্য অনুযায়ী পাহাড় দুটিকে যথাক্রমে সাফা ও মারওয়া নামে নামকরণ করা হয়েছে।<br>
+            - অন্য একটি বর্ণনা অনুযায়ী: আদি পিতা হযরত আদম (আ.)-এর অপর নাম ছিল ‘সাফিউল্লাহ’ এবং মা হাওয়া (আ.)-এর নামের সাথে সামঞ্জস্য রেখে (<span dir="rtl" lang="ar">المرأة</span> থেকে <span dir="rtl" lang="ar">المروة</span>) যথাক্রমে সাফা ও মারওয়া নামকরণ করা হয়েছে। কেননা জান্নাত থেকে পৃথিবীতে অবতরণের পর হযরত আদম (আ.) সাফা পাহাড়ে এবং হযরত হাওয়া (আ.) মারওয়া পাহাড়ে অবস্থান করেছিলেন।</p>
+        </div>
+    </article>
+</section>
+
+
+<!-- পৃষ্ঠা ৩ -->
+<section class="question-group"
+         id="page-3" aria-label="৩ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        ﴿وَمَن يَقْتُلْ مُؤْمِنًا مُّتَعَمِّدًا فَجَزَاؤُهُ جَهَنَّمُ خَالِدًا فِيهَا وَغَضِبَ اللَّهُ عَلَيْهِ وَلَعَنَهُ وَأَعَدَّ لَهُ عَذَابًا عَظِيمًا﴾
+    </div>
+
+    <div class="section-number">৩ নং প্রশ্ন ও উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৩ নং প্রশ্ন (A): فَسِّرِ الْآيَةَ الْكَرِيمَةَ.</h2>
+        <div class="answer">
+            <p><strong>তাফসীরে জালালাইন অনুযায়ী আয়াতটির তাফসীর:</strong><br>
+            ১. ইচ্ছাকৃত হত্যার ভয়াবহতা: যে ব্যক্তি কোনো মুমিনকে নিরপরাধ জেনেও ইচ্ছাকৃতভাবে হত্যা করবে, তার প্রাপ্য শাস্তি হলো জাহান্নাম।<br>
+            ২. <span dir="rtl" lang="ar">خَالِدًا فِيهَا</span>-এর ব্যাখ্যা: আয়াতে উল্লিখিত ‘চিরকাল অবস্থান করবে’ এর অর্থ হলো দীর্ঘকাল ধরে জাহান্নামে অবস্থান করবে— যদি সে উক্ত হত্যাকাণ্ডকে হালাল বা বৈধ মনে না করে থাকে। আর যদি সে কোনো মুমিন হত্যাকে হালাল মনে করে হত্যা করে, তবে সে কাফির হয়ে যাবে এবং প্রকৃত অর্থেই চিরকাল জাহান্নামে থাকবে।<br>
+            ৩. আল্লাহর ক্রোধ ও অভিশাপ: উক্ত হত্যাকারীর প্রতি আল্লাহ তাআলা চরম ক্রোধান্বিত হয়েছেন এবং তাকে তাঁর রহমত থেকে বিতাড়িত ও অভিশপ্ত করেছেন।<br>
+            ৪. মহাশাস্তির প্রস্তুতি: পরকালে তার জন্য জাহান্নামের অত্যন্ত ভয়াবহ ও কঠিন আজাব প্রস্তুত করে রাখা হয়েছে।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৩ নং প্রশ্ন (B): عَرِّفْ قَتْلَ الْعَمْدِ وَقَتْلَ الْخَطَإِ مَعَ حُكْمِهِمَا، ثُمَّ شِبْهُ الْعَمْدِ مَا هُوَ؟</h2>
+        <div class="answer">
+            <p><strong>১. <span dir="rtl" lang="ar">قتل العمد</span> (ইচ্ছাকৃত হত্যা):</strong><br>
+            - সংজ্ঞা: হানাফি ফিকহ অনুযায়ী, কোনো ব্যক্তি ইচ্ছাকৃতভাবে এমন ধারালো অস্ত্র বা প্রাণঘাতী বস্তু (যেমন— তলোয়ার, ছুরি, বন্দুক, আগুনের শিখা বা ভারী পাথর) দ্বারা কোনো মানুষকে আঘাত করে হত্যা করা, যা সাধারণত মানুষ হত্যার কাজে ব্যবহৃত হয়, তাকে কতলে আমদ বলে।<br>
+            - বিধান: এটি কবিরা গুনাহ ও হারাম। এর পার্থিব ও পরকালীন বিধানসমূহ নিচে দেওয়া হলো—<br>
+            ক. দুনিয়াতে হত্যাকারীর ওপর কিসাস (মৃত্যুদণ্ড) ওয়াজিব হবে, যদি না নিহত ব্যক্তির ওয়ারিশগণ ক্ষমা করে দেয় বা দিয়াত (রক্তপণ) গ্রহণে সম্মত হয়।<br>
+            খ. হত্যাকারী নিহত ব্যক্তির মিরাস (উত্তরাধিকার সম্পত্তি) থেকে বঞ্চিত হবে।<br>
+            গ. ইচ্ছাকৃত হত্যার ক্ষেত্রে কোনো কাফফারা নেই; বরং তাওবা ও কিসাসই এর প্রতিকার।<br>
+            ঘ. আখিরাতে সে আল্লাহর ক্রোধ ও জাহান্নামের কঠিন শাস্তির উপযুক্ত হবে।</p>
+
+            <p><strong>২. <span dir="rtl" lang="ar">قتل الخطأ</span> (ভুলবশত হত্যা):</strong><br>
+            - সংজ্ঞা: কোনো ব্যক্তির উদ্দেশ্য বা নিশানায় ভুল হওয়ার কারণে অনিচ্ছাকৃতভাবে কোনো মানুষ নিহত হওয়াকে কতলে খতা বলে। যেমন— শিকার করার উদ্দেশ্যে বন্যপ্রাণীকে লক্ষ্য করে গুলি ছুড়ল, কিন্তু তা ভুলবশত কোনো মানুষের গায়ে লেগে সে মারা গেল; অথবা ঘুমন্ত অবস্থায় কারো গায়ের ওপর পড়ে যাওয়ায় সে মারা গেল।<br>
+            - বিধান: ভুলবশত হত্যার ক্ষেত্রে কোনো পাপ বা কিসাস নেই। তবে এর বিধানসমূহ হলো—<br>
+            ক. হত্যাকারীর ওপর কাফফারা ওয়াজিব হবে; অর্থাৎ একজন মুমিন দাস মুক্ত করা, আর তা সম্ভব না হলে ধারাবাহিকভাবে দুই মাস রোজা রাখা।<br>
+            খ. হত্যাকারীর আকিলা (পিতৃকুলের আত্মীয়স্বজন)-এর ওপর তিন বছরের মধ্যে কিস্তিতে দিয়াত (১০০ উট বা সমমূল্যের অর্থ) পরিশোধ করা ওয়াজিব হবে।<br>
+            গ. হত্যাকারী নিহত ব্যক্তির মিরাস থেকে বঞ্চিত হবে।</p>
+
+            <p><strong>৩. <span dir="rtl" lang="ar">شبه العمد</span> (প্রায় ইচ্ছাকৃত হত্যা):</strong><br>
+            - সংজ্ঞা: ইমাম আবু হানিফা (রহ.)-এর মতে, কোনো ব্যক্তি ইচ্ছাকৃতভাবে কাউকে এমন বস্তু দ্বারা আঘাত করল যা সাধারণত মানুষ হত্যার জন্য ব্যবহৃত হয় না এবং যা দ্বারা আঘাত করলে সচরাচর মৃত্যু ঘটে না (যেমন— ছোট লাঠি, চাবুক বা হাতের থাপ্পড়), কিন্তু সেই আঘাতেই লোকটি মারা গেল— তাকে শিবহে আমদ বলে।<br>
+            - বিধান: এতে কিসাস ওয়াজিব হয় না; তবে পাপ হয়, কাফফারা ওয়াজিব হয়, আকিলার ওপর দিয়াতে মুগাল্লাজা (কঠিন রক্তপণ) ওয়াজিব হয় এবং হত্যাকারী মিরাস থেকে বঞ্চিত হয়।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৩ নং প্রশ্ন (C): بَيِّنْ شَأْنَ نُزُولِ الْآيَةِ.</h2>
+        <div class="answer">
+            <p><strong>আয়াতটির শানে নুজুল:</strong><br>
+            ১. প্রথম বর্ণনা (মিকইয়াস ইবনে সুবাবাহ-এর ঘটনা): মিকইয়াস ইবনে সুবাবাহ নামক এক ব্যক্তি ইসলাম গ্রহণ করেছিল। পরবর্তীতে তার ভাই হিশাম ইবনে সুবাবাহকে বনি নাজ্জার গোত্রের এক আনসারি সাহাবি ভুলবশত কাফির ভেবে হত্যা করে ফেলেন। রাসূলুল্লাহ (সা.) উক্ত হত্যার বিনিময়ে মিকইয়াসকে দিয়াত (রক্তপণ) প্রদান করেন এবং সে তা গ্রহণ করে। কিন্তু পরক্ষণেই সে প্রতিশোধ নেওয়ার জন্য সুযোগ বুঝে উক্ত আনসারি সাহাবিকে নির্মমভাবে হত্যা করে এবং মুরতাদ হয়ে মক্কায় পালিয়ে যায়। এই ঘটনার প্রেক্ষাপটে আল্লাহ তাআলা উক্ত আয়াত নাজিল করেন।<br>
+            ২. দ্বিতীয় বর্ণনা (আয়্যাশ ইবনে আবি রাবিআ-এর ঘটনা): হযরত আয়্যাশ ইবনে আবি রাবিআ (রা.) ইসলাম গ্রহণ করলে মক্কায় তার সৎভাই হারিস ইবনে ইয়াযিদ তাকে চরম নির্যাতন করত। পরবর্তীতে হারিস ইসলাম গ্রহণের উদ্দেশ্যে মদিনার পথে রওনা হলে পথে আয়্যাশ (রা.)-এর সাথে তার দেখা হয়। আয়্যাশ (রা.) পূর্বের নির্যাতনের কথা স্মরণ করে এবং তাকে কাফির ভেবে হত্যা করে ফেলেন। পরবর্তীতে তিনি জানতে পারেন যে হারিস ইমান এনেছিল। তখন তিনি অত্যন্ত অনুতপ্ত হয়ে রাসূল (সা.)-এর দরবারে উপস্থিত হন। এই ঘটনার প্রেক্ষিতেও উক্ত আয়াত অবতীর্ণ হয়।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৩ নং প্রশ্ন (D): هَلْ قَتْلُ الْعَمْدِ مُوجِبٌ لِلْكُفْرِ؟ وَإِلَّا فَمَا مَعْنَى قَوْلِهِ تَعَالَى: ﴿فَجَزَاؤُهُ جَهَنَّمُ خَالِدًا فِيهَا﴾؟</h2>
+        <div class="answer">
+            <p><strong>ইচ্ছাকৃত হত্যা কি কুফরি সাব্যস্ত করে:</strong><br>
+            আহলুস সুন্নাহ ওয়াল জামাআতের সর্বসম্মত আকিদা অনুযায়ী, কোনো মুমিনকে ইচ্ছাকৃতভাবে হত্যা করা জঘন্যতম কবিরা গুনাহ, কিন্তু এর দ্বারা হত্যাকারী কাফির হয়ে যায় না— যতক্ষণ না সে উক্ত হত্যাকে হালাল বা বৈধ বলে বিশ্বাস করে। কেবল খারেজি ও মুতাজিলা সম্প্রদায়ের মতে কবিরা গুনাহগার চিরস্থায়ী জাহান্নামি ও কাফির, যা কুরআন ও সুন্নাহর অকাট্য দলিলের বিপরীত।</p>
+
+            <p><strong>আয়াতে উল্লিখিত <span dir="rtl" lang="ar">﴿فَجَزَاؤُهُ جَهَنَّمُ خَالِدًا فِيهَا﴾</span>-এর প্রকৃত অর্থ:</strong><br>
+            উলামায়ে কিরাম ও মুফাসসিরগণ এই আয়াতের কয়েকটি বিশুদ্ধ ব্যাখ্যা প্রদান করেছেন—</p>
+
+            <p>১. হত্যাকে হালাল মনে করার শর্তে প্রযোজ্য: আয়াতের এই কঠোর শাস্তি ওই ব্যক্তির ক্ষেত্রে প্রযোজ্য, যে ব্যক্তি কোনো মুমিনকে হত্যা করা বৈধ ও হালাল মনে করে হত্যা করে। আর হালাল মনে করলে সে কাফির হয়ে যাবে এবং চিরকাল জাহান্নামে থাকবে।<br>
+            ২. দীর্ঘকাল অবস্থান বোঝাতে (<span dir="rtl" lang="ar">المكث الطويل</span>): আরবি ভাষায় <span dir="rtl" lang="ar">خُلُود</span> শব্দটি কখনো কখনো চিরস্থায়ী অবস্থানের পরিবর্তে অতি দীর্ঘকাল অবস্থান বোঝাতেও রূপক অর্থে ব্যবহৃত হয়। এখানে উদ্দেশ্য হলো, হত্যাকারী দীর্ঘকাল জাহান্নামে শাস্তি ভোগ করবে, অতঃপর ইমানের কারণে একসময় মুক্তি পাবে।<br>
+            ৩. শাস্তির যোগ্যতা বর্ণনা (<span dir="rtl" lang="ar">بيان الاستحقاق</span>): এর অর্থ হলো, তার এই জঘন্য অপরাধের পূর্ণাঙ্গ প্রাপ্য শাস্তিই হলো চিরস্থায়ী জাহান্নাম; তবে আল্লাহ তাআলা তাঁর অনুগ্রহে এবং বান্দার ইমানের কারণে চিরস্থায়ী শাস্তি না দিয়ে নির্দিষ্ট মেয়াদ শেষে তাকে ক্ষমা করে দেবেন।<br>
+            ৪. তাওবাহীন অবস্থার ওপর প্রযোজ্য: ইবনে আব্বাস (রা.)-এর মতানুযায়ী, যে ব্যক্তি ইচ্ছাকৃত হত্যার পর মৃত্যু পর্যন্ত তাওবা না করে অটল থাকে, তার ক্ষেত্রে এই কঠোর হুঁশিয়ারি প্রযোজ্য; তবে খাঁটি অন্তরে তাওবা করলে আল্লাহ তাআলা তাওবা কবুল করেন।</p>
+        </div>
+    </article>
+</section>
+
+
+
+<!-- পৃষ্ঠা ৪ -->
+<section class="question-group"
+         id="page-4" aria-label="৪ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ لَعَلَّكُمْ تُفْلِحُونَ ۝ إِنَّمَا يُرِيدُ الشَّيْطَانُ أَن يُوقِعَ بَيْنَكُمُ الْعَدَاوَةَ وَالْبَغْضَاءَ فِي الْخَمْرِ وَالْمَيْسِرِ وَيَصُدَّكُمْ عَن ذِكْرِ اللَّهِ وَعَنِ الصَّلَاةِ ۖ فَهَلْ أَنتُم مُّنتَهُونَ﴾
+    </div>
+
+    <div class="section-number">৪ নং প্রশ্ন ও উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৪ নং প্রশ্ন (A): تَرْجِمِ الْآيَتَيْنِ بَعْدَ بَيَانِ سَبَبِ نُزُولِهِمَا.</h2>
+        <div class="answer">
+            <p><strong>আয়াতদ্বয়ের শানে নুজুল:</strong><br>
+            ১. প্রথম বর্ণনা (সাআদ ইবনে আবি ওয়াক্কাস রা.-এর ঘটনা): হযরত সাআদ ইবনে আবি ওয়াক্কাস (রা.) বলেন, আনসার ও মুহাজিরদের একদল সাহাবি এক ভোজসভায় অংশগ্রহণ করেন এবং সেখানে মদ্যপান করেন (তখনো মদ হারাম হয়নি)। নেশাগ্রস্ত অবস্থায় তারা পরস্পর বংশীয় গৌরব নিয়ে বিতর্কে জড়িয়ে পড়েন। এক পর্যায়ে জনৈক আনসারি সাহাবি উটের চোয়ালের হাড় দিয়ে সাআদ (রা.)-এর নাকে আঘাত করেন, ফলে তাঁর নাক ফেটে রক্ত প্রবাহিত হয়। তিনি রাসূলুল্লাহ (সা.)-এর নিকট এ বিষয়ে অভিযোগ করলে মদকে চূড়ান্তভাবে হারাম করে এই আয়াতদ্বয় নাজিল হয়।<br>
+            ২. দ্বিতীয় বর্ণনা (উমর রা.-এর দোয়া): হযরত উমর (রা.) মদের ক্ষতিকর দিকগুলো উপলব্ধি করে বারবার দোয়া করতেন, “হে আল্লাহ! মদের ব্যাপারে আমাদের সুস্পষ্ট ও চূড়ান্ত বিধান দান করুন।” অতঃপর এই আয়াতদ্বয় অবতীর্ণ হলে হযরত উমর (রা.) বলে ওঠেন, “<span dir="rtl" lang="ar">انْتَهَيْنَا يَا رَبِّ</span>” (হে আমাদের রব! আমরা বিরত হলাম)।</p>
+
+            <p><strong>আয়াতদ্বয়ের অনুবাদ:</strong><br>
+            “হে ঈমানদারগণ! নিশ্চয়ই মদ, জুয়া, পূজার বেদি এবং ভাগ্য নির্ধারক তীরসমূহ অপবিত্র ও শয়তানের কাজ। অতএব, তোমরা এগুলো থেকে বিরত থাকো, যাতে তোমরা সফলকাম হতে পারো। নিশ্চয়ই শয়তান চায় মদ ও জুয়ার মাধ্যমে তোমাদের পরস্পরের মাঝে শত্রুতা ও বিদ্বেষ সৃষ্টি করতে এবং তোমাদেরকে আল্লাহর স্মরণ ও সালাত থেকে বিরত রাখতে। অতএব, তোমরা কি বিরত হবে?”</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৪ নং প্রশ্ন (B): حَقِّقِ الْأَلْفَاظَ الْمُعَلَّمَةَ، ثُمَّ فَسِّرِ الْآيَتَيْنِ الْكَرِيمَتَيْنِ كَمَا فَسَّرَ الْمُفَسِّرُ الْعَلَّامُ.</h2>
+        <div class="answer">
+            <p><strong>গুরুত্বপূর্ণ শব্দগুলোর তাহকিক:</strong><br>
+            ১. <span dir="rtl" lang="ar">الْخَمْرُ</span>: এটি <span dir="rtl" lang="ar">واحد مؤنث</span> (কখনো <span dir="rtl" lang="ar">مذكر</span>ও ব্যবহৃত হয়)। মূলধাতু <span dir="rtl" lang="ar">خ م ر</span> এবং বাব <span dir="rtl" lang="ar">نصر ينصر</span>। এর আভিধানিক অর্থ ঢেকে রাখা বা আচ্ছাদিত করা। যেহেতু মদ মানুষের বিবেক-বুদ্ধিকে আচ্ছাদিত করে ফেলে, তাই একে <span dir="rtl" lang="ar">خمر</span> বলা হয়।<br>
+            ২. <span dir="rtl" lang="ar">الْمَيْسِرُ</span>: এটি <span dir="rtl" lang="ar">واحد مذكر</span>। মূলধাতু <span dir="rtl" lang="ar">ي س ر</span> এবং বাব <span dir="rtl" lang="ar">ضرب يضرب</span>। এর আভিধানিক অর্থ সহজ হওয়া। জুয়ার মাধ্যমে মানুষ বিনা পরিশ্রমে সহজে অন্যের সম্পদ হস্তগত করে বলে একে <span dir="rtl" lang="ar">ميسر</span> বলা হয়।<br>
+            ৩. <span dir="rtl" lang="ar">الْأَنصَابُ</span>: এটি <span dir="rtl" lang="ar">جمع تكسير</span>; এর একবচন হলো <span dir="rtl" lang="ar">نُصُبٌ</span>। মূলধাতু <span dir="rtl" lang="ar">ن ص ب</span> এবং বাব <span dir="rtl" lang="ar">نصر ينصر</span>। এর অর্থ প্রতিষ্ঠিত পাথর বা পূজার বেদি, যার ওপর জাহেলি যুগে মূর্তির নামে পশু জবাই করা হতো।<br>
+            ৪. <span dir="rtl" lang="ar">الْأَزْلَامُ</span>: এটি <span dir="rtl" lang="ar">جمع تكسير</span>; এর একবচন হলো <span dir="rtl" lang="ar">زَلَمٌ</span> বা <span dir="rtl" lang="ar">زُلَمٌ</span>। মূলধাতু <span dir="rtl" lang="ar">ز ل م</span> এবং বাব <span dir="rtl" lang="ar">نصر ينصر</span>। এর অর্থ ভাগ্য নির্ধারক পালকবিহীন তীর।<br>
+            ৫. <span dir="rtl" lang="ar">رِجْسٌ</span>: এটি <span dir="rtl" lang="ar">واحد مذكر</span> (মাসদার হওয়ায় একবচন ও বহুবচন সমান)। মূলধাতু <span dir="rtl" lang="ar">ر ج س</span> এবং বাব <span dir="rtl" lang="ar">كرم يكرم</span> বা <span dir="rtl" lang="ar">نصر ينصر</span>। এর অর্থ অপবিত্র, নোংরা ও ঘৃণিত বস্তু।<br>
+            ৬. <span dir="rtl" lang="ar">فَهَلْ أَنتُم مُّنتَهُونَ</span>: এখানে <span dir="rtl" lang="ar">مُّنتَهُونَ</span> শব্দটি <span dir="rtl" lang="ar">اسم فاعل</span> এর সিগাহ <span dir="rtl" lang="ar">جمع مذكر</span>। মূলধাতু <span dir="rtl" lang="ar">ن ه ي</span> এবং বাব <span dir="rtl" lang="ar">افتعال</span>। এর অর্থ বিরত হওয়া বা নিবৃত্ত হওয়া।</p>
+
+            <p><strong>তাফসীরে জালালাইন অনুযায়ী আয়াতদ্বয়ের তাফসীর:</strong><br>
+            ১. চারটি হারাম বস্তুর ঘোষণা: মদ (যা বিবেক নষ্ট করে), জুয়া খেলা, পূজার বেদি (মূর্তি) এবং ভাগ্য নির্ধারক তীরসমূহ— এসবই অপবিত্র, ঘৃণিত এবং শয়তানের প্ররোচনায় সৃষ্ট গর্হিত কাজ।<br>
+            ২. বিরত থাকার নির্দেশ ও ফলাফল: অতএব তোমরা এসব কাজ সম্পূর্ণরূপে পরিহার করো; যাতে তোমরা দুনিয়া ও আখিরাতে সফলকাম হতে পারো।<br>
+            ৩. শয়তানের চক্রান্ত: নিশ্চয়ই শয়তান চায় মদ ও জুয়ার মাধ্যমে তোমাদের পরস্পরের মধ্যে শত্রুতা, ঝগড়া-বিবাদ ও বিদ্বেষ ছড়িয়ে দিতে এবং তোমাদেরকে আল্লাহর জিকির ও নামাজ থেকে গাফেল রাখতে।<br>
+            ৪. চূড়ান্ত সতর্কবাণী: এতসব ভয়াবহ ক্ষতির বিবরণ জানার পরও তোমরা কি এসব থেকে বিরত হবে? এখানে প্রশ্নবোধক বাক্যটি আদেশের চেয়েও কঠোর অর্থ বহন করে; অর্থাৎ অবশ্যই তোমাদের বিরত হতে হবে।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৪ নং প্রশ্ন (C): كَمْ آيَةً نَزَلَتْ فِي الْخَمْرِ؟ وَمَا هِيَ؟ بَيِّنْ مُرَتَّبًا، وَمَا الْحِكْمَةُ فِي التَّدْرِيجِ لِلتَّحْرِيمِ؟</h2>
+        <div class="answer">
+            <p><strong>মদের ব্যাপারে অবতীর্ণ আয়াতসমূহ (ক্রমানুসারে):</strong><br>
+            পবিত্র কুরআনে মদের বিধান সম্পর্কে পর্যায়ক্রমে মোট চারটি আয়াত অবতীর্ণ হয়েছে—</p>
+
+            <p>১. প্রথম আয়াত (সূরা আন-নাহল: ৬৭): এই আয়াতে মদের ব্যাপারে সরাসরি কোনো নিষেধাজ্ঞা না দিয়ে একে উত্তম রিজিক থেকে আলাদা হিসেবে ইঙ্গিত করা হয়েছে—<br>
+            <span dir="rtl" lang="ar">﴿وَمِن ثَمَرَاتِ النَّخِيلِ وَالْأَعْنَابِ تَتَّخِذُونَ مِنْهُ سَكَرًا وَرِزْقًا حَسَنًا﴾</span><br>
+            অর্থ: আর খেজুর ও আঙুরের ফল থেকে তোমরা নেশাজাতীয় পানীয় এবং উত্তম রিজিক গ্রহণ করো।</p>
+
+            <p>২. দ্বিতীয় আয়াত (সূরা আল-বাকারা: ২১৯): এই আয়াতে মদের উপকারিতার চেয়ে এর পাপ ও ক্ষতি অনেক বড় বলে সতর্ক করা হয়েছে—<br>
+            <span dir="rtl" lang="ar">﴿يَسْأَلُونَكَ عَنِ الْخَمْرِ وَالْمَيْسِرِ ۖ قُلْ فِيهِمَا إِثْمٌ كَبِيرٌ وَمَنَافِعُ لِلنَّاسِ وَإِثْمُهُمَا أَكْبَرُ مِن نَّفْعِهِمَا﴾</span><br>
+            অর্থ: লোকে তোমাকে মদ ও জুয়া সম্পর্কে জিজ্ঞাসা করে। বলো, উভয়ের মধ্যে মহাপাপ রয়েছে এবং মানুষের জন্য কিছু উপকারিতাও রয়েছে; তবে এতদুভয়ের পাপ উপকারিতার চেয়ে অনেক বড়।</p>
+
+            <p>৩. তৃতীয় আয়াত (সূরা আন-নিসা: ৪৩): এই আয়াতে নামাজের সময়গুলোতে মদ্যপান নিষিদ্ধ করে আংশিক নিষেধাজ্ঞা জারি করা হয়—<br>
+            <span dir="rtl" lang="ar">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَقْرَبُوا الصَّلَاةَ وَأَنتُمْ سُكَارَىٰ حَتَّىٰ تَعْلَمُوا مَا تَقُولُونَ﴾</span><br>
+            অর্থ: হে ঈমানদারগণ! তোমরা নেশাগ্রস্ত অবস্থায় সালাতের নিকটবর্তী হয়ো না, যতক্ষণ না তোমরা যা বলো তা বুঝতে পারো।</p>
+
+            <p>৪. চতুর্থ আয়াত (সূরা আল-মায়েদা: ৯০-৯১): এই আয়াতে সর্বসম্মতভাবে মদকে চিরতরে হারাম ঘোষণা করা হয়—<br>
+            <span dir="rtl" lang="ar">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ لَعَلَّكُمْ تُفْلِحُونَ﴾</span></p>
+
+            <p><strong>ধাপে ধাপে হারাম করার হিকমত (তাৎপর্য):</strong><br>
+            ১. জাহেলি যুগে আরবদের রন্ধ্রে রন্ধ্রে মদ্যপানের অভ্যাস মিশে ছিল; মদ ছিল তাদের দৈনন্দিন জীবনের অংশ।<br>
+            ২. হঠাৎ করে এক আদেশেই মদ হারাম করে দিলে মানুষের পক্ষে তা বর্জন করা অত্যন্ত কঠিন হতো এবং দ্বীন পালনে অনীহা সৃষ্টি হওয়ার আশঙ্কা ছিল।<br>
+            ৩. তাই ইসলামি শরিয়তের প্রজ্ঞাময় নীতির আলোকে প্রথমে মদের অপকারিতা তুলে ধরে মানসিক প্রস্তুতি তৈরি করা হয়েছে, এরপর নামাজের সময় নিষিদ্ধ করে অভ্যাসের রাশ টানা হয়েছে এবং সর্বশেষে চূড়ান্তভাবে হারাম ঘোষণা করা হয়েছে। ফলে সাহাবায়ে কিরাম কোনো দ্বিধা ছাড়াই মদিনার অলিতে-গলিতে মদের পাত্র ভেঙে ফেলেছিলেন।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৪ নং প্রশ্ন (D): كَمْ طَرِيقًا لِلِاسْتِدْلَالِ عَلَى التَّحْرِيمِ فِي الْآيَتَيْنِ الْمَذْكُورَتَيْنِ؟ وَكَيْفَ؟</h2>
+        <div class="answer">
+            <p>উল্লিখিত আয়াতদ্বয়ের মধ্যে মদ ও জুয়া হারাম হওয়ার প্রমাণ মোট দশটি শক্তিশালী উপায়ে পাওয়া যায়। নিচে তা উল্লেখ করা হলো—</p>
+
+            <p>১. ঈমানদারদের সম্বোধন (<span dir="rtl" lang="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا</span>): ঈমানদারদের বিশেষভাবে ডেকে বোঝানো হয়েছে যে, মদ ও জুয়া ঈমানের দাবির পরিপন্থী।<br>
+            ২. সীমাবদ্ধতাসূচক অব্যয় (<span dir="rtl" lang="ar">إِنَّمَا</span>): এর দ্বারা বোঝানো হয়েছে যে, এসব কাজ নিঃসন্দেহে ও চূড়ান্তভাবে শয়তানের কর্ম।<br>
+            ৩. মূর্তি ও ভাগ্য নির্ধারক তীরের সাথে তুলনা: মদ ও জুয়াকে শিরকপূর্ণ কাজ তথা পূজার বেদি ও তীরের সাথে একত্রে উল্লেখ করে এর ভয়াবহতা স্পষ্ট করা হয়েছে।<br>
+            ৪. অপবিত্র ঘোষণা (<span dir="rtl" lang="ar">رِجْسٌ</span>): এগুলোকে অপবিত্র ও ঘৃণিত বস্তু বলা হয়েছে, আর অপবিত্র বস্তু সর্বদা হারাম।<br>
+            ৫. শয়তানের কাজ আখ্যা দেওয়া (<span dir="rtl" lang="ar">مِّنْ عَمَلِ الشَّيْطَانِ</span>): শয়তানের কাজ সর্বাবস্থায় বর্জনীয় ও হারাম।<br>
+            ৬. বর্জনের সরাসরি আদেশ (<span dir="rtl" lang="ar">فَاجْتَنِبُوهُ</span>): শরিয়তের মূলনীতি অনুযায়ী, যেকোনো নিষেধাজ্ঞামূলক আদেশ (<span dir="rtl" lang="ar">أمر بالاجتناب</span>) হারাম সাব্যস্ত করে।<br>
+            ৭. সফলতাকে বর্জনের ওপর নির্ভরশীল করা (<span dir="rtl" lang="ar">لَعَلَّكُمْ تُفْلِحُونَ</span>): এতে বোঝা যায়, এগুলো বর্জন না করলে সফলতা অর্জন সম্ভব নয়।<br>
+            ৮. সামাজিক শত্রুতা ও বিদ্বেষ সৃষ্টি (<span dir="rtl" lang="ar">أَن يُوقِعَ بَيْنَكُمُ الْعَدَاوَةَ وَالْبَغْضَاءَ</span>): মুসলিম ভ্রাতৃত্ব বিনষ্টকারী প্রতিটি বিষয়ই হারাম।<br>
+            ৯. আল্লাহর জিকির ও নামাজ থেকে বিরত রাখা (<span dir="rtl" lang="ar">وَيَصُدَّكُمْ عَن ذِكْرِ اللَّهِ وَعَنِ الصَّلَاةِ</span>): যা মানুষকে ফরজ ইবাদত থেকে গাফেল করে, তা অবশ্যই হারাম।<br>
+            ১০. কঠোর ধমক ও প্রশ্নবোধক সতর্কতা (<span dir="rtl" lang="ar">فَهَلْ أَنتُم مُّنتَهُونَ</span>): এর অর্থ হলো ‘তোমরা অবশ্যই বিরত হও’, যা হারাম হওয়ার চূড়ান্ত ঘোষণা।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৪ নং প্রশ্ন (E): مَا مَعْنَى الْخَمْرِ؟ وَمَا الِاخْتِلَافُ فِيهِ بَيْنَ الْأَئِمَّةِ الْكِرَامِ؟ اُكْتُبْ مَعَ حُكْمِهِ مُدَلَّلًا وَمُفَصَّلًا.</h2>
+        <div class="answer">
+            <p><strong><span dir="rtl" lang="ar">الْخَمْرُ</span>-এর অর্থ:</strong><br>
+            আভিধানিক অর্থে যেকোনো বস্তু যা মানুষের বিবেক-বুদ্ধিকে আচ্ছাদিত বা লোপ করে দেয়, তাকে খামর বলে।</p>
+
+            <p><strong>খামর-এর সংজ্ঞা ও বিধান নিয়ে ইমামগণের মতভেদ:</strong></p>
+
+            <p>১. জমহুর ইমামগণের মত (ইমাম মালিক, ইমাম শাফেয়ী, ইমাম আহমদ ও ইমাম আবু ইউসুফ এবং ইমাম মুহাম্মদ রহ.-এর মত):<br>
+            তাঁদের মতে, আঙুরের রস ছাড়াও খেজুর, গম, যব, মধু বা যেকোনো শস্য থেকে তৈরি নেশাজাতীয় পানীয়ই প্রকৃত অর্থে ‘খামর’। সুতরাং এর সামান্য পরিমাণ পান করাও হারাম এবং এটি নাপাকে গলিজাহ (কঠিন অপবিত্র)।<br>
+            - দলিল: রাসূলুল্লাহ (সা.) বলেছেন—<br>
+            <span dir="rtl" lang="ar">«كُلُّ مُسْكِرٍ خَمْرٌ وَكُلُّ مُسْكِرٍ حَرَامٌ»</span><br>
+            অর্থ: প্রত্যেক নেশাজাতীয় দ্রব্যই খামর এবং প্রত্যেক নেশাজাতীয় দ্রব্যই হারাম। (সহীহ মুসলিম)</p>
+
+            <p>২. ইমাম আবু হানিফা (রহ.)-এর মত:<br>
+            ইমাম আবু হানিফা (রহ.)-এর মতে, আভিধানিক ও পারিভাষিক অর্থে প্রকৃত ‘খামর’ হলো কেবল কাঁচা আঙুরের রস থেকে গাঁজন প্রক্রিয়ায় তৈরি নেশাজাতীয় পানীয়। আর খেজুর, কিসমিস, গম বা যব থেকে তৈরি নেশাজাতীয় পানীয়কে শরাব বা ‘নাবীয’ (<span dir="rtl" lang="ar">نبيذ</span>) বলা হয়।<br>
+            - দলিল:<br>
+            ক. হাদিসে এসেছে— <span dir="rtl" lang="ar">«الْخَمْرُ مِنْ هَاتَيْنِ الشَّجَرَتَيْنِ: النَّخْلَةِ وَالْعِنَبَةِ»</span> (খামর তৈরি হয় এই দুটি গাছ থেকে: খেজুর ও আঙুর। - সহীহ মুসলিম)। আর সাহাবায়ে কিরামের যুগে আরবে সাধারণত আঙুরের রসকেই খামর বলা হতো।<br>
+            খ. নাবীযের ক্ষেত্রে হাদিসে নেশা সৃষ্টিকারী পরিমাণ পান করতে নিষেধ করা হয়েছে, যা প্রকৃত খামর থেকে এর নামগত পার্থক্য প্রমাণ করে।</p>
+
+            <p><strong>হুকুম বা বিধানগত ফলাফল (উভয় মতের সমন্বয়):</strong><br>
+            নামকরণের ক্ষেত্রে ইমাম আবু হানিফা (রহ.) এবং জমহুরের মধ্যে সামান্য পার্থক্য থাকলেও চূড়ান্ত হুকুম বা বিধানের ক্ষেত্রে সকল ইমাম একমত যে—<br>
+            ১. আঙুরের খামর হোক কিংবা অন্য যেকোনো ফল বা শস্যের নেশাজাতীয় পানীয় (নাবীয) হোক— যে বস্তুর বেশি পরিমাণ পান করলে নেশা হয়, তার এক ফোঁটা বা সামান্য পরিমাণ পান করাও সর্বসম্মতিক্রমে হারাম। রাসূলুল্লাহ (সা.) বলেছেন—<br>
+            <span dir="rtl" lang="ar">«مَا أَسْكَرَ كَثِيرُهُ فَقَلِيلُهُ حَرَامٌ»</span><br>
+            অর্থ: যে বস্তুর অধিক পরিমাণ নেশা সৃষ্টি করে, তার সামান্য পরিমাণও হারাম। (সুনানে আবু দাউদ ও তিরমিযী)<br>
+            ২. তবে ইমাম আবু হানিফা (রহ.)-এর মতে, আঙুরের খামর ব্যতীত অন্য নেশাজাতীয় পানীয় পান করলে শাস্তির ক্ষেত্রে কিছুটা পার্থক্য রয়েছে; যেমন— খামরের এক ফোঁটা পান করলেও হদ (৮০ বেত্রাঘাত) ওয়াজিব হয়, কিন্তু অন্য নাবীযের ক্ষেত্রে নেশাগ্রস্ত হলে তবেই হদ ওয়াজিব হয়। অবশ্য পরবর্তীতে হানাফি ফকিহগণ ফাসাদ ও ফিতনার আশঙ্কায় ইমাম মুহাম্মদ (রহ.)-এর মতের ওপরই ফতোয়া দিয়েছেন যে, সকল প্রকার নেশাজাতীয় পানীয়ই সমভাবে হারাম ও কঠোর শাস্তিযোগ্য।</p>
+        </div>
+    </article>
+</section>
+
+        <!-- পৃষ্ঠা ৫ -->
+<section class="question-group"
+         id="page-5" aria-label="৫ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        ﴿وَوَاعَدْنَا مُوسَىٰ ثَلَاثِينَ لَيْلَةً وَأَتْمَمْنَاهَا بِعَشْرٍ فَتَمَّ مِيقَاتُ رَبِّهِ أَرْبَعِينَ لَيْلَةً ۚ وَقَالَ مُوسَىٰ لِأَخِيهِ هَارُونَ اخْلُفْنِي فِي قَوْمِي وَأَصْلِحْ وَلَا تَتَّبِعْ سَبِيلَ الْمُفْسِدِينَ ۝ وَلَمَّا جَاءَ مُوسَىٰ لِمِيقَاتِنَا وَكَلَّمَهُ رَبُّهُ قَالَ رَبِّ أَرِنِي أَنظُرْ إِلَيْكَ ۚ قَالَ لَن تَرَانِي وَلَٰكِنِ انظُرْ إِلَى الْجَبَلِ فَإِنِ اسْتَقَرَّ مَكَانَهُ فَسَوْفَ تَرَانِي ۚ فَلَمَّا تَجَلَّىٰ رَبُّهُ لِلْجَبَلِ جَعَلَهُ دَكًّا وَخَرَّ مُوسَىٰ صَعِقًا ۚ فَلَمَّا أَفَاقَ قَالَ سُبْحَانَكَ تُبْتُ إِلَيْكَ وَأَنَا أَوَّلُ الْمُؤْمِنِينَ﴾
+    </div>
+
+    <div class="section-number">৫ নং প্রশ্ন ও উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৫ নং প্রশ্ন (A): تَرْجِمِ الْآيَاتِ الْمَرْقُومَةَ بِمَا يُوَضِّحُ الْمَطَالِبَ.</h2>
+        <div class="answer">
+            <p><strong>আয়াতদ্বয়ের অনুবাদ:</strong><br>
+            “আর আমি মূসাকে ত্রিশ রাতের প্রতিশ্রুতি দিয়েছিলাম এবং সেগুলোকে আরও দশ রাত দ্বারা পূর্ণ করেছিলাম; ফলে তাঁর পালনকর্তার নির্ধারিত সময় চল্লিশ রাত পূর্ণ হলো। আর মূসা তাঁর ভাই হারুনকে বললেন, ‘আমার সম্প্রদায়ের মধ্যে তুমি আমার স্থলাভিষিক্ত হয়ে থাকো, তাদের সংশোধন করতে থাকো এবং বিপর্যয় সৃষ্টিকারীদের পথ অনুসরণ করো না।’ অতঃপর মূসা যখন আমার নির্ধারিত সময়ে উপস্থিত হলেন এবং তাঁর পালনকর্তা তাঁর সাথে কথা বললেন, তখন তিনি বললেন, ‘হে আমার পালনকর্তা! আমাকে দর্শন দিন, আমি আপনাকে দেখব।’ আল্লাহ বললেন, ‘তুমি আমাকে কখনোই দেখতে পাবে না; বরং তুমি পাহাড়টির দিকে তাকাও, সেটি যদি নিজ স্থানে স্থির থাকে, তবে তুমি আমাকে দেখতে পাবে।’ অতঃপর যখন তাঁর পালনকর্তা পাহাড়ের ওপর স্বীয় জ্যোতি প্রকাশ করলেন, তখন তা পাহাড়টিকে চূর্ণ-বিচূর্ণ করে দিল এবং মূসা সংজ্ঞাহীন হয়ে পড়ে গেলেন। অতঃপর যখন তিনি সংজ্ঞা ফিরে পেলেন, তখন বললেন, ‘আপনি পবিত্র মহান! আমি আপনার নিকট তাওবা করছি এবং আমিই সর্বপ্রথম বিশ্বাস স্থাপনকারী।’”</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৫ নং প্রশ্ন (B): أَيُّ شَهْرٍ أُرِيدَ بِقَوْلِهِ: ﴿ثَلَاثِينَ لَيْلَةً﴾؟ وَمَا وَجْهُ الْإِتْمَامِ بِعَشْرٍ أُخْرَى؟ وَهَٰذِهِ الْعَشْرُ مِنْ أَيِّ شَهْرٍ؟</h2>
+        <div class="answer">
+            <p><strong>১. <span dir="rtl" lang="ar">﴿ثَلَاثِينَ لَيْلَةً﴾</span> দ্বারা উদ্দেশ্যকৃত মাস:</strong><br>
+            মুফাসসিরগণের সর্বসম্মত মতানুযায়ী, আয়াতে উল্লিখিত ‘ত্রিশ রাত’ বলতে আরবি জিলকদ (<span dir="rtl" lang="ar">ذو القعدة</span>) মাসের পূর্ণ ত্রিশ রাতকে বোঝানো হয়েছে।</p>
+
+            <p><strong>২. আরও দশ রাত দ্বারা পূর্ণ করার কারণ (<span dir="rtl" lang="ar">وجه الإتمام بعشر أخرى</span>):</strong><br>
+            হযরত মূসা (আ.) আল্লাহর সাথে কথোপকথনের প্রস্তুতির জন্য জিলকদ মাসের পূর্ণ ত্রিশ দিন রোজা রেখেছিলেন। মাস শেষে তিনি অনুভব করলেন যে, দীর্ঘ রোজার কারণে তাঁর মুখ থেকে কিছুটা গন্ধ বের হচ্ছে। তাই আল্লাহর দরবারে পবিত্র ও সুগন্ধযুক্ত অবস্থায় উপস্থিত হওয়ার উদ্দেশ্যে তিনি একটি গাছের ছাল বা ডাল দিয়ে মিসওয়াক করলেন। তখন ফেরেশতারা তাঁকে বললেন, “হে মূসা! আপনার মুখের রোজাদারের এই গন্ধ আমাদের নিকট মেশক-আম্বরের চেয়েও অধিক সুগন্ধময় ছিল; কিন্তু মিসওয়াক করার কারণে তা দূর হয়ে গেছে।” অতঃপর আল্লাহ তাআলা তাঁকে আরও দশ দিন রোজা রেখে চল্লিশ দিন পূর্ণ করার নির্দেশ দেন।</p>
+
+            <p><strong>৩. উক্ত দশ রাত কোন মাসের অন্তর্ভুক্ত:</strong><br>
+            পরবর্তী এই দশ রাত ছিল জিলহজ (<span dir="rtl" lang="ar">ذو الحجة</span>) মাসের প্রথম দশ রাত (১লা জিলহজ থেকে ১০ই জিলহজ পর্যন্ত)। ফলে জিলকদ মাসের ৩০ দিন এবং জিলহজ মাসের প্রথম ১০ দিন মিলে সর্বমোট ৪০ দিন পূর্ণ হয় এবং ১০ই জিলহজ কুরবানির দিন আল্লাহ তাআলা তূর পাহাড়ে হযরত মূসা (আ.)-এর সাথে সরাসরি কথা বলেন।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৫ নং প্রশ্ন (C): مَا وَجْهُ قَوْلِ الْمُفَسِّرِ: "مِنْ كُلِّ جِهَةٍ" فِي تَفْسِيرِ ﴿وَكَلَّمَهُ رَبُّهُ﴾؟ اُذْكُرْ أَقْوَالَ الْمُفَسِّرِينَ فِيهِ.</h2>
+        <div class="answer">
+            <p><strong>১. <span dir="rtl" lang="ar">﴿وَكَلَّمَهُ رَبُّهُ﴾</span>-এর ব্যাখ্যায় মুফাসসিরের ‘<span dir="rtl" lang="ar">مِنْ كُلِّ جِهَةٍ</span>’ বলার কারণ:</strong><br>
+            জালালাইন শরীফের মুফাসসির আল্লামা জালালুদ্দিন সুয়ূতী (রহ.) <span dir="rtl" lang="ar">﴿وَكَلَّمَهُ رَبُّهُ﴾</span>-এর ব্যাখ্যায় লিখেছেন ‘<span dir="rtl" lang="ar">بِلَا وَاسِطَةٍ مِنْ كُلِّ جِهَةٍ</span>’ (কোনো মাধ্যম ছাড়াই সব দিক থেকে)। এর কারণ হলো— আল্লাহ তাআলা কোনো নির্দিষ্ট দিক, স্থান বা সীমাবদ্ধতার অন্তর্ভুক্ত নন। যদি কোনো একটি নির্দিষ্ট দিক (যেমন ডান, বাম বা উপর) থেকে আওয়াজ আসত, তবে আল্লাহর জন্য দিক বা স্থান সাব্যস্ত হয়ে যেত, যা আল্লাহর পবিত্র সত্তার পরিপন্থী। তাই আল্লাহ তাআলা দিক ও স্থানের ঊর্ধ্বে থেকে মূসা (আ.)-এর সকল অঙ্গ-প্রত্যঙ্গের মাধ্যমে এবং চারপাশের সব দিক থেকে তাঁকে নিজ কালাম শ্রবণ করিয়েছিলেন।</p>
+
+            <p><strong>২. আল্লাহ তাআলার কথোপকথনের ধরন সম্পর্কে মুফাসসিরগণের মতামত:</strong><br>
+            - প্রথম মত (আহলুস সুন্নাহ ওয়াল জামাআতের মত): আল্লাহ তাআলা কোনো ফেরেশতা বা মধ্যস্থতাকারী ছাড়াই সরাসরি মূসা (আ.)-এর সাথে কথা বলেছেন। মূসা (আ.) আল্লাহর অনাদি কালাম শ্রবণ করেছেন, যা মানুষের শব্দ ও অক্ষরের মতো নয়; বরং তা আল্লাহর সত্তার সাথে সামঞ্জস্যপূর্ণ এক অলৌকিক সিফাত বা গুণ।<br>
+            - দ্বিতীয় মত (মুতাজিলা সম্প্রদায়ের মত): তাদের মতে, আল্লাহ তাআলা সরাসরি কথা বলেননি; বরং তিনি তূর পাহাড়ের একটি বৃক্ষের মধ্যে শব্দ সৃষ্টি করেছিলেন এবং মূসা (আ.) সেই বৃক্ষ থেকে সৃষ্ট আওয়াজ শ্রবণ করেছিলেন। (আহলুস সুন্নাহর আলেমগণ এই মতটি প্রত্যাখ্যান করেছেন; কারণ কুরআনে স্পষ্টভাবে আল্লাহ নিজেকে কথোপকথনকারী হিসেবে উল্লেখ করেছেন)।<br>
+            - তৃতীয় মত (ইমাম মাতুরিদী রহ.-এর ব্যাখ্যা): আল্লাহ তাআলা মূসা (আ.)-এর কর্ণেন্দ্রিয়ের পর্দা অপসারণ করে দিয়েছিলেন, যার ফলে তিনি কোনো মাধ্যম ছাড়াই সরাসরি আল্লাহর কালাম শ্রবণ ও উপলব্ধি করার বিশেষ যোগ্যতা লাভ করেছিলেন।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question" dir="rtl" lang="ar">৫ নং প্রশ্ন (D): إِلَى أَيِّ شَيْءٍ أَشَارَ اللَّهُ تَعَالَى بِقَوْلِهِ: ﴿لَن تَرَانِي﴾ دُونَ أَنْ يُرَى؟ وَمَا هِيَ كَيْفِيَّةُ التَّجَلِّي عَلَى الْجَبَلِ؟ وَمَا وَجْهُ التَّخْصِيصِ بِالْجَبَلِ؟</h2>
+        <div class="answer">
+            <p><strong>১. <span dir="rtl" lang="ar">﴿لَن تَرَانِي﴾</span> বলার মাধ্যমে আল্লাহর ইঙ্গিত (কেন ‘<span dir="rtl" lang="ar">لَنْ أُرَى</span>’ বলেননি):</strong><br>
+            আল্লাহ তাআলা এখানে ‘<span dir="rtl" lang="ar">لَنْ أُرَى</span>’ (আমাকে কখনো দেখা যাবে না) না বলে ‘<span dir="rtl" lang="ar">لَن تَرَانِي</span>’ (তুমি আমাকে দেখতে পাবে না) বলেছেন। এর মাধ্যমে আল্লাহ তাআলা দুটি সূক্ষ্ম বিষয়ের প্রতি ইঙ্গিত করেছেন—<br>
+            - প্রথমত: এটি ইহুদি ও মুতাজিলা সম্প্রদায়ের ভ্রান্ত আকিদা খণ্ডন করে, যারা বলে যে দুনিয়া বা আখিরাতে কখনোই আল্লাহকে দেখা সম্ভব নয়। আল্লাহ ‘<span dir="rtl" lang="ar">لَن تَرَانِي</span>’ বলে জানিয়েছেন যে, হে মূসা! এই পার্থিব জগতে তোমার বর্তমান দুর্বল চক্ষু দ্বারা তুমি আমাকে দেখতে পাবে না; কেননা দুনিয়ার নশ্বর চোখ আল্লাহর অসীম জ্যোতি সহ্য করার ক্ষমতা রাখে না। তবে আখিরাতে জান্নাতবাসীরা অবিনশ্বর চক্ষু লাভ করে অবশ্যই আল্লাহ তাআলার দিদার লাভ করবে।<br>
+            - দ্বিতীয়ত: আমাদের প্রিয় নবী হযরত মুহাম্মদ (সা.)-এর বিশেষ মর্যাদার প্রতি ইঙ্গিত করা হয়েছে যে, মূসা (আ.) দুনিয়াতে আল্লাহকে দেখতে না পেলেও মিরাজের রাতে মহানবী (সা.)-কে আল্লাহ তাআলা তাঁর দিদার দান করেছিলেন।</p>
+
+            <p><strong>২. পাহাড়ের ওপর তাজাল্লি বা জ্যোতি প্রকাশের ধরন (<span dir="rtl" lang="ar">كيفية التجلي</span>):</strong><br>
+            আল্লাহ তাআলা তাঁর সত্তার পূর্ণ জ্যোতি পাহাড়ের ওপর প্রকাশ করেননি; বরং হাদিসের বর্ণনা অনুযায়ী, কনিষ্ঠ আঙুলের অগ্রভাগের সামান্য পরিমাণ জ্যোতি বা নূরের একটি ক্ষুদ্র রশ্মি পাহাড়ের ওপর নিক্ষেপ করেছিলেন। তাতেই বিশাল ও সুদৃঢ় পাহাড়টি ভস্মীভূত ও চূর্ণ-বিচূর্ণ হয়ে মাটির সাথে মিশে যায়।</p>
+
+            <p><strong>৩. তাজাল্লির জন্য বিশেষভাবে পাহাড়কে নির্ধারণ করার কারণ (<span dir="rtl" lang="ar">وجه التخصيص بالجبل</span>):</strong><br>
+            - প্রথম কারণ: সমগ্র ভূপৃষ্ঠে পাহাড় হলো সবচেয়ে বিশাল, সুদৃঢ় ও শক্তিশালী সৃষ্টি। যদি পাহাড়ের মতো বিশাল ও কঠিন বস্তু আল্লাহর সামান্য জ্যোতি সহ্য করতে না পেরে চূর্ণ-বিচূর্ণ হয়ে যায়, তবে মূসা (আ.) সহজেই উপলবধি করতে পারবেন যে, মানুষের দুর্বল চক্ষু ও দেহ দ্বারা আল্লাহর দর্শন সহ্য করা কোনোভাবেই সম্ভব নয়।<br>
+            - দ্বিতীয় কারণ: কোনো জীবিত প্রাণীর ওপর তাজাল্লি ফেলা হলে সে তৎক্ষণাৎ ধ্বংস হয়ে যেত। তাই জড়বস্তু হওয়া সত্ত্বেও সবচেয়ে মজবুত সৃষ্টি হিসেবে পাহাড়কে নির্বাচন করা হয়েছিল, যাতে মূসা (আ.) চাক্ষুষ প্রমাণ দেখে সন্তুষ্ট হন।</p>
+        </div>
+    </article>
+</section>
+        
+     
+
+
+
+        <!-- নিচের নেভিগেশন -->
+        <footer class="bottom-pagination">
+
+            <button class="nav-btn"
+                    id="prev-btn"
+                    type="button"
+                    onclick="prevPage()"
+                    disabled>« Previous</button>
+
+            <span class="page-status"
+                  id="page-status"
+                  aria-live="polite">পৃষ্ঠা ১ / ৫</span>
+
+            <button class="nav-btn"
+                    id="next-btn"
+                    type="button"
+                    onclick="nextPage()">Next »</button>
+
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        let currentPage = 1;
+        let currentScale = 1;
+
+        const totalPages = 5;
+        const minScale = 0.7;
+        const maxScale = 1.6;
+
+        const banglaNumbers = ["০", "১", "২", "৩", "৪", "৫"];
+        const root = document.documentElement;
+
+        /* পৃষ্ঠা পরিবর্তন */
+        function updatePaginationUI() {
+            document.querySelectorAll(".question-group").forEach(
+                function (page) {
+                    page.classList.remove("active-page");
+                }
+            );
+
+            const activePage = document.getElementById(
+                "page-" + currentPage
+            );
+
+            if (activePage) {
+                activePage.classList.add("active-page");
+            }
+
+            document.querySelectorAll(".page-number-btn").forEach(
+                function (button) {
+                    const pageNumber = Number(button.dataset.page);
+                    const isActive = pageNumber === currentPage;
+
+                    button.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        button.setAttribute("aria-current", "page");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                }
+            );
+
+            document.getElementById("prev-btn").disabled =
+                currentPage === 1;
+
+            document.getElementById("next-btn").disabled =
+                currentPage === totalPages;
+
+            document.getElementById("page-status").textContent =
+                "পৃষ্ঠা " + banglaNumbers[currentPage] +
+                " / " + banglaNumbers[totalPages];
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* নির্দিষ্ট পৃষ্ঠা */
+        function goToPage(page) {
+            if (
+                Number.isInteger(page) &&
+                page >= 1 &&
+                page <= totalPages
+            ) {
+                currentPage = page;
+                updatePaginationUI();
+            }
+        }
+
+        /* পরবর্তী পৃষ্ঠা */
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        /* পূর্ববর্তী পৃষ্ঠা */
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        /* ফন্ট ছোট-বড় */
+        function changeFontSize(delta) {
+            const newScale = Math.round(
+                (currentScale + delta) * 10
+            ) / 10;
+
+            if (newScale >= minScale && newScale <= maxScale) {
+                currentScale = newScale;
+
+                root.style.setProperty(
+                    "--font-scale",
+                    currentScale
+                );
+            }
+        }
+
+        /* ফন্টের মূল আকার */
+        function resetFontSize() {
+            currentScale = 1;
+
+            root.style.setProperty(
+                "--font-scale",
+                currentScale
+            );
+        }
+
+        /* কিবোর্ড দিয়ে পৃষ্ঠা পরিবর্তন */
+        document.addEventListener("keydown", function (event) {
+            const target = event.target;
+
+            if (
+                target instanceof HTMLElement &&
+                (
+                    target.isContentEditable ||
+                    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"]
+                        .includes(target.tagName)
+                )
+            ) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                nextPage();
+            } else if (event.key === "ArrowLeft") {
+                prevPage();
+            }
+        });
+
+        /* প্রথম পৃষ্ঠা চালু */
+        updatePaginationUI();
+    </script>
+
+</body>
+</html>

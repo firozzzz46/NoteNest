@@ -1,0 +1,1268 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d5c3a">
+    <title>ইসলামিক প্রশ্নোত্তর</title>
+
+    <!-- বাংলা ও আরবি ফন্ট -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d5c3a;
+            --primary-dark: #084229;
+            --accent: #d4af37;
+            --question: #d32f2f;
+            --answer: #000000;
+            --text-dark: #1e293b;
+            --muted: #64748b;
+            --font-scale: 1;
+
+            --page-animation: 2.2s;
+            --item-animation: 1.8s;
+            --toolbar-animation: 2s;
+            --button-transition: 0.7s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Noto Serif Bengali', serif;
+            background: linear-gradient(
+                135deg,
+                #eef5f1 0%,
+                #f7f9f8 50%,
+                #eef3f0 100%
+            );
+            background-attachment: fixed;
+            color: var(--answer);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* =========================
+           উপরের কন্ট্রোল বার
+        ========================= */
+
+        .sticky-toolbar {
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 18px;
+            padding: 10px 14px;
+
+            border: 1px solid #e5d59b;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(13, 92, 58, 0.09);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            animation: toolbarEnter var(--toolbar-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .font-control-panel,
+        .page-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .font-btn,
+        .nav-btn,
+        .page-number-btn {
+            min-height: 38px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 9px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.15);
+
+            transition:
+                background var(--button-transition) ease,
+                color var(--button-transition) ease,
+                transform var(--button-transition)
+                    cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow var(--button-transition) ease;
+        }
+
+        .font-btn:hover,
+        .nav-btn:hover:not(:disabled),
+        .page-number-btn:hover {
+            background: var(--accent);
+            color: #111111;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .page-number-btn.active {
+            background: var(--accent);
+            color: var(--primary-dark);
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        /* =========================
+           মূল কনটেইনার
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            animation: containerEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           কিতাবের পরিচিতি
+        ========================= */
+
+        .book-header {
+            text-align: center;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .book-label {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-family: 'Amiri', serif;
+            font-size: calc(30px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .book-name {
+            color: var(--text-dark);
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 700;
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .book-year {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: calc(16px * var(--font-scale));
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+        }
+
+        /* =========================
+           প্রধান শিরোনাম
+        ========================= */
+
+        .main-title {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--primary);
+            font-size: calc(27px * var(--font-scale));
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 85px;
+            height: 3px;
+            margin: 7px auto 0;
+            border-radius: 5px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--accent),
+                transparent
+            );
+        }
+
+        /* =========================
+           প্রশ্নের পৃষ্ঠা
+        ========================= */
+
+        .question-group {
+            display: none;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 22px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .question-group.active-page {
+            display: block;
+
+            animation: pageEnter var(--page-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           আরবি ইবারত
+        ========================= */
+
+        .ibarot {
+            width: 100%;
+            margin-bottom: 18px;
+            padding: 16px;
+
+            border-right: 5px solid var(--primary);
+            border-radius: 8px;
+            background: #f8faf9;
+
+            color: #0f2d24;
+            font-family: 'Amiri', serif;
+            font-size: calc(28px * var(--font-scale));
+            line-height: 1.9;
+            text-align: right;
+
+            overflow-wrap: anywhere;
+        }
+
+        .question-group.active-page .ibarot {
+            animation: arabicEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        /* =========================
+           প্রশ্ন নম্বর
+        ========================= */
+
+        .section-number {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 16px;
+
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(17px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.12);
+        }
+
+        .question-group.active-page .section-number {
+            animation: numberEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        /* =========================
+           প্রশ্ন ও উত্তর
+        ========================= */
+
+        .qa-item {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 14px 4px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .qa-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .sub-question {
+            margin: 0 0 8px;
+            color: var(--question);
+            font-size: calc(21px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .answer {
+            margin: 0;
+            color: var(--answer);
+            font-size: calc(19px * var(--font-scale));
+            line-height: 1.9;
+            text-align: justify;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* প্রশ্নগুলো একটির পর একটি ধীরে দেখা যাবে */
+
+        .question-group.active-page .qa-item:nth-of-type(1) {
+            animation: answerEnter 1.9s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(2) {
+            animation: answerEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(3) {
+            animation: answerEnter 2.1s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(4) {
+            animation: answerEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.55s both;
+        }
+
+        /* =========================
+           নিচের পৃষ্ঠা নিয়ন্ত্রণ
+        ========================= */
+
+        .bottom-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px dashed #cbd5e1;
+
+            animation: textEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .page-status {
+            color: var(--primary);
+            font-size: calc(16px * var(--font-scale));
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* =========================
+           ধীর অ্যানিমেশন
+        ========================= */
+
+        @keyframes toolbarEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes containerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes arabicEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes numberEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes answerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 5px 4px;
+                background-attachment: scroll;
+            }
+
+            .sticky-toolbar {
+                top: 3px;
+                justify-content: center;
+                gap: 8px;
+                padding: 8px 5px;
+                margin-bottom: 10px;
+                border-radius: 10px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 5px;
+            }
+
+            .font-btn,
+            .nav-btn,
+            .page-number-btn {
+                min-height: 38px;
+                padding: 6px 9px;
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 14px 9px;
+                border-radius: 10px;
+            }
+
+            .book-header {
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+            }
+
+            .book-label {
+                font-size: calc(27px * var(--font-scale));
+            }
+
+            .book-name {
+                font-size: calc(21px * var(--font-scale));
+            }
+
+            .book-year {
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .main-title {
+                margin-bottom: 17px;
+                font-size: calc(23px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 12px 8px;
+                margin-bottom: 12px;
+                border-radius: 9px;
+            }
+
+            .ibarot {
+                padding: 12px 9px;
+                margin-bottom: 14px;
+                font-size: calc(23px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .section-number {
+                padding: 5px 13px;
+                font-size: calc(15px * var(--font-scale));
+            }
+
+            .qa-item {
+                padding: 12px 2px;
+                margin-bottom: 8px;
+            }
+
+            .sub-question {
+                margin-bottom: 6px;
+                font-size: calc(18px * var(--font-scale));
+                line-height: 1.75;
+            }
+
+            .answer {
+                font-size: calc(17px * var(--font-scale));
+                line-height: 1.8;
+                text-align: start;
+            }
+
+            .bottom-pagination {
+                justify-content: space-between;
+                gap: 8px;
+                margin-top: 16px;
+                padding-top: 12px;
+            }
+
+            .page-status {
+                font-size: calc(14px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ছোট মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 360px) {
+            body {
+                padding: 3px;
+            }
+
+            .sticky-toolbar {
+                gap: 5px;
+                padding: 6px 3px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 4px;
+            }
+
+            .font-btn,
+            .page-number-btn {
+                min-height: 34px;
+                padding: 5px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+
+            .container {
+                padding: 10px 6px;
+            }
+
+            .book-name {
+                font-size: calc(19px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 10px 6px;
+            }
+
+            .bottom-pagination .nav-btn {
+                padding: 6px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ট্যাবলেট
+        ========================= */
+
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                max-width: 850px;
+                padding: 22px;
+            }
+
+            .sticky-toolbar {
+                max-width: 850px;
+            }
+
+            .question-group {
+                padding: 20px;
+            }
+        }
+
+        /* =========================
+           কম্পিউটার ও ল্যাপটপ
+        ========================= */
+
+        @media screen and (min-width: 901px) {
+            body {
+                padding: 22px;
+            }
+
+            .container {
+                max-width: 1100px;
+                padding: 30px;
+            }
+
+            .sticky-toolbar {
+                max-width: 1100px;
+                padding: 12px 18px;
+            }
+
+            .question-group {
+                padding: 26px;
+                margin-bottom: 20px;
+            }
+
+            .ibarot {
+                padding: 20px;
+                font-size: calc(30px * var(--font-scale));
+            }
+
+            .sub-question {
+                font-size: calc(22px * var(--font-scale));
+            }
+
+            .answer {
+                font-size: calc(20px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .qa-item {
+                padding: 18px 5px;
+            }
+        }
+
+        /* অ্যানিমেশন কম পছন্দ করেন এমন ব্যবহারকারীদের জন্য */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- উপরের কন্ট্রোল বার -->
+    <nav class="sticky-toolbar" aria-label="লেখা ও পৃষ্ঠা নিয়ন্ত্রণ">
+
+        <div class="font-control-panel">
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(-0.1)"
+                    title="লেখা ছোট করুন">A−</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="resetFontSize()"
+                    title="মূল আকারে ফিরুন">Reset</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(0.1)"
+                    title="লেখা বড় করুন">A+</button>
+        </div>
+
+        <div class="page-indicators" aria-label="পৃষ্ঠা নির্বাচন">
+            <button class="page-number-btn active"
+                    type="button" data-page="1"
+                    onclick="goToPage(1)">1</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="2"
+                    onclick="goToPage(2)">2</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="3"
+                    onclick="goToPage(3)">3</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="4"
+                    onclick="goToPage(4)">4</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="5"
+                    onclick="goToPage(5)">5</button>
+        </div>
+    </nav>
+
+    <!-- মূল কনটেইনার -->
+    <main class="container">
+
+        <header class="book-header">
+            <div class="book-label" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <div class="book-name">
+                হেদায়া ৪থ খণ্ড
+            </div>
+
+            <div class="book-year">
+                হিজরি সন: 1438
+            </div>
+        </header>
+
+        <h1 class="main-title">বোর্ড পরীক্ষার প্রশ্ন+উত্তর (তানজীম বোর্ড)</h1>
+
+
+
+
+        <!-- পৃষ্ঠা ১ -->
+<section class="question-group active-page"
+         id="page-1" aria-label="১ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        قال: وليس للشريك في الطريق والشرب والجار شفعة مع الخليط في الرقبة، فإن سلم فالشفعة للشريك في الطريق، فإن سلم أخذها الجار
+    </div>
+
+    <div class="section-number">১ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন A: بين معنى الشفعة لغة واصطلاحاً، مع بيان سببها وشرطها.</h2>
+        <p class="answer"><strong>শুফআর শাব্দিক অর্থ:</strong><br>
+        شُفْعَة শব্দটি شَفْع শব্দ থেকে এসেছে। এর অর্থ জোড়া লাগানো, মিলানো বা বৃদ্ধি করা। যেহেতু শুফআকারী ব্যক্তি অপরের মালিকানাধীন অংশটি নিজের অংশের সাথে যুক্ত করে, তাই একে শুফআ বলা হয়।</p>
+        <p class="answer"><strong>শুফআর পারিভাষিক অর্থ:</strong><br>
+        ক্রয়কৃত স্থাবর সম্পত্তি ক্রেতার কেনা দাম ও আনুষঙ্গিক খরচের বিনিময়ে প্রতিবেশীর ক্ষতি দূর করার উদ্দেশ্যে জোরপূর্বক নিজের মালিকানায় নিয়ে নেওয়াকে শুফআ বলে।</p>
+        <p class="answer"><strong>শুফআর কারণ (سبب):</strong><br>
+        শুফআর মূল কারণ হলো বিক্রয়কৃত স্থাবর সম্পত্তির সাথে শুফআকারীর নিজের সম্পত্তির এমনভাবে মিলিত থাকা যা সহজে বিভাজ্য নয়। এর মূল উদ্দেশ্য হলো অপরিচিত বা ক্ষতিকর নতুন প্রতিবেশীর আগমন জনিত ক্ষতি ও কষ্ট দূর করা।</p>
+        <p class="answer"><strong>শুফআর শর্তাবলি (شروط):</strong><br>
+        ১. বিক্রয়কৃত সম্পত্তিটি স্থাবর (স্থায়ী সম্পত্তি) হতে হবে। স্থাবর নয় এমন বস্তু যেমন—কাপড়, পশু বা আসবাবপত্রে শুফআ চলে না।<br>
+        ২. বিক্রেতার মালিকানা সম্পূর্ণ অবসান হতে হবে, যাতে পুনরায় ফেরত নেওয়ার সুযোগ না থাকে।<br>
+        ৩. শুফআর কারণটি সম্পত্তি বিক্রির সময় এবং আদালতের ফয়সালা পর্যন্ত বিদ্যমান থাকতে হবে।<br>
+        ৪. বিক্রির খবর পাওয়ার সাথে সাথে কোনো প্রকার বিলম্ব না করে অবিলম্বে শুফআর দাবি উত্থাপন করতে হবে।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন B: اكتب الترتيب لحق الشفعة.</h2>
+        <p class="answer">হানাফি মাজহাব অনুযায়ী শুফআর অধিকার প্রাপ্তির ক্রমানুযায়ী তিনটি স্তর রয়েছে:<br>
+        ১. প্রথম স্তর (الخليط في الرقبة): বিক্রয়কৃত স্থাবর সম্পত্তির মূল অংশের প্রকৃত শরীক বা অংশীদার। এরা সবার আগে শুফআর অধিকার পাবেন।<br>
+        ২. দ্বিতীয় স্তর (الخليط في الحقوق): বিক্রয়কৃত সম্পত্তির অধিকার বা অনুষঙ্গের শরীক। যেমন—বিশেষ রাস্তা বা বিশেষ পানি/নালার অংশীদার।<br>
+        ৩. তৃতীয় স্তর (الجار الملاصق): সংলগ্ন প্রতিবেশী। অর্থাৎ যার সীমানা বিক্রয়কৃত সম্পত্তির সীমানার সাথে লেগে আছে, কিন্তু তাদের মাঝে কোনো যৌথ অংশীদারিত্ব নেই।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন C: من المراد بهذا الجار ؟ وما الاختلاف بين الأئمة في ثبوت الشفعة للجار ؟ اذكر مدللاً.</h2>
+        <p class="answer"><strong>'প্রতিবেশী' (الجار) বলতে কাকে বোঝানো হয়েছে:</strong><br>
+        এখানে الجار বলতে 'সংলগ্ন প্রতিবেশী' (الجار الملاصق) বোঝানো হয়েছে। অর্থাৎ যার বাড়ি বা জমির সীমানা সরাসরি বিক্রয়কৃত বাড়ি বা জমির সীমানার সাথে মিলে আছে এবং উভয়ের মাঝে কোনো সাধারণ চলাচলের রাস্তা বা বড় নদী ব্যবধান হিসেবে নেই।</p>
+        <p class="answer"><strong>প্রতিবেশীর শুফআর ব্যাপারে ইমামদের মতভেদ:</strong><br>
+        ১. ইমাম শাফেয়ী, ইমাম মালেক ও ইমাম আহমদ বিন হাম্বল (রহ.) এর মতামত:<br>
+        তাঁদের মতে, সংলগ্ন প্রতিবেশীর জন্য কোনো শুফআর অধিকার নেই, যদি জমির সীমানা নির্ধারিত হয়ে যায় এবং রাস্তা বা পানির ক্ষেত্রে কোনো অংশীদারিত্ব না থাকে।<br>
+        তাঁদের দলিল: রাসূলুল্লাহ (সা.) বলেছেন— "যখন সীমানা নির্ধারণ করা হয় এবং রাস্তা বণ্টন করে দেওয়া হয়, তখন আর কোনো শুফআ থাকে না।"<br>
+        ২. ইমাম আবু হানিফা ও তাঁর সাথীবর্গ (হানাফি মাজহাব) এর মতামত:<br>
+        যদি প্রথম দুই স্তরের (মূল সম্পত্তির অংশীদার ও রাস্তার অংশীদার) কেউ দাবিদার না থাকে, তবে সংলগ্ন প্রতিবেশীর জন্য শুফআর অধিকার সাব্যস্ত হবে।<br>
+        তাঁদের দলিল:<br>
+        রাসূলুল্লাহ (সা.) বলেছেন: الجار أحق بسقبه (প্রতিবেশী তার সংলগ্ন ঘরের বেশি হকদার)। এখানে 'সাকাব' অর্থ নিকটবর্তী বা সংলগ্ন হওয়া।<br>
+        রাসূলুল্লাহ (সা.) আরও বলেছেন: جار الدار أحق بالدار (ঘরের প্রতিবেশীই সেই ঘরের শুফআর বেশি হকদার)।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন D: ما المراد بالطريق الخاص والشرب الخاص؟ حرر مع بيان الاختلاف بين الفقهاء.</h2>
+        <p class="answer"><strong>বিশেষ রাস্তা (الطريق الخاص):</strong><br>
+        এমন রাস্তা যা জনসাধারণের জন্য উন্মুক্ত বা সাধারণ চলাচলের পথ নয়। যেমন—অন্ধগলি বা এমন পকেট রাস্তা যার একমাথা বন্ধ এবং কেবল ওই গলির বাসিন্দাদের যাতায়াতের জন্য ব্যবহৃত হয়।</p>
+        <p class="answer"><strong>বিশেষ নালা বা পানি (الشرب الخاص):</strong><br>
+        এমন ছোট খাল, নালা বা পানির স্রোত যা জনসাধারণের জন্য উন্মুক্ত নয়, বরং নির্দিষ্ট কিছু ব্যক্তি বা কৃষকের জমি সেচ দেওয়ার জন্য সংরক্ষিত থাকে।</p>
+        <p class="answer"><strong>ফকীহগণের মতভেদ ও পর্যালোচনা:</strong><br>
+        হানাফি মাজহাব মতে: বিশেষ রাস্তা বা বিশেষ পানির অংশীদারগণ অধিকারের দিক থেকে সংলগ্ন প্রতিবেশীর চেয়ে অগ্রগণ্য। কারণ, অধিকারের অংশীদারিত্ব সাধারণ প্রতিবেশীর চেয়ে শক্তিশালী সম্পর্ক তৈরি করে।<br>
+        শাফেয়ী মাজহাব মতে: জমি বা সীমানা যদি পৃথক হয়ে যায়, তবে বিশেষ রাস্তা বা পানির অংশীদারিত্বের কারণে শুফআর অধিকার জন্মায় না। তাঁদের মতে শুফআ কেবল মূল সম্পত্তির প্রকৃত অংশীদারের জন্যই খাস।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন E: قوله: "ولا يكون الرجل بالجذوع على الحائط شفيع شركة، ولكنه شفيع جوار؛ لأن العلة هي الشركة في العقار، وبوضع الجذوع لا يصير شريكاً في الدار، إلا أنه جار ملازق." أوضح المسألة المذكورة.</h2>
+        <p class="answer"><strong>মাসআলার বিবরণ ও স্পষ্টীকরণ:</strong><br>
+        ধরা যাক, এক ব্যক্তির একটি ঘর আছে এবং তার প্রতিবেশীর একটি কড়িকাঠ বা বরগা (الجذوع) ওই ঘরের দেয়ালের ওপর বসানো আছে। এখন যদি ওই ঘরটি মালিক বিক্রি করে দেয়, তবে যার কড়িকাঠ দেয়ালের ওপর আছে, সে 'মূল সম্পত্তির অংশীদার' হিসেবে প্রথম স্তরের শুফআ দাবি করতে পারবে না। তবে সে 'সংলগ্ন প্রতিবেশী' হিসেবে তৃতীয় স্তরের শুফআ দাবি করতে পারবে।</p>
+        <p class="answer"><strong>কারণ ও যুক্তি:</strong><br>
+        ১. শুফআর প্রথম স্তর অর্থাৎ অংশীদারিত্বের মূল কারণ হলো স্থাবর সম্পত্তির মূল গঠনে বা জমিতে প্রকৃত মালিকানার অংশ থাকা। কিন্তু অপরের দেয়ালে কেবল নিজের কড়িকাঠ রাখার অনুমতি পাওয়া বা অধিকার থাকাটা এক প্রকার ব্যবহারের অধিকার (حق ارتقاق) মাত্র। এর দ্বারা কেউ দেয়াল বা ঘরের মালিকানার অংশীদার হয়ে যায় না।<br>
+        ২. যেহেতু সে ঘরের মালিকানার অংশীদার নয়, তাই প্রথম স্তরের শুফআ সে পাবে না। তবে তার কড়িকাঠ যেহেতু দেয়ালের ওপর যুক্ত এবং তার ঘরটি সংলগ্ন, তাই সে সংলগ্ন প্রতিবেশী হিসেবে গণ্য হবে। প্রথম দুই স্তরের কোনো দাবিদার না থাকলে সে প্রতিবেশী হিসেবে অবশ্যই শুফআ পাবে।</p>
+    </article>
+
+</section>
+        
+        
+        <!-- পৃষ্ঠা ২ -->
+<section class="question-group"
+         id="page-2" aria-label="২ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        فلو دفعها ثلاث سنين، فلما نبت الزرع في السنة الأولى، ولم يستحصد حتى مات رب الأرض، تركت الأرض في يد المزارع حتى يستحصد الزرع، يقسم على الشرط، وتنتقض المزارعة فيما بقي من السنتين
+    </div>
+
+    <div class="section-number">২ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন A: ما معنى المزارعة لغة وشرعاً؟ هل المزارعة جائزة أم لا؟ بين الاختلاف مع الدلائل.</h2>
+        <p class="answer"><strong>মুযারাআর শাব্দিক অর্থ:</strong><br>
+        المزارعة শব্দটি الزرع (বীজ বপন করা বা ফসল ফলানো) থেকে উদ্ভূত। এর শাব্দিক অর্থ হলো পারস্পরিক বর্গা চাষ করা বা যৌথভাবে চাষাবাদ করা।</p>
+        <p class="answer"><strong>মুযারাআর পারিভাষিক অর্থ:</strong><br>
+        জমি ও শ্রমের পারস্পরিক অংশীদারিত্বের ভিত্তিতে ফসল উৎপাদনের উদ্দেশ্যে সম্পাদিত চুক্তিকে শরিয়তের পরিভাষায় মুযারাআ (বর্গা চাষ) বলে।</p>
+        <p class="answer"><strong>মুযারাআ জায়েয হওয়া না হওয়ার ব্যাপারে মতভেদ ও দলিল:</strong><br>
+        ১. ইমাম আবু হানিফা (রহ.) এর মতামত:<br>
+        তাঁর মতে মুযারাআ বা বর্গা চাষের চুক্তি করা ফাসিদ (অবৈধ) এবং নাজায়েয।<br>
+        দলিল: রাসূলুল্লাহ (সা.) মুযারাআ চুক্তি করতে নিষেধ করেছেন (نهى رسول الله صلى الله عليه وسلم عن المخابرة)। তাছাড়া এটি এক প্রকার অজ্ঞাত ও অনিশ্চিত পারিশ্রমিকের বিনিময় চুক্তি (অনিশ্চিত ইজারা), যা শরিয়তে নিষিদ্ধ।<br>
+        ২. সাহেবাইন (ইমাম আবু ইউসুফ ও ইমাম মুহাম্মদ রহ.) এবং জমহুর ফকীহগণের মতামত:<br>
+        তাঁদের মতে মুযারাআ বা বর্গা চাষের চুক্তি করা সম্পূর্ণ জায়েয এবং বৈধ। হানাফি মাজহাবে তাঁদের এই মতেরই ফতোয়া দেওয়া হয়।<br>
+        দলিল:<br>
+        রাসূলুল্লাহ (সা.) খায়বরবাসীদের সাথে উৎপাদিত ফসলের অর্ধেক দেওয়ার শর্তে জমি বর্গা দিয়েছিলেন (عامَل أهل خيبر بشطر ما يخرج منها من ثمر أو زرع)।<br>
+        খোলাফায়ে রাশেদিন এবং সাহাবায়ে কেরাম ব্যাপকভাবে মুযারাআ চুক্তি পরিচালনা করেছেন, যা ইজমা বা সর্বসম্মত আমল দ্বারা প্রমাণিত।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন B: كم وجها للمزارعة عند الصاحبين؟ وما هي؟ بين موضحاً.</h2>
+        <p class="answer"><strong>সাহেবাইন (রহ.) এর মতে মুযারাআ চুক্তির বৈধ রূপ বা পদ্ধতি:</strong><br>
+        সাহেবাইন (রহ.) এর মতে মুযারাআ চুক্তির মৌলিক উপাদান ৪টি: জমি, বীজ, বলদ/উপকরণ এবং শ্রম। এই উপাদানগুলোর বণ্টনের ওপর ভিত্তি করে মুযারাআ চুক্তির ৪টি রূপ বা সুরত তৈরি হয়। এর মধ্যে ৩টি সুরত সর্বসম্মতভাবে জায়েয এবং ১টি সুরত নাজায়েয।<br>
+        ১. প্রথম সুরত (জায়েয): জমি ও বীজ এক পক্ষের (জমির মালিকের), আর শ্রম ও বলদ/উপকরণ অন্য পক্ষের (চাষীর)। এটি শ্রমের ইজারা হিসেবে বৈধ।<br>
+        ২. দ্বিতীয় সুরত (জায়েয): জমি এক পক্ষের (মালিকের), আর বীজ, বলদ ও শ্রম অন্য পক্ষের (চাষীর)। এটি জমির ইজারা হিসেবে বৈধ।<br>
+        ৩. তৃতীয় সুরত (জায়েয): জমি, বীজ ও বলদ এক পক্ষের (মালিকের), আর কেবল শ্রম অন্য পক্ষের (চাষীর)। এটিও শ্রমের ইজারা হিসেবে বৈধ।<br>
+        ৪. চতুর্থ সুরত (নাজায়েয): জমি ও বলদ এক পক্ষের, আর বীজ ও শ্রম অন্য পক্ষের। এটি নাজায়েয, কারণ এখানে চাষীর বীজ ও শ্রমের বিপরীতে এমন বলদ ভাড়া নেওয়া হচ্ছে যা শরিয়তে ইজারার নিয়মবহির্ভূত।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন C: قوله: "فلو دفعها ثلاث سنين، فلما نبت الزرع في السنة الأولى، ولم يستحصد حتى مات رب الأرض، تركت الأرض في يد المزارع حتى يستحصد الزرع، يقسم على الشرط، وتنتقض المزارعة فيما بقي من السنتين" الشرح المسألة موضحاً بالدلائل.</h2>
+        <p class="answer"><strong>মাসআলার ব্যাখ্যা ও দলিল:</strong><br>
+        যদি কোনো ব্যক্তি ৩ বছরের জন্য বর্গা চাষের চুক্তি করে এবং প্রথম বছরে জমিতে ফসল গজানোর পর তা কাটার উপযোগী হওয়ার আগেই জমির মালিক মারা যায়, তবে শরিয়তের বিধান নিম্নরূপ:<br>
+        ১. প্রথম বছরের ফসলের বিধান:<br>
+        জমির মালিকের মৃত্যু হলেও ফসল কাটার উপযোগী হওয়া পর্যন্ত জমিটি চাষীর নিয়ন্ত্রণে রেখে দেওয়া হবে। ফসল পাকার পর তা চুক্তি অনুযায়ী বণ্টন করা হবে।<br>
+        দলিল ও যুক্তি: চুক্তিটি মালিকের মৃত্যুতে ভেঙে যাওয়ার কথা ছিল, কিন্তু চুক্তি তাৎক্ষণিক বাতিল করলে চাষীর বড় ধরনের ক্ষতি (ضرر) হবে। চাষীর এই ক্ষতি দূর করার জন্য শরিয়তের নিয়মানুযায়ী ফসল পাকা পর্যন্ত চুক্তিটি পরোক্ষভাবে জারি রাখা ওয়াজিব।<br>
+        ২. বাকি দুই বছরের বিধান:<br>
+        বাকি যে দুই বছর চুক্তির মেয়াদ অবশিষ্ট ছিল, সেই সময়ের জন্য মুযারাআ চুক্তিটি সম্পূর্ণ বাতিল বা ভঙ্গ (تنتقض) হয়ে যাবে।<br>
+        দলিল ও যুক্তি: মুযারাআ মূলত এক প্রকার ইজারা চুক্তি। আর হানাফি মাজহাবের অকাট্য নিয়ম হলো, ইজারা দাতা বা ইজারা গ্রহীতার মৃত্যু হলে ইজারা চুক্তি বাতিল হয়ে যায়। যেহেতু জমির মালিক মারা গেছেন, তাই জমিটি এখন ওয়ারিশদের মালিকানায় চলে গেছে। অতএব, ভবিষ্যৎ মেয়াদের জন্য মৃত ব্যক্তির চুক্তি আর কার্যকর থাকবে না।</p>
+    </article>
+
+</section>
+        
+
+
+<!-- পৃষ্ঠা ৩ -->
+<section class="question-group"
+         id="page-3" aria-label="৩ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        وإذا غلط رجلان، فذبح كل واحد منهما أضحية الآخر، أجزأ عنهما ولا ضمان عليهما
+    </div>
+
+    <div class="section-number">৩ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন A: ما معنى الأضحية لغة وشرعاً؟ وما سبب وجوبها وشرط وجوبها؟</h2>
+        <p class="answer"><strong>উদহিয়্যাহ (কোরবানি) এর শাব্দিক অর্থ:</strong><br>
+        الأضحية শব্দটি الأضحى বা الضحوة (পূর্বাহ্ন বা চাশতের সময়) থেকে এসেছে। যেহেতু ঈদুল আজহার দিন চাশতের সময়ে এই পশু জবেহ করা হয়, তাই একে উদহিয়্যাহ বা কোরবানি বলা হয়।</p>
+        <p class="answer"><strong>উদহিয়্যাহ (কোরবানি) এর পারিভাষিক অর্থ:</strong><br>
+        নির্দিষ্ট ইবাদতের নিয়তে, নির্দিষ্ট সময়ে (১০ থেকে ১২ই জিলহজ), নির্দিষ্ট প্রকারের গৃহপালিত পশু আল্লাহর সন্তুষ্টির উদ্দেশ্যে জবেহ করাকে শরিয়তের পরিভাষায় উদহিয়্যাহ বা কোরবানি বলে।</p>
+        <p class="answer"><strong>কোরবানি ওয়াজিব হওয়ার কারণ (سبب الوجوب):</strong><br>
+        কোরবানি ওয়াজিব হওয়ার কারণ হলো কোরবানির দিনগুলোর আগমন এবং আল্লাহর নিয়ামতের শুকরিয়া আদায় করা (الوقت وهو أيام النحر)।</p>
+        <p class="answer"><strong>কোরবানি ওয়াজিব হওয়ার শর্তাবলি (شروط الوجوب):</strong><br>
+        ১. ইসলাম (মুসলমান হওয়া)।<br>
+        ২. ইকামাত (মুসাফির না হওয়া, অর্থাৎ মুকিম হওয়া)।<br>
+        ৩. সচ্ছলতা বা নেসাব পরিমাণ মালের মালিক হওয়া (الغنى)।<br>
+        ৪. হুররিয়্যাত (স্বাধীন হওয়া, ক্রীতদাস না হওয়া)।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন B: الأضحية واجبة أم لا؟ بين اختلاف الأئمة بالدلائل.</h2>
+        <p class="answer"><strong>কোরবানি ওয়াজিব হওয়া না হওয়ার ব্যাপারে ইমামদের মতভেদ:</strong><br>
+        ১. ইমাম আবু হানিফা, ইমাম মুহাম্মদ ও ইমাম জুফার (রহ.) এর মতামত:<br>
+        তাঁদের মতে, শর্ত পূরণ সাপেক্ষে প্রত্যেক সচ্ছল মুকিম মুসলমানের ওপর কোরবানি করা ‘ওয়াজিব’ (واجب)। হানাফি মাজহাবের ফতোয়া এই মতের ওপরই।<br>
+        দলিল:<br>
+        আল্লাহ তাআলা নির্দেশ দিয়েছেন: فَصَلِّ لِرَبِّكَ وَانْحَرْ (আপনার রবের উদ্দেশ্যে সালাত আদায় করুন এবং কোরবানি করুন)। শরিয়তের নির্দেশ মূলত ওয়াজিবের তাকাজ্জা করে।<br>
+        রাসূলুল্লাহ (সা.) বলেছেন: مَنْ كَانَ لَهُ سَعَةٌ وَلَمْ يُضَحِّ فَلَا يَقْرَبَنَّ مُصَلَّانَا (যে ব্যক্তি সামর্থ্য থাকা সত্ত্বেও কোরবানি করল না, সে যেন আমাদের ঈদগাহের নিকটবর্তী না হয়)। এই কঠোর ধমক কেবল ওয়াজিব তরক করার কারণেই দেওয়া হয়।<br>
+        ২. ইমাম শাফেয়ী, ইমাম মালেক, ইমাম আহমদ এবং সাহেবাইনের (রহ.) মতামত:<br>
+        তাঁদের মতে, কোরবানি করা ওয়াজিব নয়, বরং এটি সুন্নাতে মুয়াক্কাদাহ (سنة مؤكدة)।<br>
+        দলিল: রাসূলুল্লাহ (সা.) বলেছেন: إِذَا دَخَلَ الْعَشْرُ وَأَرَادَ أَحَدُكُمْ أَنْ يُضَحِّيَ (যখন জিলহজের দশ দিন প্রবেশ করে এবং তোমাদের কেউ কোরবানি করার ইচ্ছা করে...)। এখানে 'ইচ্ছা করা' শব্দের মাধ্যমে বিষয়টিকে ঐচ্ছিক বা সুন্নাত প্রমাণ করা হয়েছে, ওয়াজিব নয়।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন C: قوله: "ولا التي ذهب أكثر أذنها وذنبها، وإن بقي أكثر الأذن والذنب جاز" أوضح المسألة، ثم بين اختلاف الأئمة في مقدار الأكثر بالدلائل مفصلاً.</h2>
+        <p class="answer"><strong>মাসআলার স্পষ্টীকরণ:</strong><br>
+        কোরবানির পশু সব ধরনের বড় ত্রুটি থেকে মুক্ত হতে হবে। যে পশুর কান বা লেজের অধিকাংশ অংশ কাটা বা নষ্ট হয়ে গেছে, তা দিয়ে কোরবানি করা নাজায়েয। পক্ষান্তরে, যদি কান বা লেজের অধিকাংশ অংশ অক্ষত বা ভালো থাকে (অল্প অংশ কাটা থাকে), তবে তা দিয়ে কোরবানি করা জায়েয।</p>
+        <p class="answer"><strong>'অধিকাংশ' (الأكثر) এর পরিমাণের ব্যাপারে ইমামদের মতভেদ ও দলিল:</strong><br>
+        ১. ইমাম আবু হানিফা ও ইমাম মুহাম্মদ (রহ.) এর মতামত:<br>
+        তাঁদের মতে, 'অধিকাংশ' বলতে অর্ধেকের বেশি অংশকে বোঝায়। অর্থাৎ যদি অর্ধেক বা অর্ধেকের কম অংশ কাটা থাকে তবে জায়েয, আর অর্ধেকের বেশি অংশ কাটা গেলে নাজায়েয।<br>
+        দলিল: শরিয়তের সাধারণ নিয়ম হলো, কোনো বস্তুর অধিকাংশ অংশই সেই বস্তুর স্থলাভিষিক্ত বা সমতুল্য গণ্য হয় (للأكثر حكم الكل)। তাই অর্ধেকের বেশি অংশ নষ্ট হলে পুরো কান বা লেজ নষ্ট হওয়ার মতোই গণ্য হবে।<br>
+        ২. ইমাম আবু ইউসুফ (রহ.) এর মতামত:<br>
+        তাঁর মতে, যদি কান বা লেজের এক-তৃতীয়াংশ বা তার কম কাটা থাকে তবে কোরবানি জায়েয। কিন্তু এক-তৃতীয়াংশের বেশি কাটা থাকলে কোরবানি নাজায়েয।<br>
+        দলিল: হযরত আলী (রা.) থেকে বর্ণিত হাদিসে এসেছে, রাসূলুল্লাহ (সা.) আমাদেরকে কান ও চোখ ভালোভাবে দেখে নেওয়ার নির্দেশ দিয়েছেন। আর শরিয়তে এক-তৃতীয়াংশকে (الثلث) অনেক বা বেশি হিসেবে গণ্য করা হয়েছে (والثلث كثير)।<br>
+        ৩. ইমাম শাফেয়ী (রহ.) এর মতামত:<br>
+        তাঁর মতে, কানের সামান্য অংশ কাটা গেলেও কোরবানি জায়েয হবে না। পুরো কান সম্পূর্ণ অক্ষত থাকতে হবে।<br>
+        দলিল: কোরবানির পশু ত্রুটিমুক্ত হওয়া শর্ত, আর সামান্য কাটাও এক ধরনের ত্রুটি (نقص)।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন D: قوله: "وإذا غلط رجلان، فذبح كل واحد منهما أضحية الآخر، أجزأ عنهما ولا ضمان عليهما." اشرح المسألة على نهج الشارح العلام مفصلاً.</h2>
+        <p class="answer"><strong>মাসআলার বিস্তারিত ব্যাখ্যা (হিদায়ার শরাহ অনুযায়ী):</strong></p>
+        <p class="answer"><strong>صورت المسألة (মাসআলার সুরত):</strong><br>
+        যদি দুজন ব্যক্তি কোরবানির দিনগুলোতে নিজ নিজ পশু নিয়ে জবেহ করার জন্য প্রস্তুত হয়, অতঃপর ভুলের কারণে একজন অন্যজনের পশু এবং অন্যজন প্রথম জনের পশু জবেহ করে ফেলে—তবে শরিয়তের হুকুম হলো, উভয়ের কোরবানি সহীহ বা আদায় হয়ে যাবে এবং একে অপরের ওপর কোনো জরিমানা বা ক্ষতিপূরণ (ضمان) ধার্য হবে না।</p>
+        <p class="answer"><strong>العلة والتوجيه (কারণ ও হিদায়া গ্রন্থকারের বিশ্লেষণ):</strong><br>
+        ১. কোরবানি আদায় হওয়ার কারণ:<br>
+        পশু জবেহ করার সময় মূলত আল্লাহর নামে উৎসর্গ করার নিয়ত ও জবেহ কার্যকর হওয়াই আসল উদ্দেশ্য। ভুলবশত পশুর রদবদল হলেও জবেহের কাজটি যথাস্থানে সম্পন্ন হয়েছে। যেহেতু প্রত্যেকেই কোরবানির নিয়তে জবেহ করেছে, তাই শরিয়তের দৃষ্টিতে এই ভুলটি ক্ষমার যোগ্য এবং মূল মালিকদের পক্ষ থেকেই কোরবানি সম্পন্ন হয়েছে বলে ধরে নেওয়া হবে।<br>
+        ২. জরিমানা বা ক্ষতিপূরণ ওয়াজিব না হওয়ার কারণ:<br>
+        সাধারণ নিয়ম অনুযায়ী অপরের মাল নষ্ট করলে জরিমানা দিতে হয়। কিন্তু এই মাসআলায় জরিমানা দিতে হবে না, কারণ:<br>
+        জবেহ করার পর প্রতিটি পশুর গোশত ও চামড়া নষ্ট হয়ে যায়নি, বরং তা নিজ নিজ মূল মালিকের কাছেই ফিরে যাচ্ছে।<br>
+        প্রত্যেকেই অপরজনের পশু জবেহ করার মাধ্যমে পরোক্ষভাবে একে অপরের কাজ সম্পাদন বা উপকার করেছে (إذن دلالة)।<br>
+        যেহেতু কেউ ক্ষতিগ্রস্ত হয়নি এবং প্রত্যেকেই জবেহকৃত অবস্থায় নিজের পশুর মালিকানা ফিরে পাচ্ছে, তাই এখানে ক্ষতিপূরণ (ضمان) আরোপ করার কোনো যৌক্তিক কারণ নেই।</p>
+    </article>
+
+</section>
+
+
+
+
+
+<!-- পৃষ্ঠা ৪ -->
+<section class="question-group"
+         id="page-4" aria-label="৪ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        এখানে আরবি ইবারত লিখুন...
+    </div>
+
+    <div class="section-number">৪ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন A: قول الفاسق يقبل في المعاملات، ولا يقبل في الديانات بين وجه الفرق بينهما بالتفصيل.</h2>
+        <p class="answer"><strong>পার্থক্যের কারণ ও বিবরণ:</strong><br>
+        ইসলামী শরিয়তে ফাসেক (প্রকাশ্যে পাপাচারী) ব্যক্তির খবরের গ্রহণযোগ্যতার ক্ষেত্রে মুয়ামালাত (লেনদেন) এবং দিয়ানাত (ধর্মীয় বিষয়) এর মাঝে স্পষ্ট পার্থক্য করা হয়েছে।</p>
+        <p class="answer"><strong>১. মুয়ামালাত বা লেনদেনের ক্ষেত্রে:</strong><br>
+        ক্রয়-বিক্রয়, আমানত, ইজারা ইত্যাদির ক্ষেত্রে ফাসেক ব্যক্তির কথা বা সংবাদ গ্রহণযোগ্য।<br>
+        পার্থক্যের কারণ: লেনদেন ও পার্থিব বিষয়গুলোর পরিধি অত্যন্ত ব্যাপক। যদি এখানে ফাসেক ব্যক্তির কথা সম্পূর্ণ বর্জন করা হয়, তবে মানুষের দৈনন্দিন জীবনযাত্রা সংকীর্ণ ও অচল হয়ে পড়বে (انسداد باب المعاملات)। তাছাড়া লেনদেনে সততার চেয়ে পারস্পরিক সম্মতি ও বাহ্যিক চুক্তিই মূল, তাই মানুষের সামাজিক প্রয়োজন ও সহজকরণের সুবিধার্থে ফাসেকের কথা এখানে গৃহীত হয়।</p>
+        <p class="answer"><strong>২. দিয়ানাত বা ধর্মীয় বিষয়ের ক্ষেত্রে:</strong><br>
+        হালাল-হারাম, কিবলা নির্ধারণ, নামাজের ওয়াক্ত, পানির পবিত্রতা বা দ্বীনি সংবাদ প্রদানের ক্ষেত্রে ফাসেক ব্যক্তির একক কথা গ্রহণযোগ্য নয়, যতক্ষণ না প্রবল ধারণা বা অন্য কোনো আলামত দ্বারা তা সত্য প্রমাণিত হয়।<br>
+        পার্থক্যের কারণ: ধর্মীয় বিষয়গুলো আল্লাহর হক এবং ইবাদতের সাথে সম্পৃক্ত, যা অত্যন্ত সংবেদনশীল। ফাসেক ব্যক্তি যেহেতু দ্বীনি বিষয়ে উদাসীন এবং আল্লাহর অবাধ্যতায় লিপ্ত, তাই ধর্মীয় বিষয়ে তার কথার ওপর পূর্ণ আস্থা রাখা যায় না। আল্লাহ তাআলা নির্দেশ দিয়েছেন: إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا (যদি কোনো ফাসেক তোমাদের কাছে কোনো সংবাদ নিয়ে আসে, তবে তা যাচাই করো)।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন B: متى يحل للرجل لبس الحرير والديباج؟ اكتب المسألة مع بيان الاختلاف بين الأئمة مدللاً.</h2>
+        <p class="answer"><strong>পুরুষের জন্য রেশম পরিধানের সাধারণ হুকুম:</strong><br>
+        পুরুষের জন্য রেশমি ও দীবায (উন্নত রেশম) কাপড় পরিধান করা সাধারণভাবে হারাম বা নিষিদ্ধ। তবে বিশেষ কিছু অবস্থায় এটি হালাল বা জায়েয হয়।</p>
+        <p class="answer"><strong>বিশেষ অবস্থায় পরিধানের হুকুম ও ইমামদের মতভেদ:</strong><br>
+        ১. যুদ্ধের ময়দানে (في الحرب) পরিধানের হুকুম:<br>
+        ইমাম আবু ইউসুফ ও ইমাম মুহাম্মদ (সাহেবাইন) এবং জমহুর ইমামদের মতে, যুদ্ধের ময়দানে কাফেরদের বিরুদ্ধে শৌর্যবীর্য প্রদর্শন ও আত্মরক্ষার জন্য পুরুষদের রেশমি কাপড় পরা জায়েয।<br>
+        দলিল: রাসূলুল্লাহ (সা.) হযরত যুবাইর ও আব্দুর রহমান ইবনে আউফ (রা.) কে বিশেষ প্রয়োজনে রেশম পরার অনুমতি দিয়েছিলেন।<br>
+        ইমাম আবু হানিফা (রহ.) এর মতে, যুদ্ধের ময়দানেও খাঁটি রেশমি কাপড় পরা মাকরূহে তাহরিমি (নাজায়েয)। তবে রেশম ও সুতা মিশ্রিত কাপড় (যার টানা সুতার এবং পোড়েন রেশমের) তা পরা জায়েয।<br>
+        দলিল: রাসূলুল্লাহ (সা.) এর সাধারণ নিষেধাজ্ঞা: حرم لباس الحرير والذهب على ذكور أمتي (আমার উম্মতের পুরুষদের জন্য রেশম ও সোনা হারাম করা হয়েছে)।<br>
+        ২. চুলকানি বা রোগের কারণে (لحكة أو مرض):<br>
+        তীব্র চুলকানি বা চর্মরোগের কারণে শরীর ঠাণ্ডা রাখার প্রয়োজনে রেশমি কাপড় পরা সর্বসম্মতভাবে জায়েয।<br>
+        ৩. কাপড়ের পাড় বা বর্ডার হিসেবে:<br>
+        কাপড়ের আঁচল, পাড় বা নকশায় যদি চার আঙুল পরিমাণ বা তার কম রেশম থাকে, তবে তা পুরুষদের জন্য ব্যবহার করা জায়েয।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন C: شد الأسنان بالذهب والفضة جائز أم لا ؟ بين بالوضاحة.</h2>
+        <p class="answer"><strong>রূপা দ্বারা দাঁত বাঁধানোর হুকুম:</strong><br>
+        যদি কারো দাঁত নড়ে যায় বা ভেঙে যায়, তবে রূপার তার বা পাত দিয়ে দাঁত বেঁধে রাখা বা সোজা করে রাখা সর্বসম্মতভাবে জায়েয।</p>
+        <p class="answer"><strong>সোনা দ্বারা দাঁত বাঁধানোর হুকুম ও ইমামদের মতভেদ:</strong><br>
+        ইমাম আবু হানিফা (রহ.) এর মতে: সোনা দিয়ে দাঁত বাঁধানো বা সোনা ব্যবহার করে দাঁত স্থায়ীভাবে স্থাপন করা মাকরূহে তাহরিমি (নাজায়েয)।<br>
+        দলিল: পুরুষের জন্য সোনা ব্যবহার করা শরিয়তে হারাম। আর রূপা দ্বারা যখন প্রয়োজন পূরণ সম্ভব, তখন সোনার মতো হারাম বস্তু ব্যবহারের অনুমতি দেওয়া যায় না।<br>
+        সাহেবাইন (ইমাম আবু ইউসুফ ও ইমাম মুহাম্মদ রহ.) এর মতে: প্রয়োজনে সোনা দিয়ে দাঁত বাঁধানো বা সোনা ব্যবহার করা সম্পূর্ণ জায়েয। ফতোয়া এই মতের ওপরই।<br>
+        দলিল: সাহাবী হযরত আরফাজাহ ইবনে আসআদ (রা.) এর নাক যখন কুলাবের যুদ্ধে কেটে গিয়েছিল, তখন রাসূলুল্লাহ (সা.) তাকে সোনার তৈরি একটি নাক ব্যবহার করার নির্দেশ দিয়েছিলেন (أمره النبي صلى الله عليه وسلم أن يتخذ أنفاً من ذهب)। কিয়াস বা যুক্তির নিরিখে দাঁতের মাসআলাটিও নাকের মতোই। কারণ রূপা ব্যবহার করলে মুখে দুর্গন্ধের সৃষ্টি হতে পারে, যা সোনা ব্যবহারে হয় না।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন D: ماذا حكم إلباس الذكور من الصبيان الذهب والحرير ؟ بين.</h2>
+        <p class="answer"><strong>নাবালক ছেলেদের সোনা ও রেশম পরানোর হুকুম:</strong><br>
+        নাবালক ছেলেদের সোনা ও রেশমি কাপড় পরিধান করানো মাকরূহে তাহরিমি (গুনাহের কাজ)।</p>
+        <p class="answer"><strong>মাসআলার কারণ ও ফিকহি বিশ্লেষণ:</strong><br>
+        যদিও নাবালক শিশুরা শরিয়তের বিধান পালনে বাধ্য নয় (غير مكلف) এবং তাদের ওপর কোনো গুনাহ বা শাস্তি সরাসরি বর্তায় না, তবুও যে অভিভাবক (পিতা, মাতা বা দায়িত্বশীল) তাদের এই সোনা বা রেশম পরিধান করাবে, সে গুনাহগার হবে। কারণ রাসূলুল্লাহ (সা.) সোনা ও রেশমকে উম্মতের পুরুষদের (ذكور أمتي) জন্য হারাম করেছেন, যার অন্তর্ভুক্ত ছোট ছেলেরাও। তাছাড়া শৈশব থেকেই হারামে অভ্যস্ত করানো হলে বড় হয়েও তাদের মাঝে এই প্রবণতা থেকে যায়, যা বন্ধ করা অভিভাবকের দায়িত্ব।</p>
+    </article>
+
+</section>
+
+        
+<!-- পৃষ্ঠা ৫ -->
+<section class="question-group"
+         id="page-5" aria-label="৫ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        وإذا سلمه إليه فقبضه دخل في ضمانه
+    </div>
+
+    <div class="section-number">৫ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৫ নং প্রশ্ন A: بين معنى الرهن لغة واصطلاحاً.</h2>
+        <p class="answer"><strong>রাহনের শাব্দিক অর্থ:</strong><br>
+        الرهن শব্দের শাব্দিক অর্থ হলো حبس (আটকে রাখা বা অবরুদ্ধ করা) অথবা ثبوت ودوام (স্থায়ী ও টেকসই হওয়া)।</p>
+        <p class="answer"><strong>রাহনের পারিভাষিক অর্থ:</strong><br>
+        ঋণ বা পাওনা আদায়ের নিশ্চয়তা স্বরূপ কোনো মাল বা স্থাবর সম্পত্তি পাওনাদারের নিকট শরিয়তসম্মত উপায়ে আটকে রাখাকে রাহন (বন্ধক) বলে; যাতে ঋণগ্রহীতা ঋণ পরিশোধে ব্যর্থ হলে পাওনাদার ওই বন্ধকী বস্তু বিক্রি করে নিজের পাওনা উসুল করতে পারে।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৫ নং প্রশ্ন B: القبض في انعقاد الرهن شرط، أم ينعقد بالإيجاب والقبول فقط؟ وضح المسألة حق التوضيح مدللاً.</h2>
+        <p class="answer"><strong>বন্ধকী বস্তু হস্তগত করার (قبض) হুকুম:</strong><br>
+        হানাফি মাজহাবের সুনিশ্চিত সিদ্ধান্ত অনুযায়ী, বন্ধক চুক্তি পূর্ণাঙ্গ ও কার্যকর (لازم) হওয়ার জন্য বন্ধক গ্রহীতা কর্তৃক বন্ধকী বস্তুটি নিজের দখলে নেওয়া বা হস্তগত করা (القبض) একটি অপরিহার্য শর্ত (شرط تمامه ولزومه)। কেবল ইজাব ও কবুল (প্রস্তাব ও গ্রহণ) দ্বারা বন্ধক চুক্তিটি সম্পাদিত (انعقاد) হলেও তা চূড়ান্তভাবে কার্যকর হয় না। হস্তগত করার আগে বন্ধক দাতা চাইলে চুক্তি বাতিল করতে পারে।</p>
+        <p class="answer"><strong>দলিল ও যুক্তি:</strong><br>
+        ১. আল-কুরআনের স্পষ্ট বাণী: আল্লাহ তাআলা বলেন— فَرِهَانٌ مَّقْبُوضَةٌ (অতঃপর বন্ধকী বস্তু হস্তগত করা উচিত)। এখানে বন্ধককে 'মাকবুযাহ' বা হস্তগত করার সাথে শর্তযুক্ত করা হয়েছে।<br>
+        ২. যৌক্তিক কারণ: বন্ধক চুক্তিটি হলো এক প্রকার অনুদান বা অনুগ্রহমূলক জিম্মাদারি (تبرع)। আর শরিয়তের নিয়ম হলো, যেকোনো অনুগ্রহমূলক চুক্তি (যেমন হিবা বা দান) যতক্ষণ না গ্রহীতার হস্তগত হয়, ততক্ষণ তা অসম্পূর্ণ ও অকার্যকর থাকে।</p>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৫ নং প্রশ্ন C: قوله: "وإذا سلمه إليه فقبضه دخل في ضمانه" اذكر المسألة، مع بيان اختلاف الأئمة العظام، وترجيح مذهبك المختار.</h2>
+        <p class="answer"><strong>মাসআলার বিবরণ:</strong><br>
+        যখন বন্ধক দাতা বন্ধকী বস্তুটি বন্ধক গ্রহীতার নিকট হস্তান্তর করে এবং গ্রহীতা তা নিজের দখলে নেয়, তখন বন্ধকী বস্তুটি গ্রহীতার জিম্মাদারিতে (ضمان) চলে যায়। এই অবস্থায় বস্তুটি যদি গ্রহীতার কাছে থাকা অবস্থায় নষ্ট বা ধ্বংস হয়ে যায়, তবে এর দায় কার ওপর বর্তাবে এবং ঋণের কী হবে—এ বিষয়ে ইমামগণের মাঝে মতভেদ রয়েছে।</p>
+        <p class="answer"><strong>ইমামগণের মতভেদ:</strong><br>
+        ১. ইমাম শাফেয়ী (রহ.) এর মতামত:<br>
+        বন্ধকী বস্তুটি গ্রহীতার নিকট আমানত (أمانة) হিসেবে থাকবে। অতএব, গ্রহীতার অবহেলা বা সীমালঙ্ঘন ছাড়া যদি বস্তুটি এমনিতেই নষ্ট হয়ে যায়, তবে গ্রহীতার ওপর কোনো জরিমানা আসবে না এবং মূল ঋণ যেভাবে ছিল সেভাবেই বহাল থাকবে।<br>
+        ২. ইমাম আবু হানিফা ও হানাফি ফকীহগণের মতামত (মাজহাবে মুখতার):<br>
+        হস্তগত করার পর বন্ধকী বস্তুটি গ্রহীতার নিকট আংশিক আমানত এবং আংশিক জরিমানা বা দায়ের (ضمان) অন্তর্ভুক্ত হয়। যদি বস্তুটি নষ্ট হয়ে যায়, তবে বন্ধকী বস্তুর মূল্যমান অনুযায়ী ঋণ বিলুপ্ত বা পরিশোধ হয়ে গেছে বলে গণ্য হবে।</p>
+        <p class="answer"><strong>হানাফি মাজহাবের বিস্তারিত ও অগ্রগণ্য নিয়ম (ترجيح المذهب):</strong><br>
+        যদি বন্ধকী বস্তুর মূল্য ঋণের পরিমাণের সমান হয়, তবে বস্তুটি নষ্ট হওয়ার সাথে সাথে পুরো ঋণ মওকুফ হয়ে যাবে।<br>
+        যদি বস্তুর মূল্য ঋণের চেয়ে বেশি হয় (যেমন ঋণ ১০০ টাকা, বস্তুর মূল্য ১৫০ টাকা), তবে ঋণের সমপরিমাণ (১০০ টাকা) মওকুফ হবে এবং অতিরিক্ত অংশ (৫০ টাকা) আমানত নষ্ট হওয়ার কারণে মওকুফ হবে না (অর্থাৎ অতিরিক্ত অংশের জন্য গ্রহীতা দায়ী থাকবে না)।<br>
+        যদি বস্তুর মূল্য ঋণের চেয়ে কম হয় (যেমন ঋণ ১০০ টাকা, বস্তুর মূল্য ৮০ টাকা), তবে বস্তুর মূল্য সমপরিমাণ (৮০ টাকা) ঋণ মওকুফ হবে এবং অবশিষ্ট ২০ টাকা ঋণগ্রহীতাকে পরিশোধ করতে হবে।</p>
+        <p class="answer"><strong>হানাফি মাজহাবের পক্ষে দলিল ও যৌক্তিকতা:</strong><br>
+        সাহাবী হযরত আতা (রহ.) থেকে বর্ণিত, রাসূলুল্লাহ (সা.) বন্ধক রাখা একটি ঘোড়া মারা যাওয়ার ঘটনায় ফয়সালা দিয়েছিলেন যে, "ঋণ বিলুপ্ত হয়ে গেছে" (ذهب الحق بما فيه)। তাছাড়া বন্ধকের মূল উদ্দেশ্যই হলো ঋণের নিরাপত্তা দেওয়া, তাই বস্তু নষ্ট হলে ঋণও উসুল হয়েছে ধরা না হলে বন্ধকের উদ্দেশ্য ব্যাহত হয়। অতএব, হানাফি মাজহাবের এই মতটিই অধিক যুক্তিযুক্ত ও ফতোয়ার জন্য নির্ধারিত।</p>
+    </article>
+
+</section>
+
+
+
+        <!-- নিচের নেভিগেশন -->
+        <footer class="bottom-pagination">
+
+            <button class="nav-btn"
+                    id="prev-btn"
+                    type="button"
+                    onclick="prevPage()"
+                    disabled>« Previous</button>
+
+            <span class="page-status"
+                  id="page-status"
+                  aria-live="polite">পৃষ্ঠা ১ / ৫</span>
+
+            <button class="nav-btn"
+                    id="next-btn"
+                    type="button"
+                    onclick="nextPage()">Next »</button>
+
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        let currentPage = 1;
+        let currentScale = 1;
+
+        const totalPages = 5;
+        const minScale = 0.7;
+        const maxScale = 1.6;
+
+        const banglaNumbers = ["০", "১", "২", "৩", "৪", "৫"];
+        const root = document.documentElement;
+
+        /* পৃষ্ঠা পরিবর্তন */
+        function updatePaginationUI() {
+            document.querySelectorAll(".question-group").forEach(
+                function (page) {
+                    page.classList.remove("active-page");
+                }
+            );
+
+            const activePage = document.getElementById(
+                "page-" + currentPage
+            );
+
+            if (activePage) {
+                activePage.classList.add("active-page");
+            }
+
+            document.querySelectorAll(".page-number-btn").forEach(
+                function (button) {
+                    const pageNumber = Number(button.dataset.page);
+                    const isActive = pageNumber === currentPage;
+
+                    button.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        button.setAttribute("aria-current", "page");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                }
+            );
+
+            document.getElementById("prev-btn").disabled =
+                currentPage === 1;
+
+            document.getElementById("next-btn").disabled =
+                currentPage === totalPages;
+
+            document.getElementById("page-status").textContent =
+                "পৃষ্ঠা " + banglaNumbers[currentPage] +
+                " / " + banglaNumbers[totalPages];
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* নির্দিষ্ট পৃষ্ঠা */
+        function goToPage(page) {
+            if (
+                Number.isInteger(page) &&
+                page >= 1 &&
+                page <= totalPages
+            ) {
+                currentPage = page;
+                updatePaginationUI();
+            }
+        }
+
+        /* পরবর্তী পৃষ্ঠা */
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        /* পূর্ববর্তী পৃষ্ঠা */
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        /* ফন্ট ছোট-বড় */
+        function changeFontSize(delta) {
+            const newScale = Math.round(
+                (currentScale + delta) * 10
+            ) / 10;
+
+            if (newScale >= minScale && newScale <= maxScale) {
+                currentScale = newScale;
+
+                root.style.setProperty(
+                    "--font-scale",
+                    currentScale
+                );
+            }
+        }
+
+        /* ফন্টের মূল আকার */
+        function resetFontSize() {
+            currentScale = 1;
+
+            root.style.setProperty(
+                "--font-scale",
+                currentScale
+            );
+        }
+
+        /* কিবোর্ড দিয়ে পৃষ্ঠা পরিবর্তন */
+        document.addEventListener("keydown", function (event) {
+            const target = event.target;
+
+            if (
+                target instanceof HTMLElement &&
+                (
+                    target.isContentEditable ||
+                    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"]
+                        .includes(target.tagName)
+                )
+            ) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                nextPage();
+            } else if (event.key === "ArrowLeft") {
+                prevPage();
+            }
+        });
+
+        /* প্রথম পৃষ্ঠা চালু */
+        updatePaginationUI();
+    </script>
+
+</body>
+</html>

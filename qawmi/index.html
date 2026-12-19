@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qawmi — NoteNest</title>
+    <link rel="icon" href="../icons/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-soft: #f5f8f6;
+            --bg-pure: #fbfdfb;
+            --panel: rgba(255, 255, 255, 0.88);
+            --line: rgba(11, 93, 68, 0.16);
+            --emerald: #0b5d44;
+            --emerald-glow: #10b981;
+            --gold: #c89d28;
+            --text: #0f2920;
+            --muted: #4b695d;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: 'Kalpurush', 'Poppins', sans-serif;
+            background-color: var(--bg-soft);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.11), transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(200, 157, 40, 0.12), transparent 46%),
+                radial-gradient(circle at 50% 95%, rgba(11, 93, 68, 0.08), transparent 50%),
+                linear-gradient(180deg, var(--bg-pure) 0%, var(--bg-soft) 100%);
+            background-size: 160% 160%;
+            animation: ambientDrift 28s ease-in-out infinite alternate;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @keyframes ambientDrift {
+            0% {
+                background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%;
+            }
+            50% {
+                background-position: 60% 35%, 30% 60%, 50% 40%, 0% 0%;
+            }
+            100% {
+                background-position: 100% 80%, 10% 25%, 50% 0%, 0% 0%;
+            }
+        }
+
+        @keyframes slowRise {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes goldShimmer {
+            0%, 100% {
+                box-shadow: 0 12px 32px rgba(11, 93, 68, 0.06), 0 0 0 rgba(200, 157, 40, 0);
+            }
+            50% {
+                box-shadow: 0 20px 44px rgba(11, 93, 68, 0.11), 0 0 24px rgba(200, 157, 40, 0.18);
+            }
+        }
+
+        @keyframes cardShimmer {
+            0% {
+                transform: translateX(-145%);
+            }
+            55% {
+                transform: translateX(145%);
+            }
+            100% {
+                transform: translateX(145%);
+            }
+        }
+
+        @keyframes softPulse {
+            0%, 100% {
+                opacity: 0.78;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            background: rgba(251, 253, 251, 0.84);
+            border-bottom: 1px solid var(--line);
+            animation: slowRise 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--emerald);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .brand:hover {
+            transform: translateX(4px);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 10px 2px 10px 2px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--emerald);
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--line);
+            transition:
+                background-color 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                color 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-btn:hover,
+        .nav-btn.primary {
+            background: var(--emerald);
+            color: #ffffff;
+            border-color: var(--emerald);
+            transform: translateY(-2px);
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 34px auto 60px;
+            padding: 0 18px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 28px;
+            animation: slowRise 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .salam {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            color: var(--emerald);
+            margin: 0 0 6px;
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+            letter-spacing: 2px;
+            color: var(--text);
+        }
+
+        .hero p {
+            margin: 8px auto 0;
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .search-box {
+            max-width: 520px;
+            margin: 0 auto 30px;
+            animation: slowRise 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text);
+            font-family: 'Kalpurush', 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 8px 24px rgba(11, 93, 68, 0.05);
+            user-select: text;
+            -webkit-user-select: text;
+            transition: border-color 0.9s ease, box-shadow 0.9s ease, transform 0.9s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 12px 28px rgba(200, 157, 40, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            background: var(--panel);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--line);
+            border-radius: 22px 6px 22px 6px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            overflow: hidden;
+            opacity: 0;
+            animation:
+                slowRise 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                goldShimmer 12s ease-in-out infinite;
+            transition:
+                transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 25%, rgba(200, 157, 40, 0.14) 50%, transparent 75%);
+            transform: translateX(-145%);
+            animation: cardShimmer 11s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.25s, 0s; }
+        .card:nth-child(2) { animation-delay: 0.6s, 1.3s; }
+        .card:nth-child(3) { animation-delay: 0.95s, 2.6s; }
+        .card:nth-child(4) { animation-delay: 1.3s, 3.9s; }
+        .card:nth-child(5) { animation-delay: 1.65s, 5.2s; }
+        .card:nth-child(6) { animation-delay: 2.0s, 6.5s; }
+        .card:nth-child(7) { animation-delay: 2.35s, 7.8s; }
+        .card:nth-child(8) { animation-delay: 2.7s, 9.1s; }
+        .card:nth-child(9) { animation-delay: 3.05s, 10.4s; }
+
+        .card:nth-child(1)::before { animation-delay: 0.8s; }
+        .card:nth-child(2)::before { animation-delay: 1.8s; }
+        .card:nth-child(3)::before { animation-delay: 2.8s; }
+        .card:nth-child(4)::before { animation-delay: 3.8s; }
+        .card:nth-child(5)::before { animation-delay: 4.8s; }
+        .card:nth-child(6)::before { animation-delay: 5.8s; }
+        .card:nth-child(7)::before { animation-delay: 6.8s; }
+        .card:nth-child(8)::before { animation-delay: 7.8s; }
+        .card:nth-child(9)::before { animation-delay: 8.8s; }
+
+        .card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(200, 157, 40, 0.58);
+            box-shadow: 0 26px 52px rgba(11, 93, 68, 0.14);
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 10px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+            animation: softPulse 7s ease-in-out infinite;
+        }
+
+        .card h2 {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+            color: var(--emerald);
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .card-link {
+            align-self: flex-start;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            background: rgba(200, 157, 40, 0.12);
+            border: 1px solid rgba(200, 157, 40, 0.55);
+            color: #8f6b0c;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition:
+                background-color 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                color 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-link:hover {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .foot {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            animation: slowRise 3.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .foot a {
+            color: var(--emerald);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            .card {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#0b5d44"/>
+                    <path d="M12 28V12L28 28V12" stroke="#e5c158" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>NoteNest</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-btn primary">← Home</a>
+                <a href="../alia/index.html" class="nav-btn">Alia</a>
+                <a href="../docs/index.html" class="nav-btn">Docs</a>
+                <a href="../contact/index.html" class="nav-btn">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <p class="salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+            <h1>QAWMI ARCHIVE</h1>
+            <p>কওমি মাদ্রাসার জামাতভিত্তিক কিতাব, শরাহ, তাহকিক ও নোটের মূল ড্যাশবোর্ড।</p>
+        </section>
+
+        <div class="search-box">
+            <input type="search" id="searchInput" placeholder="জামাত বা কিতাবের নাম দিয়ে খুঁজুন...">
+        </div>
+
+        <section class="grid" id="cardsGrid">
+            <article class="card" data-title="ইবতিদাইয়্যাহ দহম jamat">
+                <div>
+                    <span class="tag">JAMAT</span>
+                    <h2>ইবতিদাইয়্যাহ / দহম</h2>
+                    <p>প্রাথমিক কিতাব, কায়দা, তাজবিদ ও ভিত্তিমূলক নোটসমূহ।</p>
+                </div>
+                <a href="ibtidaiyyah/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="মিজান মুনশাইব সরফ">
+                <div>
+                    <span class="tag">SARF</span>
+                    <h2>মিজান জামাত</h2>
+                    <p>সরফ, সিগাহ, গার্দান ও প্রাথমিক অনুশীলনের ফাইল।</p>
+                </div>
+                <a href="mizan/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="নাহবেমীর নাহু তারকিব">
+                <div>
+                    <span class="tag">NAHW</span>
+                    <h2>নাহবেমীর জামাত</h2>
+                    <p>আমেল, তারকিব, ইরাব ও আরবি বাক্য বিশ্লেষণের নোট।</p>
+                </div>
+                <a href="nahwmir/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="হেদায়াতুন্নাহু">
+                <div>
+                    <span class="tag">NAHW</span>
+                    <h2>হেদায়াতুন্নাহু জামাত</h2>
+                    <p>নাহুর কিতাব, শরাহ, তারকিব ও পরীক্ষার প্রস্তুতি।</p>
+                </div>
+                <a href="hidayatunnahu/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="কাফিয়া শরহে জামী">
+                <div>
+                    <span class="tag">JAMAT</span>
+                    <h2>কাফিয়া / শরহে জামী</h2>
+                    <p>উচ্চতর নাহু, হাশিয়া, তাবির ও দরসি নোটসমূহ।</p>
+                </div>
+                <a href="kafia-jami/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="শরহে বেকায়া ফিকহ">
+                <div>
+                    <span class="tag">FIQH</span>
+                    <h2>শরহে বেকায়া</h2>
+                    <p>হানাফি ফিকহের মাসআলা, পরিভাষা ও সারসংক্ষেপ।</p>
+                </div>
+                <a href="sharhe-wiqayah/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="হেদায়া ফিকহ">
+                <div>
+                    <span class="tag">FIQH</span>
+                    <h2>হেদায়া</h2>
+                    <p>দলিল, তারজিহ, মাসআলা ও শরাহভিত্তিক নোট।</p>
+                </div>
+                <a href="hidaya/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="মিশকাত জামাত তাফসিরে জালালাইন">
+                <div>
+                    <span class="tag">HADITH</span>
+                    <h2>মিশকাত জামাত</h2>
+                    <p>হাদিস, তাফসির ও উসুলের কিতাব, শরাহ এবং দরসি নোটসমূহ।</p>
+                </div>
+                <a href="mishkat/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+
+            <article class="card" data-title="দাওরায়ে হাদিস তাকমিল">
+                <div>
+                    <span class="tag">DAWRAH</span>
+                    <h2>দাওরায়ে হাদিস</h2>
+                    <p>সিহাহ সিত্তাহ, শামায়েল, ত্বহাবী ও তাকমিলের সংরক্ষিত বিভাগ।</p>
+                </div>
+                <a href="dawrah/index.html" class="card-link">নোট দেখুন →</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="foot">
+        © <span id="year">2026</span> <a href="../index.html">NoteNest</a> — Qawmi Section
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('#cardsGrid .card');
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            cards.forEach(card => {
+                const hay = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+                card.style.display = hay.includes(q) ? '' : 'none';
+            });
+        });
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+    </script>
+</body>
+</html>

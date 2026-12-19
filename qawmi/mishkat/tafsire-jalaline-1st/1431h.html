@@ -1,0 +1,1343 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d5c3a">
+    <title>ইসলামিক প্রশ্নোত্তর</title>
+
+    <!-- বাংলা ও আরবি ফন্ট -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d5c3a;
+            --primary-dark: #084229;
+            --accent: #d4af37;
+            --question: #d32f2f;
+            --answer: #000000;
+            --text-dark: #1e293b;
+            --muted: #64748b;
+            --font-scale: 1;
+
+            --page-animation: 2.2s;
+            --item-animation: 1.8s;
+            --toolbar-animation: 2s;
+            --button-transition: 0.7s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Noto Serif Bengali', serif;
+            background: linear-gradient(
+                135deg,
+                #eef5f1 0%,
+                #f7f9f8 50%,
+                #eef3f0 100%
+            );
+            background-attachment: fixed;
+            color: var(--answer);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* =========================
+           উপরের কন্ট্রোল বার
+        ========================= */
+
+        .sticky-toolbar {
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 18px;
+            padding: 10px 14px;
+
+            border: 1px solid #e5d59b;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(13, 92, 58, 0.09);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            animation: toolbarEnter var(--toolbar-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .font-control-panel,
+        .page-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .font-btn,
+        .nav-btn,
+        .page-number-btn {
+            min-height: 38px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 9px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.15);
+
+            transition:
+                background var(--button-transition) ease,
+                color var(--button-transition) ease,
+                transform var(--button-transition)
+                    cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow var(--button-transition) ease;
+        }
+
+        .font-btn:hover,
+        .nav-btn:hover:not(:disabled),
+        .page-number-btn:hover {
+            background: var(--accent);
+            color: #111111;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .page-number-btn.active {
+            background: var(--accent);
+            color: var(--primary-dark);
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        /* =========================
+           মূল কনটেইনার
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            animation: containerEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           কিতাবের পরিচিতি
+        ========================= */
+
+        .book-header {
+            text-align: center;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .book-label {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-family: 'Amiri', serif;
+            font-size: calc(30px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .book-name {
+            color: var(--text-dark);
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 700;
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .book-year {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: calc(16px * var(--font-scale));
+
+            animation: textEnter 2.5s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+        }
+
+        /* =========================
+           প্রধান শিরোনাম
+        ========================= */
+
+        .main-title {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--primary);
+            font-size: calc(27px * var(--font-scale));
+
+            animation: textEnter 2.4s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 85px;
+            height: 3px;
+            margin: 7px auto 0;
+            border-radius: 5px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--accent),
+                transparent
+            );
+        }
+
+        /* =========================
+           প্রশ্নের পৃষ্ঠা
+        ========================= */
+
+        .question-group {
+            display: none;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 22px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .question-group.active-page {
+            display: block;
+
+            animation: pageEnter var(--page-animation)
+                cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* =========================
+           আরবি ইবারত
+        ========================= */
+
+        .ibarot {
+            width: 100%;
+            margin-bottom: 18px;
+            padding: 16px;
+
+            border-right: 5px solid var(--primary);
+            border-radius: 8px;
+            background: #f8faf9;
+
+            color: #0f2d24;
+            font-family: 'Amiri', serif;
+            font-size: calc(28px * var(--font-scale));
+            line-height: 1.9;
+            text-align: right;
+
+            overflow-wrap: anywhere;
+        }
+
+        .question-group.active-page .ibarot {
+            animation: arabicEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        /* =========================
+           প্রশ্ন নম্বর
+        ========================= */
+
+        .section-number {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 16px;
+
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #ffffff;
+            font-size: calc(17px * var(--font-scale));
+            font-weight: 700;
+
+            box-shadow: 0 3px 8px rgba(13, 92, 58, 0.12);
+        }
+
+        .question-group.active-page .section-number {
+            animation: numberEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        /* =========================
+           প্রশ্ন ও উত্তর
+        ========================= */
+
+        .qa-item {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 14px 4px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .qa-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .sub-question {
+            margin: 0 0 8px;
+            color: var(--question);
+            font-size: calc(21px * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .answer {
+            margin: 0;
+            color: var(--answer);
+            font-size: calc(19px * var(--font-scale));
+            line-height: 1.9;
+            text-align: justify;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* প্রশ্নগুলো একটির পর একটি ধীরে দেখা যাবে */
+
+        .question-group.active-page .qa-item:nth-of-type(1) {
+            animation: answerEnter 1.9s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(2) {
+            animation: answerEnter 2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(3) {
+            animation: answerEnter 2.1s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
+        }
+
+        .question-group.active-page .qa-item:nth-of-type(4) {
+            animation: answerEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 1.55s both;
+        }
+
+        /* =========================
+           নিচের পৃষ্ঠা নিয়ন্ত্রণ
+        ========================= */
+
+        .bottom-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px dashed #cbd5e1;
+
+            animation: textEnter 2.2s
+                cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+        }
+
+        .page-status {
+            color: var(--primary);
+            font-size: calc(16px * var(--font-scale));
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* =========================
+           ধীর অ্যানিমেশন
+        ========================= */
+
+        @keyframes toolbarEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes containerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes arabicEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes numberEnter {
+            0% {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes answerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 5px 4px;
+                background-attachment: scroll;
+            }
+
+            .sticky-toolbar {
+                top: 3px;
+                justify-content: center;
+                gap: 8px;
+                padding: 8px 5px;
+                margin-bottom: 10px;
+                border-radius: 10px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 5px;
+            }
+
+            .font-btn,
+            .nav-btn,
+            .page-number-btn {
+                min-height: 38px;
+                padding: 6px 9px;
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 14px 9px;
+                border-radius: 10px;
+            }
+
+            .book-header {
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+            }
+
+            .book-label {
+                font-size: calc(27px * var(--font-scale));
+            }
+
+            .book-name {
+                font-size: calc(21px * var(--font-scale));
+            }
+
+            .book-year {
+                font-size: calc(14px * var(--font-scale));
+            }
+
+            .main-title {
+                margin-bottom: 17px;
+                font-size: calc(23px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 12px 8px;
+                margin-bottom: 12px;
+                border-radius: 9px;
+            }
+
+            .ibarot {
+                padding: 12px 9px;
+                margin-bottom: 14px;
+                font-size: calc(23px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .section-number {
+                padding: 5px 13px;
+                font-size: calc(15px * var(--font-scale));
+            }
+
+            .qa-item {
+                padding: 12px 2px;
+                margin-bottom: 8px;
+            }
+
+            .sub-question {
+                margin-bottom: 6px;
+                font-size: calc(18px * var(--font-scale));
+                line-height: 1.75;
+            }
+
+            .answer {
+                font-size: calc(17px * var(--font-scale));
+                line-height: 1.8;
+                text-align: start;
+            }
+
+            .bottom-pagination {
+                justify-content: space-between;
+                gap: 8px;
+                margin-top: 16px;
+                padding-top: 12px;
+            }
+
+            .page-status {
+                font-size: calc(14px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ছোট মোবাইল
+        ========================= */
+
+        @media screen and (max-width: 360px) {
+            body {
+                padding: 3px;
+            }
+
+            .sticky-toolbar {
+                gap: 5px;
+                padding: 6px 3px;
+            }
+
+            .font-control-panel,
+            .page-indicators {
+                gap: 4px;
+            }
+
+            .font-btn,
+            .page-number-btn {
+                min-height: 34px;
+                padding: 5px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+
+            .container {
+                padding: 10px 6px;
+            }
+
+            .book-name {
+                font-size: calc(19px * var(--font-scale));
+            }
+
+            .question-group {
+                padding: 10px 6px;
+            }
+
+            .bottom-pagination .nav-btn {
+                padding: 6px 7px;
+                font-size: calc(12px * var(--font-scale));
+            }
+        }
+
+        /* =========================
+           ট্যাবলেট
+        ========================= */
+
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                max-width: 850px;
+                padding: 22px;
+            }
+
+            .sticky-toolbar {
+                max-width: 850px;
+            }
+
+            .question-group {
+                padding: 20px;
+            }
+        }
+
+        /* =========================
+           কম্পিউটার ও ল্যাপটপ
+        ========================= */
+
+        @media screen and (min-width: 901px) {
+            body {
+                padding: 22px;
+            }
+
+            .container {
+                max-width: 1100px;
+                padding: 30px;
+            }
+
+            .sticky-toolbar {
+                max-width: 1100px;
+                padding: 12px 18px;
+            }
+
+            .question-group {
+                padding: 26px;
+                margin-bottom: 20px;
+            }
+
+            .ibarot {
+                padding: 20px;
+                font-size: calc(30px * var(--font-scale));
+            }
+
+            .sub-question {
+                font-size: calc(22px * var(--font-scale));
+            }
+
+            .answer {
+                font-size: calc(20px * var(--font-scale));
+                line-height: 1.9;
+            }
+
+            .qa-item {
+                padding: 18px 5px;
+            }
+        }
+
+        /* অ্যানিমেশন কম পছন্দ করেন এমন ব্যবহারকারীদের জন্য */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- উপরের কন্ট্রোল বার -->
+    <nav class="sticky-toolbar" aria-label="লেখা ও পৃষ্ঠা নিয়ন্ত্রণ">
+
+        <div class="font-control-panel">
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(-0.1)"
+                    title="লেখা ছোট করুন">A−</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="resetFontSize()"
+                    title="মূল আকারে ফিরুন">Reset</button>
+
+            <button class="font-btn"
+                    type="button"
+                    onclick="changeFontSize(0.1)"
+                    title="লেখা বড় করুন">A+</button>
+        </div>
+
+        <div class="page-indicators" aria-label="পৃষ্ঠা নির্বাচন">
+            <button class="page-number-btn active"
+                    type="button" data-page="1"
+                    onclick="goToPage(1)">1</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="2"
+                    onclick="goToPage(2)">2</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="3"
+                    onclick="goToPage(3)">3</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="4"
+                    onclick="goToPage(4)">4</button>
+
+            <button class="page-number-btn"
+                    type="button" data-page="5"
+                    onclick="goToPage(5)">5</button>
+        </div>
+    </nav>
+
+    <!-- মূল কনটেইনার -->
+    <main class="container">
+
+        <header class="book-header">
+            <div class="book-label" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <div class="book-name">
+                আল - ফাউজুল কাবীর
+            </div>
+
+            <div class="book-year">
+                হিজরি সন: 1431
+            </div>
+        </header>
+
+        <h1 class="main-title">বোর্ড পরীক্ষার প্রশ্ন+উত্তর (তানজীম বোর্ড)</h1>
+
+
+<!-- পৃষ্ঠা ১ -->
+<section class="question-group active-page"
+         id="page-1" aria-label="১ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ ۞ خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ
+    </div>
+
+    <div class="section-number">১ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন A: <span dir="rtl" lang="ar">بَيِّنْ مِصْدَاقَ قَوْلِهِ تَعَالَى: "الَّذِينَ كَفَرُوا"، وَكَمْ قِرَاءَةً تَجُوزُ فِي "أَأَنذَرْتَهُمْ" وَمَا هِيَ؟</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong><span dir="rtl" lang="ar">الَّذِينَ كَفَرُوا</span> এর উদ্দিষ্ট ব্যক্তি:</strong><br>
+            তাফসিরে জালালাইন অনুযায়ী, এই আয়াতে <span dir="rtl" lang="ar">الَّذِينَ كَفَرُوا</span> দ্বারা মক্কার সেইসব অবাধ্য কাফির সর্দারদের বোঝানো হয়েছে, যাদের ব্যাপারে আল্লাহ তাআলার অনাদি জ্ঞানে এটি নির্ধারিত হয়ে গিয়েছিল যে, তারা কখনোই ঈমান আনবে না। যেমন: আবু জাহল, আবু লাহাব, উতবা, শাইবা ও ওয়ালিদ ইবনে মুগিরা প্রমুখ।</p>
+            
+            <p><strong><span dir="rtl" lang="ar">أَأَنذَرْتَهُمْ</span> শব্দের জায়েজ কিরাআতসমূহ:</strong><br>
+            তাফসিরে জালালাইন অনুযায়ী, <span dir="rtl" lang="ar">أَأَنذَرْتَهُمْ</span> শব্দটিতে দুটি হামযা পাশাপাশি আসার কারণে উচ্চারণ সহজ করার জন্য মোট চারটি কিরাআত বা পঠনরীতি জায়েজ রয়েছে:</p>
+            <ol>
+                <li><strong>তাহকিক:</strong> উভয় হামযাকে নিজ নিজ মাখরাজ থেকে স্পষ্টভাবে উচ্চারণ করা।</li>
+                <li><strong>তাসহিল:</strong> প্রথম হামযাকে স্পষ্টভাবে উচ্চারণ করা এবং দ্বিতীয় হামযাকে হামযা ও আলিফের মাঝামাঝি নরম করে উচ্চারণ করা।</li>
+                <li><strong>ইদখালসহ তাহকিক:</strong> উভয় হামযাকে স্পষ্টভাবে উচ্চারণ করে তাদের মাঝখানে একটি আলিফ বৃদ্ধি করে টেনে পড়া।</li>
+                <li><strong>ইদখালসহ তাসহিল:</strong> প্রথম হামযাকে স্পষ্ট করে পড়া, মাঝখানে একটি আলিফ বৃদ্ধি করা এবং দ্বিতীয় হামযাকে তাসহিল বা নরম করে পড়া।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন B: <span dir="rtl" lang="ar">كَمِ اسْتِعَارَةً وُجِدَتْ فِي "خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ" وَمَا هِيَ؟ وَمَا الْحِكْمَةُ فِي ذِكْرِ السَّمْعِ مُفْرَدًا وَالْقُلُوبِ وَالْأَبْصَارِ جَمْعًا؟</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>খাতামা আল্লাহু আলা কুলুবিহিম এর মধ্যে ইস্তিআরার সংখ্যা ও বিবরণ:</strong><br>
+            আল্লামা যামাখশারি ও তাফসিরে জালালাইনের ব্যাখ্যাকারগণের মতে, খাতামা আল্লাহু আলা কুলুবিহিম বাক্যাংশটিতে দুটি ইস্তিআরা পাওয়া যায়:</p>
+            <ol>
+                <li><strong>ইস্তিআরা তামসিলিয়্যাহ:</strong> কাফিরদের অন্তরকে সত্য গ্রহণের অযোগ্য হওয়ার দিক থেকে এমন একটি সিলমোহরকৃত পাত্রের সাথে তুলনা করা হয়েছে, যার ভেতরে কোনো কিছু প্রবেশ করতে পারে না এবং ভেতর থেকে কোনো কিছু বের হতে পারে না।</li>
+                <li><strong>ইস্তিআরা তাবিইয়্যাহ:</strong> হিদায়াত গ্রহণে অক্ষম হওয়ার অবস্থাটিকে খাতম বা মোহর মারা ক্রিয়ার সাথে তুলনা করে রূপক অর্থে ব্যবহার করা হয়েছে।</li>
+            </ol>
+
+            <p><strong>সামউকে একবচন এবং কুলুব ও আবসারকে বহুবচনে উল্লেখ করার হিকমত:</strong></p>
+            <ol>
+                <li>সামউ শব্দটি মূলত মাসদার বা ক্রিয়ামূল। আর আরবি ব্যাকরণ অনুযায়ী মাসদার একবচন, দ্বিবচন ও বহুবচন সব ক্ষেত্রেই একবচনের রূপে ব্যবহৃত হয়। তাই এটি একবচনে এসেছে।</li>
+                <li>শ্রবণের বিষয়বস্তু তথা ওহি ও সত্যের বাণী এক ও অভিন্ন হওয়ার কারণে সামউকে একবচনে উল্লেখ করা হয়েছে। পক্ষান্তরে মানুষের চিন্তা-ভাবনার ক্ষেত্র এবং দৃষ্টিগোচর হওয়ার বস্তু অসংখ্য ও বিচিত্র হওয়ার কারণে কুলুব ও আবসারকে বহুবচনে আনা হয়েছে।</li>
+                <li>কোনো কোনো মুফাসসিরের মতে, সামউ-এর পূর্বে বা পরে মাহযুফ বা উহ্য মুদাফ (<span dir="rtl" lang="ar">مَوَاضِعَ سَمْعِهِمْ</span> অর্থাৎ তাদের শ্রবণেন্দ্রিয়সমূহ) ধরে নিলে অর্থের দিক থেকে এটিও বহুবচনই বোঝায়।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন C: <span dir="rtl" lang="ar">قَوْلُهُ: "وَلَهُمْ عَذَابٌ عَظِيمٌ" - لَمَّا خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ فَهُمْ مَجْبُورُونَ، فَكَيْفَ يَسْتَحِقُّونَ الْعَذَابَ؟ أَوْضِحْ.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>সংশয় নিরসন ও শাস্তির যৌক্তিকতা:</strong><br>
+            আহলে সুন্নাত ওয়াল জামাআতের আকিদা অনুযায়ী কাফিররা মোটেও বাধ্য বা মাজবুর নয়; বরং তারা নিজস্ব ইচ্ছা ও স্বাধীন ক্ষমতার অপব্যবহারের কারণেই শাস্তির উপযুক্ত হয়েছে। এর কারণ নিচে স্পষ্ট করা হলো:</p>
+            <ol>
+                <li><strong>কুফরকে বেছে নেওয়া তাদের নিজস্ব কর্ম:</strong> আল্লাহ তাআলা প্রথমেই জোর করে তাদের অন্তরে মোহর মেরে দেননি। বরং তারা নিজেরাই স্বেচ্ছায় সত্যকে প্রত্যাখ্যান করেছে, অহংকার করেছে এবং বারবার কুফর ও পাপাচারে লিপ্ত থেকেছে।</li>
+                <li><strong>অবাধ্যতার ফলস্বরূপ মোহর:</strong> যখন তারা নিজেদের ইচ্ছায় সত্য গ্রহণের সমস্ত দরজা বন্ধ করে দিল, তখন তাদের এই চরম অবাধ্যতার শাস্তিস্বরূপ আল্লাহ তাআলা তাদের অন্তরে মোহর এঁটে দিয়েছেন।</li>
+                <li><strong>কুরআনের সুস্পষ্ট ঘোষণা:</strong> পবিত্র কুরআনে আল্লাহ তাআলা এই বিষয়টি স্পষ্ট করে বলেছেন:<br>
+                <span dir="rtl" lang="ar">فَلَمَّا زَاغُوا أَزَاغَ اللَّهُ قُلُوبَهُمْ</span><br>
+                অর্থ: অতঃপর যখন তারা বক্রপথ অবলম্বন করল, তখন আল্লাহ তাদের অন্তরকে বক্র করে দিলেন। (সূরা আস-সাফ: ৫)</li>
+            </ol>
+            <p>অতএব, যেহেতু তারা স্বেচ্ছায় কুফর অর্জন করেছে, তাই তারা ন্যায়সঙ্গতভাবেই কঠিন শাস্তির উপযুক্ত।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">১ নং প্রশ্ন D: <span dir="rtl" lang="ar">بَيِّنْ مَعْنَى الْقُلُوبِ وَالسَّمْعِ وَالْأَبْصَارِ لُغَةً وَاصْطِلَاحًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>১. আল-কুলুব (<span dir="rtl" lang="ar">الْقُلُوبُ</span>):</strong><br>
+            <strong>শাব্দিক অর্থ:</strong> এটি <span dir="rtl" lang="ar">قَلْبٌ</span> শব্দের বহুবচন। এর শাব্দিক অর্থ হলো কোনো কিছুকে উল্টে দেওয়া বা পরিবর্তন করা। যেহেতু মানুষের মন সর্বদা পরিবর্তিত হয়, তাই একে ক্বালব বলা হয়।<br>
+            <strong>পারিভাষিক অর্থ:</strong> মানুষের বক্ষপিঞ্জরের বাম পাশে অবস্থিত পাইন ফলের আকৃতিবিশিষ্ট বিশেষ মাংসপিণ্ড, যা মানুষের জীবন, অনুভূতি, বুদ্ধিমত্তা ও ঈমান-কুফরের কেন্দ্রস্থল।</p>
+
+            <p><strong>২. আস-সামউ (<span dir="rtl" lang="ar">السَّمْعُ</span>):</strong><br>
+            <strong>শাব্দিক অর্থ:</strong> এর শাব্দিক অর্থ হলো শোনা, শ্রবণ করা বা কর্ণপাত করা।<br>
+            <strong>পারিভাষিক অর্থ:</strong> আল্লাহ তাআলা কর্তৃক কানের মধ্যে স্থাপিত এমন এক বিশেষ ইন্দ্রিয় শক্তি, যার মাধ্যমে মানুষ বা প্রাণী বাতাসের তরঙ্গের সাহায্যে সৃষ্ট শব্দাবলি অনুধাবন করতে পারে।</p>
+
+            <p><strong>৩. আল-আবসার (<span dir="rtl" lang="ar">الْأَبْصَارُ</span>):</strong><br>
+            <strong>শাব্দিক অর্থ:</strong> এটি <span dir="rtl" lang="ar">بَصَرٌ</span> শব্দের বহুবচন। এর শাব্দিক অর্থ হলো দেখা, দৃষ্টিপাত করা বা কোনো বিষয় অনুধাবন করা।<br>
+            <strong>পারিভাষিক অর্থ:</strong> আল্লাহ তাআলা কর্তৃক চোখের মণিতে স্থাপিত এমন এক বিশেষ আলোকময় ইন্দ্রিয় শক্তি, যার মাধ্যমে মানুষ ও প্রাণী আলোর সাহায্যে দৃশ্যমান বস্তুর আকৃতি ও রঙ দেখতে পায়।</p>
+        </div>
+    </article>
+</section>
+
+
+<!-- পৃষ্ঠা ২ -->
+<section class="question-group"
+         id="page-2" aria-label="২ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        مَا نَنسَخْ مِنْ آيَةٍ أَوْ نُنسِهَا نَأْتِ بِخَيْرٍ مِّنْهَا أَوْ مِثْلِهَا ۗ أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ
+    </div>
+
+    <div class="section-number">২ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন A: <span dir="rtl" lang="ar">تَرْجِمِ الْآيَةَ الْكَرِيمَةَ مَعَ بَيَانِ شَأْنِ نُزُولِهَا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>অনুবাদ:</strong><br>
+            আমি যে আয়াতই রহিত করি কিংবা তা ভুলিয়ে দিই, আমি তার চেয়ে উত্তম অথবা তার সমতুল্য কোনো আয়াত আনয়ন করি। তুমি কি জানো না যে, নিশ্চয়ই আল্লাহ সবকিছুর ওপর সর্বশক্তিমান?</p>
+
+            <p><strong>শানে নুযুল:</strong><br>
+            মদিনার ইহুদি এবং মক্কার মুশরিকরা কুরআনের কিছু বিধান রহিত হওয়া দেখে মুসলিমদের বিভ্রান্ত করার উদ্দেশ্যে আপত্তি তুলল যে, মুহাম্মদ (সা.) তাঁর সাহাবিদেরকে একসময় একটি কাজের আদেশ দেন, আবার পরক্ষণেই তা নিষেধ করে অন্য আদেশ দেন। এই কুরআন তো তাঁর নিজের মনগড়া কথা; তা না হলে এতে এত পরিবর্তন কেন হবে? তাদের এই ভিত্তিহীন আপত্তি খণ্ডন করে এবং নাসখ-এর হিকমত ও আল্লাহর সর্বময় ক্ষমতার কথা জানিয়ে আল্লাহ তাআলা এই আয়াতটি অবতীর্ণ করেন।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন B: <span dir="rtl" lang="ar">مَا مَعْنَى النَّسْخِ لُغَةً وَاصْطِلَاحًا، وَمَا الْمُرَادُ بِـ "خَيْرٍ مِّنْهَا أَوْ مِثْلِهَا"؟</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>নাসখ এর শাব্দিক অর্থ:</strong><br>
+            <span dir="rtl" lang="ar">النَّسْخُ</span> শব্দের দুটি শাব্দিক অর্থ রয়েছে:</p>
+            <ol>
+                <li><span dir="rtl" lang="ar">الْإِزَالَةُ</span> অর্থাৎ দূর করা, মিটিয়ে দেওয়া বা বিলুপ্ত করা। যেমন বলা হয়, সূর্য ছায়াকে দূর করে দিয়েছে।</li>
+                <li><span dir="rtl" lang="ar">النَّقْلُ</span> অর্থাৎ স্থানান্তর করা বা অনুলিপি করা। যেমন বলা হয়, কিতাবটি নকল করা হয়েছে।</li>
+            </ol>
+
+            <p><strong>নাসখ এর পারিভাষিক অর্থ:</strong><br>
+            উসুলুল ফিকহের পরিভাষায়, পরবর্তী কোনো শরিয়তি দলিলের মাধ্যমে পূর্ববর্তী কোনো শরিয়তি বিধানকে রহিত বা বিলুপ্ত ঘোষণা করাকে নাসখ বলা হয়।</p>
+
+            <p><strong>খাইরিন মিনহা আও মিসলিহা দ্বারা উদ্দেশ্য:</strong><br>
+            আল্লাহর কালাম হিসেবে কুরআনের সব আয়াতই সমান মর্যাদাসম্পন্ন। এখানে "খাইরিন মিনহা" এবং "আও মিসলিহা" দ্বারা বান্দাদের কল্যাণ, সুবিধা ও সাওয়াবের দিকটি বোঝানো হয়েছে:</p>
+            <ol>
+                <li><strong>খাইরিন মিনহা (তার চেয়ে উত্তম):</strong> অর্থাৎ এমন নতুন আয়াত ও বিধান দান করা, যা আমল করার ক্ষেত্রে বান্দাদের জন্য পূর্বের চেয়ে অধিক সহজ অথবা সাওয়াব ও প্রতিদানের দিক থেকে পূর্বের চেয়ে বেশি কল্যাণকর।</li>
+                <li><strong>আও মিসলিহা (অথবা তার সমতুল্য):</strong> অর্থাৎ সহজসাধ্যতা ও সাওয়াবের দিক থেকে পূর্ববর্তী বিধানের সমান আরেকটি বিধান প্রদান করা। যেমন: বায়তুল মাকদিসের পরিবর্তে কাবাকে কিবলা নির্ধারণ করা।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">২ নং প্রশ্ন C: <span dir="rtl" lang="ar">فَسِّرِ الْآيَةَ الْكَرِيمَةَ بِعِبَارَةٍ وَاضِحَةٍ، ثُمَّ بَيِّنْ أَقْسَامَ النَّسْخِ مَعَ حُكْمِهَا مُمَثِّلًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>আয়াতটির সুস্পষ্ট তাফসির:</strong><br>
+            আল্লাহ তাআলা তাঁর প্রিয় রাসূল (সা.)-কে সম্বোধন করে বলছেন, হে নবী! আমি বান্দাদের সাময়িক কল্যাণ ও অবস্থার বিবেচনায় যখন কোনো আয়াতের বিধান বা তিলাওয়াত রহিত করি, কিংবা আপনার ও মানুষের অন্তর থেকে তা বিলুপ্ত করে ভুলিয়ে দিই, তখন তা এমনিতেই করি না; বরং তার স্থলে বান্দাদের জন্য অধিক সহজ ও বেশি সাওয়াবপূর্ণ উত্তম কোনো আয়াত নাজিল করি, অথবা সহজতা ও সাওয়াবের দিক থেকে পূর্বের সমপর্যায়ের কোনো আয়াত দান করি। কাফিরদের আপত্তির কোনো ভিত্তি নেই; কারণ আপনি কি জানেন না যে, আল্লাহ তাআলা সর্ববিষয়ে পূর্ণ ক্ষমতাবান? তিনি যখন যা ইচ্ছা বিধান দিতে এবং পরিবর্তন করতে পারেন।</p>
+
+            <p><strong>উদাহরণ ও হুকুমসহ নাসখ-এর প্রকারভেদ:</strong><br>
+            কুরআনুল কারিমে নাসখ প্রধানত তিন প্রকার:</p>
+            <ol>
+                <li><strong>নাসখুল হুকমি ওয়াত তিলাওয়াহ (বিধান ও তিলাওয়াত উভয়ই রহিত হওয়া):</strong><br>
+                <strong>হুকুম:</strong> এর তিলাওয়াত করাও জায়েজ নয় এবং এর বিধান অনুযায়ী আমল করাও জায়েজ নয়।<br>
+                <strong>উদাহরণ:</strong> হযরত আয়েশা (রা.) বর্ণনা করেন, কুরআনে দশবার দুধপানের মাধ্যমে মাহরাম সাব্যস্ত হওয়ার আয়াত নাজিল হয়েছিল। পরবর্তীতে আয়াতটির তিলাওয়াত ও বিধান উভয়ই রহিত হয়ে যায়। (সহিহ মুসলিম)</li>
+
+                <li><strong>নাসখুত তিলাওয়াতি দুনাল হুকমি (তিলাওয়াত রহিত হওয়া, কিন্তু বিধান বহাল থাকা):</strong><br>
+                <strong>হুকুম:</strong> কুরআনের আয়াত হিসেবে এর তিলাওয়াত করা জায়েজ নয়, তবে এর শরিয়তি বিধান কিয়ামত পর্যন্ত আমলযোগ্য থাকবে।<br>
+                <strong>উদাহরণ:</strong> বিবাহিত ব্যভিচারী নারী ও পুরুষকে পাথর নিক্ষেপ করে হত্যা (রজম) করার আয়াতটির তিলাওয়াত রহিত হয়ে গেছে, কিন্তু এর বিধান আজও বহাল রয়েছে।</li>
+
+                <li><strong>নাসখুল হুকমি দুনাত তিলাওয়াতি (বিধান রহিত হওয়া, কিন্তু তিলাওয়াত বহাল থাকা):</strong><br>
+                <strong>হুকুম:</strong> কুরআনের আয়াত হিসেবে এর তিলাওয়াত করা বৈধ ও সাওয়াবের কাজ, তবে এর পূর্ববর্তী বিধানটি রহিত হওয়ার কারণে তদনুযায়ী আমল করা জায়েজ নয়। কুরআনে এই প্রকার নাসখই সবচেয়ে বেশি।<br>
+                <strong>উদাহরণ:</strong> স্বামীর মৃত্যুর পর স্ত্রীর ইদ্দত এক বছর হওয়ার বিধানটি (সূরা আল-বাকারা: ২৪০) পরবর্তী আয়াত দ্বারা রহিত হয়ে চার মাস দশ দিন নির্ধারিত হয়েছে (সূরা আল-বাকারা: ২৩৪)। বর্তমানে উভয় আয়াতের তিলাওয়াতই কুরআনে বিদ্যমান, কিন্তু আমল হয় দ্বিতীয় আয়াত অনুযায়ী।</li>
+            </ol>
+        </div>
+    </article>
+</section>
+
+<!-- পৃষ্ঠা ৩ -->
+<section class="question-group"
+         id="page-3" aria-label="৩ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ ۖ قُلْ هِيَ مَوَاقِيتُ لِلنَّاسِ وَالْحَجِّ ۗ وَلَيْسَ الْبِرُّ بِأَنْ تَأْتُوا الْبُيُوتَ مِنْ ظُهُورِهَا وَلَٰكِنَّ الْبِرَّ مَنِ اتَّقَىٰ ۗ وَأْتُوا الْبُيُوتَ مِنْ أَبْوَابِهَا ۚ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ
+    </div>
+
+    <div class="section-number">৩ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন A: <span dir="rtl" lang="ar">تَرْجِمِ الْآيَةَ مَعَ ذِكْرِ سَبَبِ نُزُولِهَا مُفَصَّلًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>অনুবাদ:</strong><br>
+            লোকেরা আপনাকে নতুন চাঁদসমূহ সম্পর্কে জিজ্ঞাসা করে। আপনি বলে দিন, এগুলো মানুষের (দৈনন্দিন লেনদেন ও ইবাদতের) সময় নির্ধারণকারী এবং বিশেষভাবে হজের (সময় নির্দেশক)। আর ঘরসমূহের পেছন দিক দিয়ে প্রবেশ করার মধ্যে কোনো পুণ্য নেই; বরং পুণ্য হলো যে ব্যক্তি তাকওয়া অবলম্বন করে তার। সুতরাং তোমরা ঘরসমূহে তার দরজা দিয়েই প্রবেশ করো এবং আল্লাহকে ভয় করো, যাতে তোমরা সফলকাম হতে পারো।</p>
+
+            <p><strong>বিস্তারিত শানে নুযুল:</strong></p>
+            <ol>
+                <li><strong>প্রথম অংশের শানে নুযুল:</strong><br>
+                হযরত মুআজ ইবনে জাবাল ও সালাবা ইবনে গানামাহ (রা.) রাসূলুল্লাহ (সা.)-এর নিকট এসে আরজ করলেন, হে আল্লাহর রাসূল! চাঁদের কী ব্যাপার যে, এটি প্রথমে সুতার মতো অতি সূক্ষ্ম হয়ে উদিত হয়, অতঃপর ধীরে ধীরে বৃদ্ধি পেয়ে পূর্ণতা লাভ করে এবং গোলাকার হয়ে যায়; এরপর আবার ক্ষয় হতে হতে পূর্বের অবস্থায় ফিরে যায়? এটি সূর্যের মতো সর্বদা একই অবস্থায় থাকে না কেন? তাঁদের এই প্রশ্নের প্রেক্ষিতে আয়াতের প্রথমাংশ নাজিল হয়।</li>
+
+                <li><strong>দ্বিতীয় অংশের শানে নুযুল:</strong><br>
+                জাহিলি যুগে আনসার ও কুরাইশরা যখন হজ বা উমরার ইহরাম বাঁধত, তখন তারা মনে করত যে, ইহরাম অবস্থায় নিজ ঘরের দরজা দিয়ে প্রবেশ করা পাপের কাজ। তাই তারা ঘরের পেছনের দেয়াল ভেঙে বা সিঁড়ি বেয়ে ছাদ দিয়ে ভেতরে প্রবেশ করত। ইসলাম আগমনের পরও একজন আনসারি সাহাবি এভাবে ঘরের পেছন দিক দিয়ে প্রবেশ করলে রাসূলুল্লাহ (সা.) তাঁকে এর কারণ জিজ্ঞাসা করেন। তিনি পূর্বের কুসংস্কারের কথা জানালে আল্লাহ তাআলা এই কুপ্রথা বাতিল করে আয়াতের দ্বিতীয়াংশ অবতীর্ণ করেন।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন B: <span dir="rtl" lang="ar">أَوْضِحْ سُؤَالَهُمْ وَإِجَابَةَ اللَّهِ إِيَّاهُمْ بِحَيْثُ يَنْكَشِفُ الْمُرَادُ، ثُمَّ بَيِّنْ أَنَّ كَلِمَةَ "الْمَوَاقِيتِ" شَامِلَةٌ لِجَمِيعِ الْعِبَادَاتِ وَالْمُعَامَلَاتِ؛ فَلِمَ خُصَّ الْحَجُّ بِالذِّكْرِ بَعْدَهُ؟</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>প্রশ্ন ও উত্তরের তাৎপর্য ও মূল উদ্দেশ্য:</strong><br>
+            সাহাবিগণ রাসূলুল্লাহ (সা.)-কে চাঁদের হ্রাস-বৃদ্ধির জ্যোতির্বিজ্ঞানভিত্তিক প্রকৃতি ও কারণ সম্পর্কে জিজ্ঞাসা করেছিলেন। কিন্তু জ্যোতির্বিদ্যার জটিল তত্ত্ব সাধারণ মানুষের বোধগম্য নয় এবং দ্বীনি ও দুনিয়াবি জীবনের জন্য তা সরাসরি প্রয়োজনীয়ও নয়। তাই আল্লাহ তাআলা প্রজ্ঞাপূর্ণ কৌশল (উসলুবুল হাকিম) অবলম্বন করে জ্যোতির্বিজ্ঞানের পরিবর্তে চাঁদের হ্রাস-বৃদ্ধির বাস্তব উপকারিতা ও হিকমত বর্ণনা করেছেন। অর্থাৎ চাঁদের এই হ্রাস-বৃদ্ধির মাধ্যমেই মানুষ দিন, মাস ও বছরের হিসাব রাখতে পারে এবং ইবাদত ও লেনদেনের সময় নির্ধারণ করতে পারে।</p>
+
+            <p><strong><span dir="rtl" lang="ar">الْمَوَاقِيتُ</span> ব্যাপক হওয়া সত্ত্বেও হজকে বিশেষভাবে উল্লেখ করার কারণ:</strong><br>
+            যদিও <span dir="rtl" lang="ar">الْمَوَاقِيتُ</span> শব্দের মাধ্যমে রোজা, জাকাত, ইদ্দত, ঋণ পরিশোধ ও ব্যবসায়িক লেনদেনসহ সবকিছুর সময় নির্ধারণ বোঝানো হয়েছে, তবুও এরপর বিশেষভাবে <span dir="rtl" lang="ar">الْحَجُّ</span> শব্দটি উল্লেখ করার তিনটি কারণ রয়েছে:</p>
+            <ol>
+                <li><strong>হজের জন্য নির্ধারিত মাস ও তারিখ অপরিহার্য:</strong> হজের কার্যক্রম নির্দিষ্ট মাস (শাওয়াল, জিলকদ ও জিলহজ) এবং নির্দিষ্ট তারিখের (৮ থেকে ১৩ জিলহজ) সাথে অঙ্গাঙ্গিভাবে জড়িত। চাঁদের হিসাব ছাড়া হজ আদায় করা সম্ভব নয়।</li>
+                <li><strong>জাহিলি যুগের নাসি প্রথা বাতিল করা:</strong> আরব মুশরিকরা নিজেদের সুবিধামতো হজের মাসগুলোকে আগপিছ করত, যাকে নাসি বলা হতো। চাঁদের হিসাবের সাথে হজকে যুক্ত করে সেই মনগড়া প্রথা বাতিল করা হয়েছে।</li>
+                <li><strong>হজের বিশেষ মর্যাদা ও গুরুত্ব:</strong> ইসলামের অন্যতম প্রধান স্তম্ভ হিসেবে হজের শ্রেষ্ঠত্ব ও গুরুত্ব তুলে ধরার জন্য সাধারণের পর বিশেষের উল্লেখ হিসেবে হজকে পৃথকভাবে বলা হয়েছে।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৩ নং প্রশ্ন C: <span dir="rtl" lang="ar">وَأَيُّ أَصْلٍ شَرْعِيٍّ يُؤْخَذُ مِنْ قَوْلِهِ: "وَلَيْسَ الْبِرُّ بِأَنْ تَأْتُوا..." إِلَخْ؟ بَيِّنْ مُفَصَّلًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>গৃহীত শরিয়তি মূলনীতিসমূহ:</strong><br>
+            আল্লাহ তাআলার বাণী <span dir="rtl" lang="ar">وَلَيْسَ الْبِرُّ بِأَنْ تَأْتُوا الْبُيُوتَ مِنْ ظُهُورِهَا</span>... থেকে ইসলামি শরিয়তের অত্যন্ত গুরুত্বপূর্ণ কয়েকটি মূলনীতি গৃহীত হয়:</p>
+            <ol>
+                <li><strong>কুরআন ও সুন্নাহ বহির্ভূত মনগড়া ইবাদত বাতিল (বিদআত বর্জন):</strong><br>
+                কোনো কাজকে নিজের পক্ষ থেকে পুণ্য বা ইবাদত মনে করে নিলেই তা আল্লাহর নিকট গ্রহণযোগ্য হয় না, যতক্ষণ না শরিয়তে এর কোনো প্রমাণ থাকে। যেমন জাহিলি যুগে ঘরের পেছন দিয়ে প্রবেশ করাকে পুণ্য মনে করা হতো, কিন্তু শরিয়ত তা প্রত্যাখ্যান করেছে।</li>
+
+                <li><strong>তাকওয়া ও আনুগত্যই প্রকৃত পুণ্য:</strong><br>
+                আয়াতে বলা হয়েছে <span dir="rtl" lang="ar">وَلَكِنَّ الْبِرَّ مَنِ اتَّقَىٰ</span>। অর্থাৎ শরিয়তের নির্ধারিত সীমারেখা মেনে চলা, আল্লাহর আদেশ পালন করা এবং নিষিদ্ধ কাজ বর্জন করার নামই প্রকৃত পুণ্য বা নেকি। অহেতুক আত্মকষ্ট বা কুসংস্কার কোনো পুণ্য নয়।</li>
+
+                <li><strong>প্রতিটি কাজ সঠিক ও বৈধ পন্থায় সম্পাদন করা:</strong><br>
+                <span dir="rtl" lang="ar">وَأْتُوا الْبُيُوتَ مِنْ أَبْوَابِهَا</span> বাক্যটি একটি চিরন্তন মূলনীতি নির্দেশ করে যে, দুনিয়া ও আখিরাতের যেকোনো কাজ বাঁকা পথে বা অবৈধ উপায়ে না করে তার স্বাভাবিক, বৈধ ও নির্ধারিত পন্থায় সম্পাদন করা উচিত।</li>
+            </ol>
+        </div>
+    </article>
+</section>
+        
+        <!-- পৃষ্ঠা ৪ -->
+<section class="question-group"
+         id="page-4" aria-label="৪ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        وَالْوَالِدَاتُ يُرْضِعْنَ أَوْلَادَهُنَّ حَوْلَيْنِ كَامِلَيْنِ ۖ لِمَنْ أَرَادَ أَنْ يُتِمَّ الرَّضَاعَةَ ۚ وَعَلَى الْمَوْلُودِ لَهُ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ ۚ لَا تُكَلَّفُ نَفْسٌ إِلَّا وُسْعَهَا ۚ لَا تُضَارَّ وَالِدَةٌ بِوَلَدِهَا وَلَا مَوْلُودٌ لَهُ بِوَلَدِهِ
+    </div>
+
+    <div class="section-number">৪ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন A: <span dir="rtl" lang="ar">تَرْجِمِ الْآيَةَ الْكَرِيمَةَ.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>অনুবাদ:</strong><br>
+            আর জননীগণ তাদের সন্তানদেরকে পূর্ণ দুই বছর দুধ পান করাবে—তার জন্য, যে দুধপানের মেয়াদ পূর্ণ করতে চায়। আর পিতার ওপর ন্যায়সঙ্গতভাবে তাদের (মায়েদের) ভরণপোষণ ও পোশাক-পরিচ্ছদের দায়িত্ব বর্তাবে। কাউকে তার সাধ্যের অতিরিক্ত কষ্ট দেওয়া হয় না। কোনো মাকে তার সন্তানের কারণে ক্ষতিগ্রস্ত করা যাবে না এবং কোনো পিতাকেও তার সন্তানের কারণে ক্ষতিগ্রস্ত করা যাবে না।</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন B: <span dir="rtl" lang="ar">فَسِّرِ الْآيَةَ كَمَا فَسَّرَ الْمُصَنِّفُ الْعَلَّامُ.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>তাফসিরে জালালাইন অনুযায়ী আয়াতটির তাফসির:</strong></p>
+            <ol>
+                <li><strong><span dir="rtl" lang="ar">وَالْوَالِدَاتُ يُرْضِعْنَ</span> :</strong> অর্থাৎ তালাকপ্রাপ্তা বা বিবাহিতা মায়েরা তাদের সন্তানদেরকে দুধ পান করাবে। এখানে খবর বাক্যটি আমর বা আদেশের অর্থে ব্যবহৃত হয়েছে, অর্থাৎ তাদের দুধ পান করানো উচিত।</li>
+                <li><strong><span dir="rtl" lang="ar">أَوْلَادَهُنَّ حَوْلَيْنِ كَامِلَيْنِ</span> :</strong> পূর্ণ দুই বছর পর্যন্ত দুধ পান করাবে। এটি দুধপানের সর্বোচ্চ ও পরিপূর্ণ সময়সীমা।</li>
+                <li><strong><span dir="rtl" lang="ar">لِمَنْ أَرَادَ أَنْ يُتِمَّ الرَّضَاعَةَ</span> :</strong> যে পিতা-মাতা দুধপানের পূর্ণ মেয়াদ সমাপ্ত করতে চায়, তাদের জন্য এই দুই বছর নির্ধারিত। এর দ্বারা বোঝা যায় যে, দুই বছরের কম সময়ে দুধ ছাড়ানোও জায়েজ।</li>
+                <li><strong><span dir="rtl" lang="ar">وَعَلَى الْمَوْلُودِ لَهُ</span> :</strong> অর্থাৎ সন্তানের পিতার ওপর দায়িত্ব হলো।</li>
+                <li><strong><span dir="rtl" lang="ar">رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ</span> :</strong> তালাকপ্রাপ্তা মায়েরা সন্তানকে দুধ পান করালে পিতার সাধ্য ও প্রচলিত ন্যায়সঙ্গত নিয়ম অনুযায়ী তাদের খাবার ও পোশাক প্রদান করা পিতার ওপর আবশ্যক।</li>
+                <li><strong><span dir="rtl" lang="ar">لَا تُكَلَّفُ نَفْسٌ إِلَّا وُسْعَهَا</span> :</strong> কোনো ব্যক্তিকে তার সামর্থ্য ও শক্তির বাইরে কোনো দায়িত্ব চাপিয়ে দেওয়া হয় না।</li>
+                <li><strong><span dir="rtl" lang="ar">لَا تُضَارَّ وَالِدَةٌ بِوَلَدِهَا</span> :</strong> কোনো মাকে তার সন্তানের কারণে ক্ষতিগ্রস্ত করা যাবে না। যেমন: মা দুধ পান করাতে ইচ্ছুক হওয়া সত্ত্বেও পিতা তার কাছ থেকে সন্তানকে ছিনিয়ে নেওয়া কিংবা তার প্রাপ্য ভরণপোষণ কমিয়ে দেওয়া।</li>
+                <li><strong><span dir="rtl" lang="ar">وَلَا مَوْلُودٌ لَهُ بِوَلَدِهِ</span> :</strong> এবং কোনো পিতাকেও তার সন্তানের কারণে ক্ষতিগ্রস্ত করা যাবে না। যেমন: মা সন্তানকে দুধ পান করাতে অস্বীকার করা অথবা পিতার সাধ্যের অতিরিক্ত পারিশ্রমিক দাবি করা।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন C: <span dir="rtl" lang="ar">لِمَ فَسَّرَ الْمُصَنِّفُ قَوْلَهُ تَعَالَى: "يُرْضِعْنَ" بِقَوْلِهِ: "لِيُرْضِعْنَ" وَالْأَمْرُ هَهُنَا لِلنَّدْبِ أَمْ لِلْوُجُوبِ؟ بَيِّنْ مُفَصَّلًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong><span dir="rtl" lang="ar">يُرْضِعْنَ</span> এর তাফসির <span dir="rtl" lang="ar">لِيُرْضِعْنَ</span> দ্বারা করার কারণ:</strong><br>
+            আয়াতে <span dir="rtl" lang="ar">يُرْضِعْنَ</span> শব্দটি বাহ্যিকভাবে মুদারে বা বর্তমান-ভবিষ্যৎকালীন খবরবাচক ক্রিয়া। কিন্তু মুসান্নিফ আল্লামা জালালুদ্দিন মহল্লি (রহ.) এর তাফসির করেছেন <span dir="rtl" lang="ar">لِيُرْضِعْنَ</span> দ্বারা, যা আমর গায়েব বা আদেশসূচক ক্রিয়া। এর কারণ হলো, এখানে আল্লাহ তাআলা কেবল বাস্তব ঘটনা সংবাদ হিসেবে জানাচ্ছেন না; বরং মায়েদের প্রতি সন্তানকে দুধ পান করানোর শরিয়তি নির্দেশনা ও দায়িত্ব অর্পণ করছেন। আর খবরবাচক শব্দের মাধ্যমে আদেশ প্রদান করা হলে তাতে বিষয়টির গুরুত্ব ও দৃঢ়তা আরও বেশি প্রকাশ পায়।</p>
+
+            <p><strong>আমরটি নাদব নাকি ওয়াজিবের জন্য—বিস্তারিত বিবরণ:</strong><br>
+            হানাফি মাজহাবের ফকিহ ও মুফাসসিরগণের মতে, মায়ের ওপর সন্তানকে দুধ পান করানোর বিষয়টি অবস্থার প্রেক্ষিতে নাদব এবং ওয়াজিব উভয়ই হতে পারে:</p>
+            <ol>
+                <li><strong>স্বাভাবিক অবস্থায় দিয়ানাতান ওয়াজিব, কিন্তু কাজাআন ওয়াজিব নয় (নাদব পর্যায়ের):</strong><br>
+                যদি সন্তান অন্য নারীর দুধ পান করতে অভ্যস্ত হয় এবং পিতার নিকট ধাত্রী নিয়োগ করার মতো সম্পদ থাকে, তবে মায়ের ওপর দুধ পান করানো দিয়ানাতান বা নৈতিক ও ধর্মীয়ভাবে ওয়াজিব হলেও আদালতের মাধ্যমে তাঁকে দুধ পান করাতে বাধ্য করা যাবে না। কারণ তালাকপ্রাপ্তা মায়ের জন্য আল্লাহ তাআলা ভরণপোষণ ও পারিশ্রমিকের বিধান রেখেছেন; কাজটি আইনিভাবে বাধ্যতামূলক হলে পারিশ্রমিকের প্রসঙ্গ আসত না।</li>
+
+                <li><strong>বিশেষ অবস্থায় কাজাআন ওয়াজিব (আইনিভাবে বাধ্যতামূলক):</strong><br>
+                নিম্নোক্ত তিনটি অবস্থায় মায়ের ওপর সন্তানকে দুধ পান করানো সম্পূর্ণরূপে ওয়াজিব এবং আদালত তাঁকে এতে বাধ্য করতে পারবেন:
+                <ul>
+                    <li>যদি শিশুটি মায়ের দুধ ব্যতীত অন্য কোনো নারী বা পশুর দুধ পান না করে।</li>
+                    <li>যদি পিতা দরিদ্র হন এবং ধাত্রী নিয়োগের সামর্থ্য না রাখেন, আর শিশুর নিজস্ব কোনো সম্পদও না থাকে।</li>
+                    <li>যদি অন্য কোনো দুধমাতা পাওয়া না যায় এবং দুধ না পেলে শিশুর জীবননাশের আশঙ্কা দেখা দেয়।</li>
+                </ul>
+                </li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৪ নং প্রশ্ন D: <span dir="rtl" lang="ar">اكْتُبِ اخْتِلَافَ الْأَئِمَّةِ مَعَ الْأَدِلَّةِ فِي مُدَّةِ الرَّضَاعِ مُوضِحًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p>দুধপানের সময়সীমা (যার মাধ্যমে হুরমতে রাদাআত সাব্যস্ত হয়) সম্পর্কে ইমামগণের মতভেদ ও দলিল নিচে সুস্পষ্টভাবে তুলে ধরা হলো:</p>
+            <ol>
+                <li><strong>ইমাম শাফিঈ, ইমাম আহমদ এবং ইমাম আবু ইউসুফ ও ইমাম মুহাম্মদ (রহ.)-এর মত:</strong><br>
+                তাঁদের মতে দুধপানের সর্বোচ্চ সময়সীমা হলো পূর্ণ দুই বছর। দুই বছর অতিবাহিত হওয়ার পর কোনো শিশু দুধ পান করলে তার মাধ্যমে হুরমতে রাদাআত বা দুধসম্পর্কের মাহরাম সাব্যস্ত হবে না।<br>
+                <strong>দলিলসমূহ:</strong>
+                <ul>
+                    <li><strong>কুরআনের বাণী:</strong> <span dir="rtl" lang="ar">وَالْوَالِدَاتُ يُرْضِعْنَ أَوْلَادَهُنَّ حَوْلَيْنِ كَامِلَيْنِ</span> (সূরা আল-বাকারা: ২৩৩)। এখানে পূর্ণ দুই বছরকে দুধপানের চূড়ান্ত সীমা নির্ধারণ করা হয়েছে।</li>
+                    <li><strong>হাদিসের বাণী:</strong> রাসূলুল্লাহ (সা.) বলেছেন, দুধপানের নির্ধারিত সময়সীমা ব্যতীত (অর্থাৎ দুই বছরের ভেতরে) দুধপান দ্বারা কোনো মাহরাম সম্পর্ক সাব্যস্ত হয় না। (সুনানে দারাকুতনি)</li>
+                </ul>
+                </li>
+
+                <li><strong>ইমাম মালিক (রহ.)-এর মত:</strong><br>
+                তাঁর মতে দুধপানের সময়সীমা হলো দুই বছর এবং তার সাথে অতিরিক্ত আরও কয়েক দিন বা এক-দুই মাস পর্যন্ত গণ্য হবে। কারণ দুই বছর পূর্ণ হওয়ার পরপরই হঠাৎ শিশুর দুধ ছাড়ানো কষ্টকর।</li>
+
+                <li><strong>ইমাম আবু হানিফা (রহ.)-এর মত:</strong><br>
+                তাঁর মতে হুরমতে রাদাআত সাব্যস্ত হওয়ার সময়সীমা হলো ত্রিশ মাস (আড়াই বছর)। তবে শিশুর লালন-পালন ও সাধারণ দুধপানের স্বাভাবিক মেয়াদ হলো দুই বছর। ত্রিশ মাসের ভেতরে শিশু দুধ পান করলে মাহরাম সাব্যস্ত হবে, ত্রিশ মাস পার হয়ে গেলে আর সাব্যস্ত হবে না।<br>
+                <strong>দলিলসমূহ:</strong>
+                <ul>
+                    <li><strong>কুরআনের বাণী:</strong> <span dir="rtl" lang="ar">وَحَمْلُهُ وَفِصَالُهُ ثَلَاثُونَ شَهْرًا</span> অর্থাৎ গর্ভধারণ ও দুধ ছাড়ানোর সময়কাল হলো ত্রিশ মাস। (সূরা আল-আহকাফ: ১৫)।</li>
+                </ul>
+                </li>
+            </ol>
+        </div>
+    </article>
+</section>
+        
+     
+<!-- পৃষ্ঠা ৫ -->
+<section class="question-group"
+         id="page-5" aria-label="৫ নম্বর প্রশ্ন">
+
+    <div class="ibarot" dir="rtl" lang="ar">
+        إِنَّمَا جَزَاءُ الَّذِينَ يُحَارِبُونَ اللَّهَ وَرَسُولَهُ وَيَسْعَوْنَ فِي الْأَرْضِ فَسَادًا أَن يُقَتَّلُوا أَوْ يُصَلَّبُوا أَوْ تُقَطَّعَ أَيْدِيهِمْ وَأَرْجُلُهُم مِّنْ خِلَافٍ أَوْ يُنفَوْا مِنَ الْأَرْضِ ۚ ذَٰلِكَ لَهُمْ خِزْيٌ فِي الدُّنْيَا ۖ وَلَهُمْ فِي الْآخِرَةِ عَذَابٌ عَظِيمٌ
+    </div>
+
+    <div class="section-number">৫ নং প্রশ্ন + উত্তর</div>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৫ নং প্রশ্ন A: <span dir="rtl" lang="ar">فَسِّرِ الْآيَةَ الْكَرِيمَةَ مَعَ بَيَانِ شَأْنِ نُزُولِهَا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>আয়াতটির তাফসির (তাফসিরে জালালাইন অনুযায়ী):</strong></p>
+            <ol>
+                <li><strong><span dir="rtl" lang="ar">إِنَّمَا جَزَاءُ الَّذِينَ يُحَارِبُونَ اللَّهَ وَرَسُولَهُ</span> :</strong> নিশ্চয়ই যারা আল্লাহ ও তাঁর রাসূলের বিরুদ্ধে যুদ্ধ করে (অর্থাৎ মুসলিমদের বিরুদ্ধে অস্ত্র ধারণ করে ও ডাকাতি করে)।</li>
+                <li><strong><span dir="rtl" lang="ar">وَيَسْعَوْنَ فِي الْأَرْضِ فَسَادًا</span> :</strong> এবং পৃথিবীতে ডাকাতি, লুণ্ঠন ও রক্তপাতের মাধ্যমে বিপর্যয় সৃষ্টি করে, তাদের শাস্তি হলো:</li>
+                <li><strong><span dir="rtl" lang="ar">أَن يُقْتَلُوا</span> :</strong> তাদেরকে হত্যা করা হবে—যদি তারা কেবল কাউকে হত্যা করে, কিন্তু সম্পদ লুণ্ঠন না করে।</li>
+                <li><strong><span dir="rtl" lang="ar">أَوْ يُصَلَّبُوا</span> :</strong> অথবা তাদেরকে শূলে চড়িয়ে হত্যা করা হবে—যদি তারা হত্যার পাশাপাশি সম্পদও লুণ্ঠন করে।</li>
+                <li><strong><span dir="rtl" lang="ar">أَوْ تُقَطَّعَ أَيْدِيهِمْ وَأَرْجُلُهُمْ مِّنْ خِلَافٍ</span> :</strong> অথবা বিপরীত দিক থেকে তাদের হাত ও পা কেটে দেওয়া হবে (অর্থাৎ ডান হাত এবং বাম পা)—যদি তারা কেবল সম্পদ লুণ্ঠন করে, কিন্তু কাউকে হত্যা না করে।</li>
+                <li><strong><span dir="rtl" lang="ar">أَوْ يُنفَوْا مِنَ الْأَرْضِ</span> :</strong> অথবা তাদেরকে দেশ থেকে নির্বাসিত করা হবে (তাফসিরে জালালাইন ও হানাফি মাজহাব অনুযায়ী এর অর্থ হলো: তাওবা ও সংশোধন হওয়া পর্যন্ত কারাগারে বন্দি রাখা হবে)—যদি তারা কেবল ভীতি প্রদর্শন করে, কিন্তু হত্যা বা সম্পদ লুণ্ঠন না করে। (অত্র আয়াতে <span dir="rtl" lang="ar">أَوْ</span> শব্দটি অপরাধের ধরন ও স্তর বিন্যাসের জন্য ব্যবহৃত হয়েছে, যা ইবনে আব্বাস রা. থেকে বর্ণিত)।</li>
+                <li><strong><span dir="rtl" lang="ar">ذَٰلِكَ لَهُمْ خِزْيٌ فِي الدُّنْيَا</span> :</strong> এই শাস্তি তাদের জন্য দুনিয়াবি লাঞ্ছনা ও অপমান।</li>
+                <li><strong><span dir="rtl" lang="ar">وَلَهُمْ فِي الْآخِرَةِ عَذَابٌ عَظِيمٌ</span> :</strong> আর আখিরাতে তাদের জন্য রয়েছে মহাশাস্তি তথা জাহান্নামের আগুন।</li>
+            </ol>
+
+            <p><strong>শানে নুযুল:</strong><br>
+            হযরত আনাস ইবনে মালিক (রা.) থেকে বর্ণিত, উকল ও উরাইনা গোত্রের আটজন লোক মদিনায় রাসূলুল্লাহ (সা.)-এর নিকট এসে ইসলাম গ্রহণ করে। কিন্তু মদিনার আবহাওয়া তাদের সহ্য না হওয়ায় তারা অসুস্থ হয়ে পড়ে। তখন রাসূলুল্লাহ (সা.) তাদেরকে সুস্থতার জন্য সদকার উটের চারণভূমিতে গিয়ে উটের দুধ ও প্রস্রাব পান করার নির্দেশ দেন। তারা সেখানে গিয়ে সুস্থ হয়ে ওঠে, কিন্তু এরপর তারা মুরতাদ হয়ে যায় এবং রাখাল ইয়াসার (রা.)-কে নির্মমভাবে হত্যা করে (হাত-পা কেটে ও চোখে গরম লোহা ঢুকিয়ে) উটগুলো লুট করে নিয়ে পালিয়ে যায়। রাসূলুল্লাহ (সা.) তাদের পিছে লোক পাঠিয়ে তাদেরকে বন্দি করে আনেন এবং অনুরূপ শাস্তি প্রয়োগ করেন। এই ঘটনার প্রেক্ষিতে আল্লাহ তাআলা ডাকাতি ও জননিরাপত্তা বিঘ্নকারীদের শাস্তির বিধান সংবলিত এই আয়াতটি অবতীর্ণ করেন। (সহিহ বুখারি ও সহিহ মুসলিম)</p>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৫ নং প্রশ্ন B: <span dir="rtl" lang="ar">مَا مَعْنَى الْمُحَارَبَةِ بِاللَّهِ وَرَسُولِهِ؟</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>আল্লাহ ও তাঁর রাসূলের বিরুদ্ধে যুদ্ধ করার অর্থ:</strong><br>
+            আল্লাহ তাআলা সর্বশক্তিমান ও সমস্ত ক্ষতির ঊর্ধ্বে; মানুষের পক্ষে সরাসরি আল্লাহর বিরুদ্ধে যুদ্ধ করা অসম্ভব। এখানে "আল্লাহ ও তাঁর রাসূলের বিরুদ্ধে যুদ্ধ করা" দ্বারা রূপক ও মর্যাদাপূর্ণ অর্থে নিম্নোক্ত বিষয়গুলো বোঝানো হয়েছে:</p>
+            <ol>
+                <li><strong>আল্লাহর বান্দা ও মুমিনদের বিরুদ্ধে যুদ্ধ করা:</strong><br>
+                আল্লাহ ও তাঁর রাসূলের আনুগত্যশীল বান্দা তথা নিরাপদ মুসলিম নাগরিক ও পথিকদের বিরুদ্ধে অস্ত্র ধারণ করা, ভীতি প্রদর্শন করা, ডাকাতি করা এবং তাদের জানমালের নিরাপত্তা বিঘ্নিত করাকে আল্লাহ ও তাঁর রাসূলের বিরুদ্ধে যুদ্ধ হিসেবে গণ্য করা হয়েছে।</li>
+
+                <li><strong>আল্লাহ ও তাঁর রাসূলের বিধানের বিরোধিতা করা:</strong><br>
+                শরিয়তের আইনশৃঙ্খলা অমান্য করে সমাজে অরাজকতা, লুণ্ঠন ও রক্তপাত ছড়িয়ে দেওয়া মূলত আল্লাহ ও তাঁর রাসূলের কর্তৃত্বকে চ্যালেঞ্জ করার শামিল। তাই অপরাধের ভয়াবহতা বোঝাতে এবং বান্দাদের প্রতি আল্লাহর অনুগ্রহ প্রকাশ করতে একে সরাসরি আল্লাহর বিরুদ্ধে যুদ্ধ বলা হয়েছে।</li>
+            </ol>
+        </div>
+    </article>
+
+    <article class="qa-item">
+        <h2 class="sub-question">৫ নং প্রশ্ন C: <span dir="rtl" lang="ar">مَا هِيَ كَيْفِيَّةُ التَّصْلِيبِ؟ بَيِّنْ مُوضِحًا.</span></h2>
+        <div class="answer">
+            <p><strong>উত্তর:</strong></p>
+            <p><strong>শূলে চড়ানোর (<span dir="rtl" lang="ar">التَّصْلِيبُ</span>) পদ্ধতি সম্পর্কে ফকিহগণের মতামত ও সুস্পষ্ট বিবরণ:</strong><br>
+            ডাকাত যদি হত্যার পাশাপাশি সম্পদও লুণ্ঠন করে, তবে তার শাস্তি হলো শূলে চড়ানো। শূলে চড়ানোর পদ্ধতির ক্ষেত্রে হানাফি মাজহাব ও অপরাপর মাজহাবের ফকিহগণের মধ্যে দুটি পদ্ধতি বর্ণিত হয়েছে:</p>
+            <ol>
+                <li><strong>হানাফি মাজহাবের মত (জীবিত অবস্থায় শূলে চড়িয়ে হত্যা করা):</strong><br>
+                হানাফি মাজহাবের প্রসিদ্ধ ও বিশুদ্ধ মত অনুযায়ী, অপরাধীকে প্রথমে জীবিত অবস্থায় একটি কাঠের খুঁটি বা শূলের সাথে হাত-পা প্রসারিত করে শক্তভাবে বেঁধে দেওয়া হবে। অতঃপর বর্শা বা ধারালো অস্ত্র দিয়ে তার পেটে বা বাম স্তনের নিচে আঘাত করে হত্যা করা হবে। এরপর মানুষের শিক্ষা গ্রহণের জন্য তাকে তিন দিন পর্যন্ত শূলে ঝুলিয়ে রাখা হবে; অতঃপর নামিয়ে দাফন করা হবে।</li>
+
+                <li><strong>ইমাম শাফিঈ ও অপরাপর ফকিহগণের মত (হত্যার পর শূলে চড়ানো):</strong><br>
+                ইমাম শাফিঈ ও ইমাম আহমদ (রহ.)-এর মতে, অপরাধীকে প্রথমে তলোয়ার দিয়ে হত্যা করা হবে এবং অতঃপর জনসম্মুখে দৃষ্টান্ত স্থাপনের জন্য তার মৃতদেহ তিন দিন পর্যন্ত শূলের ওপর ঝুলিয়ে রাখা হবে; যাতে অন্যরা এই ভয়াবহ অপরাধ থেকে বিরত থাকে।</li>
+            </ol>
+
+            <p><strong>হানাফি মাজহাবের দলিল:</strong></p>
+            <ul>
+                <li>আয়াতে অগ্রে-পশ্চাতে উল্লেখ করা হয়েছে <span dir="rtl" lang="ar">أَن يُقَتَّلُوا أَوْ يُصَلَّبُوا</span> অর্থাৎ তাদেরকে হত্যা করা হবে অথবা শূলে চড়ানো হবে। এখানে হত্যা ছাড়াই স্বতন্ত্র শাস্তি হিসেবে শূলে চড়ানোর কথা বলা হয়েছে, যা জীবিত অবস্থায় শূলে চড়িয়ে বর্শা দ্বারা হত্যার মাধ্যমেই বাস্তবায়িত হয়। তাছাড়া মৃত ব্যক্তিকে শাস্তি দেওয়া শরিয়তের মূলনীতির পরিপন্থী।</li>
+            </ul>
+        </div>
+    </article>
+</section>
+
+
+        <!-- নিচের নেভিগেশন -->
+        <footer class="bottom-pagination">
+
+            <button class="nav-btn"
+                    id="prev-btn"
+                    type="button"
+                    onclick="prevPage()"
+                    disabled>« Previous</button>
+
+            <span class="page-status"
+                  id="page-status"
+                  aria-live="polite">পৃষ্ঠা ১ / ৫</span>
+
+            <button class="nav-btn"
+                    id="next-btn"
+                    type="button"
+                    onclick="nextPage()">Next »</button>
+
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        let currentPage = 1;
+        let currentScale = 1;
+
+        const totalPages = 5;
+        const minScale = 0.7;
+        const maxScale = 1.6;
+
+        const banglaNumbers = ["০", "১", "২", "৩", "৪", "৫"];
+        const root = document.documentElement;
+
+        /* পৃষ্ঠা পরিবর্তন */
+        function updatePaginationUI() {
+            document.querySelectorAll(".question-group").forEach(
+                function (page) {
+                    page.classList.remove("active-page");
+                }
+            );
+
+            const activePage = document.getElementById(
+                "page-" + currentPage
+            );
+
+            if (activePage) {
+                activePage.classList.add("active-page");
+            }
+
+            document.querySelectorAll(".page-number-btn").forEach(
+                function (button) {
+                    const pageNumber = Number(button.dataset.page);
+                    const isActive = pageNumber === currentPage;
+
+                    button.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        button.setAttribute("aria-current", "page");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                }
+            );
+
+            document.getElementById("prev-btn").disabled =
+                currentPage === 1;
+
+            document.getElementById("next-btn").disabled =
+                currentPage === totalPages;
+
+            document.getElementById("page-status").textContent =
+                "পৃষ্ঠা " + banglaNumbers[currentPage] +
+                " / " + banglaNumbers[totalPages];
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* নির্দিষ্ট পৃষ্ঠা */
+        function goToPage(page) {
+            if (
+                Number.isInteger(page) &&
+                page >= 1 &&
+                page <= totalPages
+            ) {
+                currentPage = page;
+                updatePaginationUI();
+            }
+        }
+
+        /* পরবর্তী পৃষ্ঠা */
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        /* পূর্ববর্তী পৃষ্ঠা */
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        /* ফন্ট ছোট-বড় */
+        function changeFontSize(delta) {
+            const newScale = Math.round(
+                (currentScale + delta) * 10
+            ) / 10;
+
+            if (newScale >= minScale && newScale <= maxScale) {
+                currentScale = newScale;
+
+                root.style.setProperty(
+                    "--font-scale",
+                    currentScale
+                );
+            }
+        }
+
+        /* ফন্টের মূল আকার */
+        function resetFontSize() {
+            currentScale = 1;
+
+            root.style.setProperty(
+                "--font-scale",
+                currentScale
+            );
+        }
+
+        /* কিবোর্ড দিয়ে পৃষ্ঠা পরিবর্তন */
+        document.addEventListener("keydown", function (event) {
+            const target = event.target;
+
+            if (
+                target instanceof HTMLElement &&
+                (
+                    target.isContentEditable ||
+                    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"]
+                        .includes(target.tagName)
+                )
+            ) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                nextPage();
+            } else if (event.key === "ArrowLeft") {
+                prevPage();
+            }
+        });
+
+        /* প্রথম পৃষ্ঠা চালু */
+        updatePaginationUI();
+    </script>
+
+</body>
+</html>

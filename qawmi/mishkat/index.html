@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mishkat Jamat — NoteNest</title>
+    <link rel="icon" href="../../icons/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-soft: #f5f8f6;
+            --bg-pure: #fbfdfb;
+            --panel: rgba(255, 255, 255, 0.92);
+            --line: rgba(11, 93, 68, 0.16);
+            --emerald: #0b5d44;
+            --gold: #c89d28;
+            --text: #0f2920;
+            --muted: #4b695d;
+            --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: 'Kalpurush', 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.11), transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(200, 157, 40, 0.12), transparent 46%),
+                linear-gradient(180deg, var(--bg-pure) 0%, var(--bg-soft) 100%);
+            background-size: 170% 170%;
+            animation: ambientDrift 36s var(--ease-silk) infinite alternate;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @keyframes ambientDrift {
+            0% { background-position: 0% 0%, 100% 0%, 0% 0%; }
+            50% { background-position: 55% 40%, 35% 55%, 0% 0%; }
+            100% { background-position: 100% 80%, 12% 22%, 0% 0%; }
+        }
+
+        @keyframes slowRise {
+            0% { opacity: 0; transform: translateY(22px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes goldShimmer {
+            0%, 100% { box-shadow: 0 12px 32px rgba(11, 93, 68, 0.06); }
+            50% { box-shadow: 0 22px 46px rgba(11, 93, 68, 0.12), 0 0 24px rgba(200, 157, 40, 0.15); }
+        }
+
+        @keyframes cardShimmer {
+            0% { transform: translateX(-140%); }
+            52% { transform: translateX(140%); }
+            100% { transform: translateX(140%); }
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            background: rgba(251, 253, 251, 0.88);
+            border-bottom: 1px solid var(--line);
+            animation: slowRise 2.1s var(--ease-silk) both;
+        }
+
+        .topbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--emerald);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: transform 1s var(--ease-silk);
+        }
+
+        .brand:hover { transform: translateX(4px); }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px 2px 10px 2px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--emerald);
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--line);
+            transition: all 1s var(--ease-silk);
+        }
+
+        .nav-btn:hover, .nav-btn.primary {
+            background: var(--emerald);
+            color: #fff;
+            border-color: var(--emerald);
+        }
+
+        .wrap {
+            max-width: 1140px;
+            margin: 34px auto 70px;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 26px;
+            animation: slowRise 2.5s var(--ease-silk) both;
+        }
+
+        .salam {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            color: var(--emerald);
+            margin: 0 0 6px;
+            animation: gentleFloat 10s var(--ease-silk) infinite;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+            letter-spacing: 1.5px;
+        }
+
+        .hero p {
+            margin: 8px auto 0;
+            max-width: 680px;
+            color: var(--muted);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            animation: slowRise 2.8s var(--ease-silk) both;
+        }
+
+        .search-input {
+            width: min(440px, 100%);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+            transition: border-color 0.8s var(--ease-silk), box-shadow 0.8s var(--ease-silk);
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 10px 26px rgba(200, 157, 40, 0.14);
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--emerald);
+            padding: 9px 14px;
+            border-radius: 99px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.85s var(--ease-silk);
+        }
+
+        .pill.active, .pill:hover {
+            background: var(--emerald);
+            color: #fff;
+            border-color: var(--emerald);
+        }
+
+        .section-title {
+            margin: 0 0 16px;
+            font-size: 1.35rem;
+            color: var(--emerald);
+            animation: slowRise 2.9s var(--ease-silk) both;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px 6px 22px 6px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            opacity: 0;
+            animation:
+                slowRise 2.6s var(--ease-silk) forwards,
+                goldShimmer 14s var(--ease-silk) infinite;
+            transition: transform 1.25s var(--ease-silk), border-color 1s var(--ease-silk), box-shadow 1.25s var(--ease-silk);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 28%, rgba(200, 157, 40, 0.13) 50%, transparent 72%);
+            transform: translateX(-140%);
+            animation: cardShimmer 13s var(--ease-silk) infinite;
+            pointer-events: none;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.35s, 0s; }
+        .card:nth-child(2) { animation-delay: 0.7s, 1.5s; }
+        .card:nth-child(3) { animation-delay: 1.05s, 3.0s; }
+        .card:nth-child(4) { animation-delay: 1.4s, 4.5s; }
+        .card:nth-child(5) { animation-delay: 1.75s, 6.0s; }
+        .card:nth-child(6) { animation-delay: 2.1s, 7.5s; }
+        .card:nth-child(7) { animation-delay: 2.45s, 9.0s; }
+        .card:nth-child(8) { animation-delay: 2.8s, 10.5s; }
+        .card:nth-child(9) { animation-delay: 3.15s, 12.0s; }
+
+        .card:nth-child(1)::before { animation-delay: 1.0s; }
+        .card:nth-child(2)::before { animation-delay: 2.2s; }
+        .card:nth-child(3)::before { animation-delay: 3.4s; }
+        .card:nth-child(4)::before { animation-delay: 4.6s; }
+        .card:nth-child(5)::before { animation-delay: 5.8s; }
+        .card:nth-child(6)::before { animation-delay: 7.0s; }
+        .card:nth-child(7)::before { animation-delay: 8.2s; }
+        .card:nth-child(8)::before { animation-delay: 9.4s; }
+        .card:nth-child(9)::before { animation-delay: 10.6s; }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(200, 157, 40, 0.58);
+            box-shadow: 0 24px 50px rgba(11, 93, 68, 0.13);
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1.4px;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 10px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+
+        .card h2 { margin: 0 0 6px; font-size: 1.22rem; color: var(--emerald); }
+        .card p { margin: 0; color: var(--muted); line-height: 1.65; }
+
+        .meta-hijri {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: #8f6b0c;
+            font-weight: 600;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-toggle {
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(200, 157, 40, 0.55);
+            background: rgba(200, 157, 40, 0.12);
+            color: #8f6b0c;
+            cursor: pointer;
+            transition: all 0.9s var(--ease-silk);
+        }
+
+        .btn-toggle:hover, .btn-toggle[aria-expanded="true"] {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .years-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 1px dashed transparent;
+            transition:
+                grid-template-rows 0.85s var(--ease-silk),
+                opacity 0.75s var(--ease-silk),
+                margin-top 0.85s var(--ease-silk),
+                padding-top 0.85s var(--ease-silk),
+                border-color 0.75s var(--ease-silk);
+        }
+
+        .years-drawer.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top-color: var(--line);
+        }
+
+        .years-inner {
+            overflow: hidden;
+        }
+
+        .years-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 8px;
+        }
+
+        .years-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+            gap: 6px;
+        }
+
+        .year-link {
+            text-align: center;
+            text-decoration: none;
+            padding: 6px 4px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            background: rgba(11, 93, 68, 0.07);
+            border: 1px solid var(--line);
+            transition: all 0.65s var(--ease-silk);
+        }
+
+        .year-link:hover {
+            background: var(--emerald);
+            color: #fff;
+            border-color: var(--emerald);
+            transform: translateY(-2px);
+        }
+
+        .foot {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .foot a { color: var(--emerald); font-weight: 600; text-decoration: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            .card { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../../index.html" class="brand">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#0b5d44"/>
+                    <path d="M12 28V12L28 28V12" stroke="#e5c158" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>NoteNest</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../../index.html" class="nav-btn">Home</a>
+                <a href="../index.html" class="nav-btn primary">← Qawmi</a>
+                <a href="../../alia/index.html" class="nav-btn">Alia</a>
+                <a href="../../docs/index.html" class="nav-btn">Docs</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <p class="salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+            <h1>JAMAT-E-ULA / MISHKAT</h1>
+            <p>মিশকাত জামাতের ৯টি কিতাবের নোট, শরাহ এবং তানজিম বোর্ডের ১৪৩০–১৪৪৭ হিজরির প্রশ্নপত্র।</p>
+        </section>
+
+        <div class="toolbar">
+            <input type="search" id="searchInput" class="search-input" placeholder="কিতাব বা বিষয়ের নাম দিয়ে খুঁজুন...">
+            <div class="filter-pills" id="filterPills">
+                <button type="button" class="pill active" data-cat="all">সব (৯)</button>
+                <button type="button" class="pill" data-cat="tafsir">তাফসির</button>
+                <button type="button" class="pill" data-cat="hadith">হাদিস</button>
+                <button type="button" class="pill" data-cat="fiqh">ফিকহ</button>
+                <button type="button" class="pill" data-cat="usul">আকাইদ ও উসুল</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">মিশকাত জামাতের ৯টি কিতাব</h2>
+
+        <section class="grid" id="booksGrid">
+            <article class="card" data-cat="tafsir" data-folder="tafsire-jalaline-1st">
+                <div>
+                    <span class="tag">TAFSIR • 1ST PAPER</span>
+                    <h2>তাফসিরে জালালাইন (১ম পত্র)</h2>
+                    <p>কুরআনের তাফসির, শানে নুজুল, তারকিব ও দরসি নোটসমূহ।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="tafsir" data-folder="tafsire-jalaline-2nd">
+                <div>
+                    <span class="tag">TAFSIR • 2ND PAPER</span>
+                    <h2>তাফসিরে জালালাইন (২য় পত্র)</h2>
+                    <p>দ্বিতীয় খণ্ডের তাফসির, ইরাব ও পরীক্ষার গুরুত্বপূর্ণ অংশ।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="hadith" data-folder="miskatul-masabih-1st">
+                <div>
+                    <span class="tag">HADITH • 1ST PAPER</span>
+                    <h2>মিশকাতুল মাসাবিহ (১ম পত্র)</h2>
+                    <p>হাদিসের শরাহ, তাখরিজ, সনদ আলোচনা ও দরসি নোট।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="hadith" data-folder="miskatul-masabih-2nd">
+                <div>
+                    <span class="tag">HADITH • 2ND PAPER</span>
+                    <h2>মিশকাতুল মাসাবিহ (২য় পত্র)</h2>
+                    <p>দ্বিতীয় পত্রের হাদিস, মাসআলা ও ফিকহি তুলনা।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="fiqh" data-folder="hidaya-3rd">
+                <div>
+                    <span class="tag">FIQH • 3RD PAPER</span>
+                    <h2>হেদায়া (৩য় পত্র)</h2>
+                    <p>হানাফি ফিকহের কিতাব, দলিল, তারজিহ ও মাসআলার সারমর্ম।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="fiqh" data-folder="hidaya-4th">
+                <div>
+                    <span class="tag">FIQH • 4TH PAPER</span>
+                    <h2>হেদায়া (৪র্থ পত্র)</h2>
+                    <p>চতুর্থ পত্রের ফিকহি অধ্যায়, শরাহ ও পরীক্ষার প্রস্তুতি।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="usul" data-folder="sharh-al-aqaid">
+                <div>
+                    <span class="tag">AQIDAH</span>
+                    <h2>শরহুল আকায়েদ (Sharh al-Aqa'id)</h2>
+                    <p>ইসলামি আকাইদ, কালাম শাস্ত্র ও গুরুত্বপূর্ণ তর্ক-বিতর্ক।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="usul" data-folder="al-fouzul-kabir">
+                <div>
+                    <span class="tag">USUL AT-TAFSIR</span>
+                    <h2>আল-ফাউজুল কবির (Al-Fouzul Kabir)</h2>
+                    <p>উসুলুত তাফসির, কুরআন বোঝার মূলনীতি ও সারাংশ।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+
+            <article class="card" data-cat="hadith" data-folder="nukhbatul-fikar">
+                <div>
+                    <span class="tag">USUL AL-HADITH</span>
+                    <h2>নুখবাতুল ফিকার (Nukhbatul Fikar)</h2>
+                    <p>উসুলুল হাদিস, পরিভাষা ও সনদ যাচাইয়ের নোট।</p>
+                    <div class="meta-hijri">তানজিম বোর্ড: ১৪৩০–১৪৪৭ হিজরি</div>
+                </div>
+                <div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-toggle" data-toggle-years aria-expanded="false">তানজিম প্রশ্ন</button>
+                    </div>
+                    <div class="years-drawer" data-years-drawer></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="foot">
+        © <span id="year">2026</span> <a href="../../index.html">NoteNest</a> — Mishkat Jamat
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const startYear = 1430;
+        const endYear = 1447;
+
+        function buildYearLinks(folder) {
+            let links = '';
+            for (let y = startYear; y <= endYear; y++) {
+                links += `<a href="${folder}/${y}h.html" class="year-link">${y} হি.</a>`;
+            }
+            return `
+                <div class="years-inner">
+                    <div class="years-title">তানজিম বোর্ড প্রশ্নপত্র (১৪৩০–১৪৪৭ হিজরি)</div>
+                    <div class="years-grid">${links}</div>
+                </div>
+            `;
+        }
+
+        document.querySelectorAll('#booksGrid .card').forEach(card => {
+            const folder = card.dataset.folder;
+            const drawer = card.querySelector('[data-years-drawer]');
+            const btn = card.querySelector('[data-toggle-years]');
+            drawer.innerHTML = buildYearLinks(folder);
+
+            btn.addEventListener('click', () => {
+                const isOpen = drawer.classList.toggle('open');
+                btn.setAttribute('aria-expanded', String(isOpen));
+            });
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const pills = document.querySelectorAll('#filterPills .pill');
+        const cards = document.querySelectorAll('#booksGrid .card');
+        let activeCat = 'all';
+
+        function applyFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            cards.forEach(card => {
+                const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+                const textMatch = card.textContent.toLowerCase().includes(q);
+                card.style.display = (catMatch && textMatch) ? '' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                pills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                activeCat = pill.dataset.cat;
+                applyFilters();
+            });
+        });
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+    </script>
+</body>
+</html>

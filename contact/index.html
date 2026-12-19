@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — NoteNest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-0: #040908;
+            --bg-1: #091512;
+            --panel: rgba(12, 25, 21, 0.88);
+            --line: rgba(212, 175, 55, 0.28);
+            --emerald: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.16);
+            --gold: #e5c158;
+            --text: #eef7f3;
+            --muted: #9ab3a9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: 'Kalpurush', 'Poppins', sans-serif;
+            background-color: var(--bg-0);
+            background-image:
+                linear-gradient(rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18), transparent 55%);
+            background-size: 36px 36px, 36px 36px, 100% 100%;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ===== Loader (1-2s, Loading + %) ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #030706;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+
+        #loader.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .loader-img-ring {
+            width: min(260px, 74vw);
+            height: min(260px, 74vw);
+            padding: 4px;
+            border-radius: 28px 6px 28px 6px;
+            background: linear-gradient(135deg, var(--gold), var(--emerald));
+            box-shadow: 0 0 36px rgba(16, 185, 129, 0.28);
+        }
+
+        .loader-img-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px 4px 24px 4px;
+            display: block;
+        }
+
+        .loader-status {
+            width: min(260px, 74vw);
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .loader-label {
+            color: var(--muted);
+        }
+
+        .loader-percent {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .loader-track {
+            width: min(260px, 74vw);
+            height: 5px;
+            margin-top: 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .loader-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--emerald), var(--gold));
+            transition: width 0.08s linear;
+        }
+
+        /* ===== Top Bar ===== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            background: rgba(4, 9, 8, 0.82);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 10px 2px 10px 2px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.45s ease;
+        }
+
+        .home-btn:hover {
+            background: var(--gold);
+            color: #06100d;
+        }
+
+        /* ===== Slow Smooth Entry ===== */
+        .deck-enter {
+            opacity: 0;
+            transform: translateY(32px);
+            transition:
+                opacity 1.55s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .deck-enter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 34px auto 56px;
+            padding: 0 18px;
+        }
+
+        .salam-banner {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .salam-ar {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            color: var(--gold);
+            margin: 0 0 6px;
+        }
+
+        .salam-banner h1 {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            letter-spacing: 2px;
+        }
+
+        .salam-banner p {
+            margin: 8px auto 0;
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        /* ===== Command Grid ===== */
+        .deck-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 880px) {
+            .deck-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .deck-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 24px 6px 24px 6px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            transition: transform 0.7s ease, border-color 0.5s ease;
+        }
+
+        .deck-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.6);
+        }
+
+        .photo-stage {
+            border-radius: 20px 4px 20px 4px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--gold), var(--emerald));
+            margin-bottom: 18px;
+        }
+
+        .photo-stage img {
+            width: 100%;
+            height: 295px;
+            object-fit: cover;
+            border-radius: 18px 3px 18px 3px;
+            display: block;
+        }
+
+        .id-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .id-name {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .id-place {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-top: 2px;
+        }
+
+        .id-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            padding: 6px 12px;
+            border-radius: 99px;
+            color: #6ee7b7;
+            background: var(--emerald-soft);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .social-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.45s ease;
+        }
+
+        .social-row:hover {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: var(--emerald);
+            transform: translateX(6px);
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .si-wa { background: rgba(34, 197, 94, 0.16); }
+        .si-gm { background: rgba(239, 68, 68, 0.16); }
+        .si-fb { background: rgba(59, 130, 246, 0.18); }
+
+        .social-text small {
+            display: block;
+            color: var(--muted);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+        }
+
+        .social-text strong {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.96rem;
+            word-break: break-all;
+        }
+
+        .form-head {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+            color: var(--gold);
+        }
+
+        .form-note {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.94rem;
+            color: #d6e7e0;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(3, 9, 7, 0.75);
+            color: var(--text);
+            font-family: 'Kalpurush', 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.16);
+        }
+
+        .field textarea {
+            min-height: 124px;
+            resize: vertical;
+        }
+
+        .submit-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .submit-pair {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-send {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #fff;
+            font-family: 'Kalpurush', 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.45s ease, filter 0.35s ease;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-wa { background: linear-gradient(135deg, #0f9d58, #16a34a); }
+        .btn-gm { background: linear-gradient(135deg, #0b5d44, #d4af37); }
+
+        .foot {
+            text-align: center;
+            padding: 12px 20px 36px;
+            color: var(--muted);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .foot a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-brand">
+            <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="10" fill="#0b5d44"/>
+                <path d="M12 28V12L28 28V12" stroke="#e5c158" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>NOTENEST</span>
+        </div>
+        <div class="loader-img-ring">
+            <img src="contractload.jpg" alt="Firoz Ahmad">
+        </div>
+        <div class="loader-status">
+            <span class="loader-label">LOADING</span>
+            <span class="loader-percent" id="loaderPercent">0%</span>
+        </div>
+        <div class="loader-track">
+            <div class="loader-fill" id="loaderFill"></div>
+        </div>
+    </div>
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="logo-link">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#0b5d44"/>
+                    <path d="M12 28V12L28 28V12" stroke="#e5c158" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>NoteNest</span>
+            </a>
+            <a href="../index.html" class="home-btn">← Home</a>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container">
+        <section class="salam-banner deck-enter">
+            <p class="salam-ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+            <h1>CONTACT DECK</h1>
+            <p>কোনো সমস্যা হলে, কিতাব বা নোটে ভুল থাকলে কিংবা কোনো কিছু জানার থাকলে সরাসরি যোগাযোগ করুন।</p>
+        </section>
+
+        <section class="deck-grid">
+            <!-- Identity & Channels -->
+            <div class="deck-card deck-enter">
+                <div class="photo-stage">
+                    <img src="contractload.jpg" alt="Firoz Ahmad">
+                </div>
+
+                <div class="id-header">
+                    <div>
+                        <h2 class="id-name">Firoz Ahmad</h2>
+                        <div class="id-place">Jonile, Boraigram, Natore</div>
+                    </div>
+                    <span class="id-tag">ACTIVE</span>
+                </div>
+
+                <div class="links-stack">
+                    <a href="https://wa.me/8801314216046" target="_blank" rel="noopener" class="social-row">
+                        <span class="social-icon si-wa">
+                            <svg width="23" height="23" viewBox="0 0 24 24" fill="#22c55e">
+                                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.05c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+                            </svg>
+                        </span>
+                        <span class="social-text">
+                            <small>WhatsApp</small>
+                            <strong>01314216046</strong>
+                        </span>
+                    </a>
+
+                    <a href="mailto:Firozzzz46@gmail.com" class="social-row">
+                        <span class="social-icon si-gm">
+                            <svg width="23" height="23" viewBox="0 0 24 24" fill="#ef4444">
+                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </span>
+                        <span class="social-text">
+                            <small>Gmail</small>
+                            <strong>Firozzzz46@gmail.com</strong>
+                        </span>
+                    </a>
+
+                    <a href="https://www.facebook.com/Firozzzz46" target="_blank" rel="noopener" class="social-row">
+                        <span class="social-icon si-fb">
+                            <svg width="23" height="23" viewBox="0 0 24 24" fill="#3b82f6">
+                                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+                            </svg>
+                        </span>
+                        <span class="social-text">
+                            <small>Facebook</small>
+                            <strong>facebook.com/Firozzzz46</strong>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feedback Form -->
+            <div class="deck-card deck-enter">
+                <h2 class="form-head">সমস্যা, ভুল বা প্রশ্ন পাঠান</h2>
+                <p class="form-note">তথ্য লিখে সরাসরি WhatsApp বা Gmail-এ পাঠিয়ে দিন।</p>
+
+                <div class="field">
+                    <label for="senderName">আপনার নাম</label>
+                    <input type="text" id="senderName" placeholder="আপনার নাম লিখুন">
+                </div>
+
+                <div class="field">
+                    <label for="issueType">বিষয়</label>
+                    <select id="issueType">
+                        <option value="ভুল সংশোধন">নোট বা তথ্যে ভুল সংশোধন</option>
+                        <option value="সমস্যা">ওয়েবসাইটের সমস্যা</option>
+                        <option value="অনুরোধ">নতুন কিতাব বা নোটের অনুরোধ</option>
+                        <option value="প্রশ্ন">জানার বিষয় / মতামত</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="messageBox">বিস্তারিত বার্তা</label>
+                    <textarea id="messageBox" placeholder="আপনার সমস্যা, ভুল বা প্রশ্নটি লিখুন..."></textarea>
+                </div>
+
+                <div class="submit-pair">
+                    <button type="button" class="btn-send btn-wa" onclick="sendWA()">WhatsApp-এ পাঠান</button>
+                    <button type="button" class="btn-send btn-gm" onclick="sendMail()">Gmail-এ পাঠান</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot deck-enter">
+        © <span id="year">2026</span> <a href="../index.html">NoteNest</a> — Firoz Ahmad
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Loader ~1.6s with Loading + %
+        const loader = document.getElementById('loader');
+        const fill = document.getElementById('loaderFill');
+        const percentText = document.getElementById('loaderPercent');
+        let pct = 0;
+
+        const timer = setInterval(() => {
+            pct += 6;
+            if (pct >= 100) {
+                pct = 100;
+                fill.style.width = '100%';
+                percentText.textContent = '100%';
+                clearInterval(timer);
+
+                setTimeout(() => {
+                    loader.classList.add('done');
+                    document.querySelectorAll('.deck-enter').forEach((el, i) => {
+                        setTimeout(() => el.classList.add('visible'), i * 260);
+                    });
+                }, 260);
+            } else {
+                fill.style.width = pct + '%';
+                percentText.textContent = pct + '%';
+            }
+        }, 90);
+
+        function sendWA() {
+            const name = document.getElementById('senderName').value.trim() || 'ভিজিটর';
+            const type = document.getElementById('issueType').value;
+            const msg = document.getElementById('messageBox').value.trim();
+            if (!msg) return alert('দয়া করে বার্তাটি লিখুন।');
+            const text = `আসসালামু আলাইকুম\nনাম: ${name}\nবিষয়: ${type}\nবার্তা: ${msg}`;
+            window.open(`https://wa.me/8801314216046?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function sendMail() {
+            const name = document.getElementById('senderName').value.trim() || 'ভিজিটর';
+            const type = document.getElementById('issueType').value;
+            const msg = document.getElementById('messageBox').value.trim();
+            if (!msg) return alert('দয়া করে বার্তাটি লিখুন।');
+            const subject = `NoteNest - ${type}`;
+            const body = `আসসালামু আলাইকুম,\n\nনাম: ${name}\nবিষয়: ${type}\n\nবার্তা:\n${msg}`;
+            window.location.href = `mailto:Firozzzz46@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+    </script>
+</body>
+</html>

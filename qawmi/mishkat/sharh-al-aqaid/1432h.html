@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>শরহুল আকাইদ আন-নাসাফিয়্যা — প্রশ্নোত্তর সমাধান</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kalpurush&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Kalpurush","Noto Sans Bengali",Arial,sans-serif;
+    background:#f7f8fa;
+    color:#20242a;
+    font-size:25px;
+    line-height:1.85;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    padding:14px 5%;
+    background:rgba(255,255,255,.94);
+    border-bottom:1px solid #e2e5e9;
+    box-shadow:0 3px 18px rgba(0,0,0,.06);
+    backdrop-filter:blur(10px);
+}
+
+.pdf-btn{
+    border:0;
+    border-radius:12px;
+    padding:10px 22px;
+    font-family:inherit;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    box-shadow:0 5px 18px rgba(37,99,235,.25);
+    transition:.3s ease;
+}
+
+.pdf-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(37,99,235,.35);
+}
+
+/* =========================
+   BOOK
+========================= */
+
+.book{
+    width:min(1150px,94%);
+    margin:35px auto 80px;
+    background:#fff;
+    padding:55px 65px;
+    border-radius:20px;
+    box-shadow:0 8px 40px rgba(0,0,0,.08);
+}
+
+.book-header{
+    text-align:center;
+    padding-bottom:35px;
+    margin-bottom:40px;
+    border-bottom:3px solid #e8ebef;
+}
+
+.book-header h1{
+    color:#173b70;
+    font-size:38px;
+    line-height:1.5;
+    margin-bottom:8px;
+}
+
+.book-header h2{
+    color:#555;
+    font-size:27px;
+    font-weight:normal;
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+.question{
+    margin-top:55px;
+    margin-bottom:28px;
+    padding:17px 22px;
+    border-right:6px solid #2563eb;
+    background:linear-gradient(90deg,#eef5ff,#fff);
+    border-radius:10px;
+    color:#123d78;
+    font-size:30px;
+    font-weight:bold;
+    line-height:1.6;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+    margin-top:38px;
+}
+
+.section-title{
+    display:inline-block;
+    margin-bottom:18px;
+    padding:7px 17px;
+    border-radius:9px;
+    background:#f0f4f8;
+    color:#173b70;
+    font-size:27px;
+    font-weight:bold;
+}
+
+/* =========================
+   SUBQUESTION
+========================= */
+
+.subq{
+    margin-top:25px;
+    margin-bottom:10px;
+    color:#7c2d12;
+    font-size:27px;
+    font-weight:bold;
+}
+
+/* =========================
+   ANSWER
+========================= */
+
+.answer{
+    margin-bottom:22px;
+}
+
+.answer-label{
+    color:#087443;
+    font-weight:bold;
+}
+
+p{
+    margin-bottom:18px;
+}
+
+ul,ol{
+    margin:8px 0 22px 38px;
+}
+
+li{
+    margin-bottom:7px;
+}
+
+.arabic{
+    direction:rtl;
+    text-align:right;
+    font-family:"Amiri","Traditional Arabic","Times New Roman",serif;
+    font-size:29px;
+    line-height:2;
+}
+
+.quote{
+    margin:18px 0;
+    padding:15px 22px;
+    border-right:5px solid #8b5cf6;
+    background:#faf7ff;
+    border-radius:8px;
+    font-family:"Amiri","Traditional Arabic","Times New Roman",serif;
+    font-size:29px;
+}
+
+.meaning{
+    margin:8px 0 18px;
+    padding:12px 18px;
+    background:#f3faf6;
+    border-left:4px solid #16a34a;
+    border-radius:8px;
+}
+
+.main-rule{
+    margin:25px 0;
+    padding:18px 22px;
+    background:linear-gradient(135deg,#fff8e7,#fff);
+    border:1px solid #f1d99a;
+    border-radius:12px;
+    font-weight:bold;
+    color:#684b00;
+}
+
+.note{
+    margin:20px 0;
+    padding:15px 20px;
+    background:#f5f7fb;
+    border:1px solid #dfe5ed;
+    border-radius:10px;
+}
+
+/* =========================
+   TWO COLUMN COMPARISON
+========================= */
+
+.compare{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin:20px 0;
+}
+
+.compare-box{
+    padding:18px 20px;
+    border-radius:12px;
+    border:1px solid #e0e4ea;
+    background:#fff;
+}
+
+.compare-box strong{
+    color:#173b70;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    text-align:center;
+    margin-top:55px;
+    padding-top:25px;
+    border-top:1px solid #e1e4e8;
+    color:#777;
+    font-size:20px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity 1s ease,transform 1s ease;
+}
+
+.reveal.left{
+    transform:translateX(-45px);
+}
+
+.reveal.right{
+    transform:translateX(45px);
+}
+
+.reveal.zoom{
+    transform:scale(.96);
+}
+
+.reveal.show{
+    opacity:1;
+    transform:none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+    body{
+        font-size:23px;
+    }
+
+    .book{
+        padding:40px 35px;
+    }
+
+    .book-header h1{
+        font-size:34px;
+    }
+
+    .question{
+        font-size:28px;
+    }
+}
+
+@media(max-width:650px){
+    body{
+        font-size:21px;
+        line-height:1.8;
+    }
+
+    .topbar{
+        padding:10px 4%;
+    }
+
+    .pdf-btn{
+        font-size:17px;
+        padding:8px 15px;
+    }
+
+    .book{
+        width:96%;
+        padding:28px 18px;
+        border-radius:12px;
+        margin-top:20px;
+    }
+
+    .book-header{
+        padding-bottom:25px;
+        margin-bottom:28px;
+    }
+
+    .book-header h1{
+        font-size:29px;
+    }
+
+    .book-header h2{
+        font-size:22px;
+    }
+
+    .question{
+        font-size:25px;
+        padding:13px 15px;
+    }
+
+    .section-title{
+        font-size:24px;
+    }
+
+    .subq{
+        font-size:23px;
+    }
+
+    .arabic,
+    .quote{
+        font-size:25px;
+    }
+
+    .compare{
+        grid-template-columns:1fr;
+    }
+
+    ul,ol{
+        margin-left:28px;
+    }
+}
+
+/* =========================
+   PRINT / PDF
+========================= */
+
+@media print{
+
+    @page{
+        size:A4;
+        margin:15mm;
+    }
+
+    body{
+        background:#fff;
+        color:#000;
+        font-size:18px;
+        line-height:1.65;
+    }
+
+    .topbar{
+        display:none !important;
+    }
+
+    .book{
+        width:100%;
+        margin:0;
+        padding:0;
+        box-shadow:none;
+        border-radius:0;
+    }
+
+    .book-header h1{
+        font-size:27px;
+        color:#000;
+    }
+
+    .book-header h2{
+        font-size:21px;
+        color:#000;
+    }
+
+    .question{
+        font-size:22px;
+        color:#000;
+        background:#f5f5f5;
+        border-right:3px solid #555;
+        break-after:avoid;
+    }
+
+    .section-title{
+        font-size:21px;
+        color:#000;
+    }
+
+    .subq{
+        font-size:20px;
+        color:#000;
+        break-after:avoid;
+    }
+
+    .arabic,
+    .quote{
+        font-size:22px;
+        color:#000;
+    }
+
+    .reveal{
+        opacity:1 !important;
+        transform:none !important;
+    }
+
+    .footer{
+        font-size:15px;
+    }
+
+    .section,
+    .answer,
+    .compare-box,
+    .main-rule,
+    .note{
+        break-inside:avoid;
+    }
+
+    p,li{
+        orphans:3;
+        widows:3;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <button class="pdf-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+</div>
+
+<main class="book">
+
+<header class="book-header reveal zoom">
+    <h1>শরহুল আকাইদ আন-নাসাফিয়্যা</h1>
+    <h2>প্রশ্নোত্তর সমাধান (1432 হিজরী)</h2>
+</header>
+
+
+<!-- =========================================================
+     প্রশ্ন–১
+========================================================= -->
+
+<section class="question reveal">
+    প্রশ্ন–১: ইলমে কালাম ও প্রাথমিক আলোচনা
+</section>
+
+<section class="section reveal left">
+    <div class="section-title">(A) ইলমে কালামের পরিচয়</div>
+
+    <div class="subq">১) ইলমে কালামের সংজ্ঞা</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            আভিধানিক অর্থ: কালাম = কথা।
+        </p>
+
+        <p>পারিভাষিক অর্থ:</p>
+
+        <div class="quote arabic">
+            العلم بالعقائد الدينية عن الأدلة اليقينية
+        </div>
+
+        <div class="meaning">
+            অর্থাৎ অকাট্য দলিলের মাধ্যমে ইসলামি আকিদা জানা ও প্রমাণ করার ইলম।
+        </div>
+
+        <p>
+            এর আরেক নাম:
+        </p>
+
+        <div class="quote arabic">
+            علم التوحيد والصفات
+        </div>
+    </div>
+
+
+    <div class="subq">২) মুতাকাদ্দিমিন ও মুতাআখখিরিনের কালামের পার্থক্য</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            • মুতাকাদ্দিমিনের কালাম: শুধু ইসলামি আকিদা ও তার দলিলে সীমাবদ্ধ ছিল।
+            এতে দর্শন (ফালসাফা) মেশানো ছিল না।
+        </p>
+
+        <p>
+            • মুতাআখখিরিনের কালাম: গ্রিক দর্শন আরবিতে অনূদিত হলে দার্শনিকদের
+            খণ্ডন করতে গিয়ে কালামে দর্শনের বিষয়
+            (الأمور العامة، الجواهر والأعراض) ঢুকে পড়ে। ফলে কালাম ও দর্শন মিশে যায়।
+        </p>
+
+        <div class="main-rule">
+            Main Rule:<br>
+            Pure Aqidah (মুতাকাদ্দিমিন)
+            vs Aqidah + Philosophy (মুতাআখখিরিন)
+        </div>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(B) "هو أشرف العلوم" ও সালাফের নিষেধের বাহ্যিক বিরোধের সমাধান</div>
+
+    <div class="subq">১) কালাম সর্বশ্রেষ্ঠ ইলম কেন?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>(ক) এটি শরিয়তের সব বিধানের ভিত্তি</p>
+        <p>(খ) এর আলোচ্য বিষয় ইসলামি আকিদা</p>
+        <p>(গ) এর দলিল অকাট্য; আকলের সাথে নকলের সমর্থন আছে</p>
+        <p>(ঘ) এর লক্ষ্য দুনিয়া ও আখিরাতের সফলতা</p>
+    </div>
+
+
+    <div class="subq">২) বাহ্যিক বিরোধ কী?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            শারেহ কালামকে সর্বশ্রেষ্ঠ ইলম বলেছেন।
+            অথচ সালাফ থেকে কালামের নিন্দা ও তা শিখতে নিষেধ বর্ণিত আছে।
+        </p>
+    </div>
+
+
+    <div class="subq">৩) সমাধান</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            সালাফের নিষেধ সব কালামের জন্য নয়।
+        </p>
+
+        <p>
+            (ক) যে কালামে ছিল অহেতুক তর্ক, গোঁড়ামি ও ভ্রান্ত দর্শনের মিশ্রণ,
+            তা নিন্দিত।
+        </p>
+
+        <p>
+            (খ) নিষেধ ছিল তাদের জন্য, যারা বুঝে দুর্বল ও ইয়াকিন অর্জনে অক্ষম।
+            তাদের সংশয়ে পড়ার আশঙ্কা ছিল।
+        </p>
+
+        <p>
+            (গ) যে কালাম আকিদা মজবুত করে এবং সংশয় ও বাতিল ফিরকার জবাব দেয়,
+            তা প্রশংসিত। সালাফ নিজেরাও বিদআতিদের সাথে মুনাযারা করেছেন।
+            যেমন খারিজিদের সাথে ইবনে আব্বাস (রা.)-এর বিতর্ক।
+        </p>
+
+        <p>
+            সুতরাং প্রশংসিত কালাম আর নিন্দিত কালাম ভিন্ন। তাই কোনো বিরোধ নেই।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(C) "فقال أهل الحق"</div>
+
+    <div class="subq">১) আহলুল হক দ্বারা কারা উদ্দেশ্য?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            আহলুস সুন্নাহ ওয়াল জামাআত, অর্থাৎ আশআরি ও মাতুরিদি।
+            তাঁরা রাসূল ﷺ ও সাহাবায়ে কেরামের আকিদার উপর আছেন।
+        </p>
+    </div>
+
+
+    <div class="subq">২) হকের সংজ্ঞা</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <div class="quote arabic">
+            الحق: الحكم المطابق للواقع
+        </div>
+
+        <div class="meaning">
+            অর্থাৎ বাস্তবতার সাথে মিলে যাওয়া হুকুমকে হক বলে।
+            কথা, আকিদা, দ্বীন ও মাযহাবের উপর এর প্রয়োগ হয়।
+        </div>
+
+        <p>
+            এর বিপরীত:
+            <strong>باطل</strong>
+        </p>
+    </div>
+
+
+    <div class="subq">৩) হক ও সিদকের পার্থক্য</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>(ক) দৃষ্টিকোণ:</p>
+
+        <p>
+            • হকে মিল দেখা হয় বাস্তবতার দিক থেকে:
+            <span class="arabic">الواقع يطابق الحكم</span>
+        </p>
+
+        <p>
+            • সিদকে মিল দেখা হয় হুকুমের দিক থেকে:
+            <span class="arabic">الحكم يطابق الواقع</span>
+        </p>
+
+        <p>(খ) প্রয়োগ:</p>
+
+        <p>
+            • হক: কথা, আকিদা, দ্বীন, মাযহাব
+        </p>
+
+        <p>
+            • সিদক: শুধু কথা
+        </p>
+
+        <p>(গ) বিপরীত:</p>
+
+        <p>
+            • হকের বিপরীত: <span class="arabic">باطل</span>
+        </p>
+
+        <p>
+            • সিদকের বিপরীত: <span class="arabic">كذب</span>
+        </p>
+    </div>
+
+
+    <div class="subq">৪) উদাহরণ</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            যায়েদ সত্যিই দাঁড়িয়ে আছে, আর কেউ বলল
+            <span class="arabic">زيد قائم</span>।
+        </p>
+
+        <p>
+            • কথাটি বাস্তবের সাথে মিলেছে, তাই এটি সিদক।
+        </p>
+
+        <p>
+            • বাস্তবতা কথাটির সাথে মিলেছে, তাই এটি হক।
+        </p>
+
+        <p>
+            আবার <span class="arabic">الإسلام حق</span> বলা হয়,
+            <span class="arabic">"صادق"</span> নয়।
+            কারণ সিদক শুধু কথার গুণ।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(D) "حقائق الأشياء ثابتة"</div>
+
+    <div class="subq">১) হাকায়েকুল আশইয়া অস্বীকার করে কারা?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            সুফিস্তাইয়া (السوفسطائية)।
+            তারা তিন দলে বিভক্ত:
+        </p>
+
+        <p>
+            (ক) <span class="arabic">العنادية</span>:
+            বস্তুর বাস্তবতা অস্বীকার করে। বলে, সবই কল্পনা ও ভ্রম।
+        </p>
+
+        <p>
+            (খ) <span class="arabic">العندية</span>:
+            বাস্তবতা বিশ্বাসের অধীন। যে যা বিশ্বাস করে, তা-ই বাস্তব।
+        </p>
+
+        <p>
+            (গ) <span class="arabic">اللاأدرية</span>:
+            বলে, "আমরা জানি না কিছু আছে কি নেই।" তারা সংশয়ে আছে।
+        </p>
+    </div>
+
+
+    <div class="subq">২) কারা স্বীকার করে?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            আহলুল হক এবং সকল সুস্থ বুদ্ধিসম্পন্ন মানুষ
+            (جمهور العقلاء)।
+        </p>
+    </div>
+
+
+    <div class="subq">৩) হাকিকত, হুওয়িয়্যাত ও মাহিয়্যাতের পার্থক্য</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>তিনটির মূল অর্থ এক:</p>
+
+        <div class="quote arabic">
+            ما به الشيء هو هو
+        </div>
+
+        <div class="meaning">
+            অর্থাৎ যা দ্বারা বস্তু সেই বস্তু হয়।
+        </div>
+
+        <p>
+            পার্থক্য বিবেচনায়:
+        </p>
+
+        <p>
+            • বাস্তবে বিদ্যমান (تحقق) ধরলে:
+            <strong>حقيقة</strong>
+        </p>
+
+        <p>
+            • ব্যক্তিগত স্বাতন্ত্র্য (تشخص) ধরলে:
+            <strong>هوية</strong>
+        </p>
+
+        <p>
+            • এই দুই বিবেচনা ছাড়া শুধু "বস্তু কী"
+            (ما هو) ধরলে:
+            <strong>ماهية</strong>
+        </p>
+    </div>
+
+
+    <div class="subq">৪) উদাহরণ</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            মানুষের সত্তা হলো
+            <span class="arabic">الحيوان الناطق</span>।
+        </p>
+
+        <p>
+            • এটিকে বাস্তবে বিদ্যমান ধরলে:
+            এটি মানুষের হাকিকত
+        </p>
+
+        <p>
+            • নির্দিষ্ট ব্যক্তি (যেমন যায়েদ) ধরলে:
+            এটি তার হুওয়িয়্যাত
+        </p>
+
+        <p>
+            • এ দুই বিবেচনা ছাড়া:
+            এটি মাহিয়্যাত
+        </p>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–২
+========================================================= -->
+
+<section class="question reveal zoom">
+    প্রশ্ন–২: "لا يتمكن في مكان ولا يجري عليه زمان"
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(A) ব্যাখ্যা ও দলিল</div>
+
+    <div class="subq">১) عبارة-র ব্যাখ্যা</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            • لا يتمكن في مكان: আল্লাহ কোনো স্থানে বা দিকে অবস্থান করেন না।
+            অবস্থান করা দেহবিশিষ্ট বস্তুর বৈশিষ্ট্য।
+        </p>
+
+        <p>
+            • لا يجري عليه زمان: তাঁর উপর সময় প্রবাহিত হয় না।
+            অতীত, বর্তমান ও ভবিষ্যতের পরিবর্তন তাঁর জন্য নয়।
+            তিনি স্থান ও সময়, উভয়ের স্রষ্টা।
+        </p>
+    </div>
+
+
+    <div class="subq">২) দাবি ১ (স্থান নেই)-এর দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>আকলি দলিল:</p>
+
+        <p>
+            (ক) স্থানে থাকলে হয় স্থানের সমান, বড় বা ছোট হতে হবে।
+            এতে পরিমাণ ও সীমা আবশ্যক হয়। ফলে তিনি জিসম হবেন।
+            জিসম মুরাক্কাব ও অংশবিশিষ্ট। মুরাক্কাব অংশের মুখাপেক্ষী।
+            মুখাপেক্ষী সত্তা হাদিস (সৃষ্ট)। অথচ আল্লাহ কাদিম ও ওয়াজিবুল উজুদ।
+        </p>
+
+        <p>
+            (খ) স্থান কাদিম হলে একাধিক কাদিম সাব্যস্ত হয়, যা বাতিল।
+            আর হাদিস হলে আল্লাহ স্থান সৃষ্টির আগে স্থান ছাড়াই ছিলেন।
+            তাঁর কোনো পরিবর্তন হয় না, তাই এখনও তেমনই আছেন।
+        </p>
+
+        <p>নকলি দলিল:</p>
+
+        <div class="quote arabic">
+            ليس كمثله شيء
+        </div>
+
+        <p>(শুরা: ১১)</p>
+
+        <div class="quote arabic">
+            كان الله ولم يكن شيء غيره
+        </div>
+
+        <p>(বুখারি)</p>
+    </div>
+
+
+    <div class="subq">৩) দাবি ২ (সময় নেই)-এর দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            আকলি দলিল:
+            সময় পরিবর্তনশীল বস্তুর পরিমাপ। এর অধীন হলে আল্লাহর মধ্যে
+            পূর্বাপর ও পরিবর্তন আসত। পরিবর্তনশীল সত্তা হাদিস।
+            অথচ আল্লাহ কাদিম ও অপরিবর্তনীয়।
+        </p>
+
+        <p>নকলি দলিল:</p>
+
+        <div class="quote arabic">
+            هو الأول والآخر
+        </div>
+
+        <p>(হাদিদ: ৩)</p>
+
+        <div class="quote arabic">
+            ليس كمثله شيء
+        </div>
+
+        <p>(শুরা: ১১)</p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(B) মুখালিফের ইস্তিদলাল</div>
+
+    <div class="subq">১) মুখালিফ কারা?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            মুজাসসিমা ও মুশাব্বিহা, যেমন কাররামিয়া।
+            তারা আল্লাহর জন্য দিক, দেহ, আকৃতি ও অঙ্গ সাব্যস্ত করে।
+        </p>
+    </div>
+
+
+    <div class="subq">২) তাদের ইস্তিদলাল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (ক) নকলি: কুরআন-হাদিসের বাহ্যিক বক্তব্য।
+            এতে দিক, জিসম, সুরত ও অঙ্গের কথা এসেছে।
+        </p>
+
+        <p>
+            (খ) আকলি: দুটি অস্তিত্বশীল বস্তুর হয় একটি অপরটির সাথে সংযুক্ত
+            (متصل) হবে, নয়তো দিকের দিক থেকে ভিন্ন (مباين) হবে।
+            আল্লাহ জগতের মধ্যে অনুপ্রবিষ্টও নন, সংযুক্তও নন।
+            তাই তিনি জগত থেকে কোনো একদিকে ভিন্ন, অর্থাৎ উপরে আছেন।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(C) সেই নুসূস ও ইস্তিদলাল পদ্ধতি</div>
+
+    <div class="subq">১) নুসূসুজ জাহিরা</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>• দিক:</p>
+
+        <div class="quote arabic">
+            يخافون ربهم من فوقهم
+        </div>
+        <p>(নাহল: ৫০)</p>
+
+        <div class="quote arabic">
+            أأمنتم من في السماء
+        </div>
+        <p>(মুলক: ১৬)</p>
+
+        <div class="quote arabic">
+            إليه يصعد الكلم الطيب
+        </div>
+        <p>(ফাতির: ১০)</p>
+
+        <p>• উপবেশন ও আসা:</p>
+
+        <div class="quote arabic">
+            الرحمن على العرش استوى
+        </div>
+        <p>(ত্বহা: ৫)</p>
+
+        <div class="quote arabic">
+            وجاء ربك والملك صفا صفا
+        </div>
+        <p>(ফজর: ২২)</p>
+
+        <p>• সুরত:</p>
+
+        <div class="quote arabic">
+            إن الله خلق آدم على صورته
+        </div>
+        <p>(হাদিস)</p>
+
+        <p>• অঙ্গ:</p>
+
+        <p>
+            হাত:
+            <span class="arabic">يد الله فوق أيديهم</span>
+            (ফাতহ: ১০)
+        </p>
+
+        <p>
+            চোখ:
+            <span class="arabic">ولتصنع على عيني</span>
+            (ত্বহা: ৩৯)
+        </p>
+
+        <p>
+            মুখ:
+            <span class="arabic">ويبقى وجه ربك</span>
+            (রহমান: ২৭)
+        </p>
+
+        <p>
+            পায়ের গোছা:
+            <span class="arabic">يكشف عن ساق</span>
+            (কলম: ৪২)
+        </p>
+    </div>
+
+
+    <div class="subq">২) মুখালিফ কীভাবে দলিল দেয়?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            তারা বলে, কুরআন-হাদিসের শব্দের বাহ্যিক অর্থই আসল।
+            প্রয়োজন ছাড়া তা ছেড়ে দেওয়া যায় না।
+            এসব নুসূসে উপর, হাত, চোখ, মুখ ও আসার কথা আছে।
+            তাই আল্লাহর দিক, দেহ ও অঙ্গ আছে।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(D) মুখালিফের জবাব</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (১) এসব নুসূস মুতাশাবিহাত।
+        </p>
+
+        <div class="quote arabic">
+            منه آيات محكمات هن أم الكتاب وأخر متشابهات
+        </div>
+
+        <p>(আলে ইমরান: ৭)।</p>
+
+        <p>
+            মুহকাম আয়াত <span class="arabic">ليس كمثله شيء</span>
+            দেহ ও সাদৃশ্য নাকচ করে। তাই বাহ্যিক অর্থ নেওয়া যায় না।
+        </p>
+
+        <p>
+            (২) বাহ্যিক অর্থ নিলে নুসূসের মধ্যেই বিরোধ হয়। যেমন
+        </p>
+
+        <div class="quote arabic">
+            وهو معكم أينما كنتم
+        </div>
+
+        <p>(হাদিদ: ৪) এবং</p>
+
+        <div class="quote arabic">
+            نحن أقرب إليه من حبل الوريد
+        </div>
+
+        <p>
+            (কাফ: ১৬)। এগুলো উপরে থাকার সাথে মেলে না।
+        </p>
+
+        <p>
+            (৩) এসব নুসূস দুইভাবে বোঝা হয়:
+        </p>
+
+        <p>
+            • সালাফ: তাফভিজ। অর্থ আল্লাহর কাছে সোপর্দ করে তানযিহ রক্ষা করা।
+        </p>
+
+        <p>
+            • খালাফ: তা'বিল। যেমন "فوق" = ক্ষমতা ও মর্যাদায় উপরে,
+            "يد" = কুদরত, "وجه" = সত্তা, "عين" = ইলম ও তত্ত্বাবধান।
+        </p>
+
+        <p>
+            (৪) তাদের আকলি দলিলের জবাব:
+            "প্রতিটি অস্তিত্বশীল বস্তু সংযুক্ত অথবা ভিন্ন দিকে হবে",
+            এই নিয়ম শুধু দেহবিশিষ্ট বস্তুর জন্য।
+            আল্লাহর উপর এর প্রয়োগ ওয়াহম (কল্পনার হুকুম),
+            যা ইলাহিয়্যাতে গ্রহণযোগ্য নয়।
+            সৃষ্টির উপর স্রষ্টাকে কিয়াস করা বাতিল।
+        </p>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–৩
+========================================================= -->
+
+<section class="question reveal zoom">
+    প্রশ্ন–৩: "والله تعالى خالق لأفعال العباد من الكفر والإيمان والطاعة والعصيان"
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(A) আহলুল হকের দলিল</div>
+
+    <div class="subq">১) আকিদাটি কী?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            আল্লাহ বান্দার সব ইখতিয়ারি কাজ সৃষ্টি করেন,
+            কুফর-ঈমান ও আনুগত্য-নাফরমানি সবই।
+            এসব তাঁর ইরাদা, মাশিয়াত, হুকুম, কাযা ও তাকদির অনুযায়ী ঘটে।
+        </p>
+
+        <p>
+            • ভালো কাজ আল্লাহর রিযা (সন্তুষ্টি) সহ ঘটে।
+            মন্দ কাজ তাঁর রিযা ছাড়া ঘটে।
+        </p>
+
+        <p>
+            • বান্দার ভূমিকা হলো কাসব, অর্থাৎ ইচ্ছা ও ক্ষমতা কাজে লাগানো।
+        </p>
+
+        <div class="main-rule">
+            Main Rule: Creation (খালক) = আল্লাহর,
+            Acquisition (কাসব) = বান্দার
+        </div>
+    </div>
+
+
+    <div class="subq">২) দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>দলিল দুই প্রকার:</p>
+
+        <p>নকলি দলিল:</p>
+
+        <p>
+            (ক)
+        </p>
+
+        <div class="quote arabic">
+            والله خلقكم وما تعملون
+        </div>
+
+        <p>
+            (সাফফাত: ৯৬)। "ما" মাসদারিয়া ধরলে অর্থ,
+            তোমাদের ও তোমাদের আমলকে। মাওসূলা ধরলেও আমলের ফল
+            আল্লাহর সৃষ্টি, তাই আমলও তাঁর সৃষ্টি।
+        </p>
+
+        <p>
+            (খ)
+        </p>
+
+        <div class="quote arabic">
+            الله خالق كل شيء
+        </div>
+
+        <p>
+            (যুমার: ৬২)। বান্দার কাজও "شيء"-এর অন্তর্ভুক্ত।
+        </p>
+
+        <p>
+            (গ)
+        </p>
+
+        <div class="quote arabic">
+            هل من خالق غير الله
+        </div>
+
+        <p>(ফাতির: ৩),</p>
+
+        <div class="quote arabic">
+            أفمن يخلق كمن لا يخلق
+        </div>
+
+        <p>(নাহল: ১৭)।</p>
+
+        <p>
+            (ঘ)
+        </p>
+
+        <div class="quote arabic">
+            وما تشاءون إلا أن يشاء الله
+        </div>
+
+        <p>(তাকবির: ২৯)।</p>
+
+        <p>আকলি দলিল:</p>
+
+        <p>
+            (ক) বান্দা কাজের স্রষ্টা হলে সে কাজের সব বিস্তারিত অবস্থা জানত।
+            অথচ সে জানে না। কখনো কম-বেশি হয়ে যায়, ঘুমন্ত অবস্থায়ও কাজ ঘটে।
+        </p>
+
+        <p>
+            (খ) বান্দা স্রষ্টা হলে একাধিক স্রষ্টা সাব্যস্ত হয়।
+            এতে তাওহিদ বাতিল হয় এবং আল্লাহর ক্ষমতা সীমিত হয়।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(B) মুখালিফ, তাদের দাবি ও দলিল</div>
+
+    <div class="subq">১) মুখালিফ কারা?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            মুতাযিলা (কাদরিয়া)।
+        </p>
+    </div>
+
+
+    <div class="subq">২) তাদের দাবি</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            বান্দা নিজের ইখতিয়ারি কাজের স্রষ্টা।
+            আল্লাহ বান্দার কাজ সৃষ্টি করেন না, বিশেষ করে মন্দ কাজ।
+        </p>
+    </div>
+
+
+    <div class="subq">৩) তাদের দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>নকলি:</p>
+
+        <div class="quote arabic">
+            جزاء بما كانوا يعملون
+        </div>
+        <p>(সাজদাহ: ১৭)</p>
+
+        <div class="quote arabic">
+            كل نفس بما كسبت رهينة
+        </div>
+        <p>(মুদ্দাসসির: ৩৮)</p>
+
+        <div class="quote arabic">
+            فمن شاء فليؤمن ومن شاء فليكفر
+        </div>
+        <p>(কাহফ: ২৯)</p>
+
+        <p>আকলি:</p>
+
+        <p>
+            (ক) আল্লাহ স্রষ্টা হলে আদেশ-নিষেধ, সওয়াব-আযাব এবং
+            প্রশংসা-নিন্দা অর্থহীন হয়।
+        </p>
+
+        <p>
+            (খ) নিজের সৃষ্ট কাজে শাস্তি দেওয়া যুলম,
+            যা আল্লাহ থেকে অসম্ভব।
+        </p>
+
+        <p>
+            (গ) ইচ্ছাকৃত হাত নাড়া ও অনিচ্ছাকৃত কাঁপার পার্থক্য আমরা অনুভব করি।
+            এতে বোঝা যায় কাজ বান্দার ইচ্ছাধীন।
+        </p>
+
+        <p>
+            (ঘ) মন্দ সৃষ্টি করা মন্দ, তাই আল্লাহ তা সৃষ্টি করেন না।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(C) জবাব</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (১) "بما كانوا يعملون", "بما كسبت" ইত্যাদি আয়াতে
+            কাজের সম্পর্ক বান্দার দিকে কাসব হিসেবে, খালক হিসেবে নয়।
+            কুরআনে খালক ও কাসব উভয়ই আছে, তাই বিরোধ নেই।
+        </p>
+
+        <p>
+            (২) আদেশ-নিষেধ ও সওয়াব-আযাবের ভিত্তি কাসব ও ইখতিয়ার।
+            বান্দা নিজের ইচ্ছায় কাজ করে। আল্লাহ কী নির্ধারণ করেছেন
+            তা সে জানে না। সে পাথরের মতো বাধ্য (জবর) নয়।
+        </p>
+
+        <p>
+            (৩) যুলম মানে অন্যের মালিকানায় বিনা অনুমতিতে হস্তক্ষেপ।
+            সবকিছু আল্লাহর মালিকানায়, তাই তাঁর পক্ষে যুলম অসম্ভব।
+        </p>
+
+        <div class="quote arabic">
+            لا يسأل عما يفعل
+        </div>
+
+        <p>(আম্বিয়া: ২৩)।</p>
+
+        <p>
+            (৪) মন্দের সৃষ্টিকর্তা মন্দ হন না। মন্দ হলো মন্দ কাজ
+            অর্জনকারীর গুণ। আল্লাহর প্রতিটি সৃষ্টিতে হিকমত আছে।
+            কুফর তাঁর ইরাদায় হয়, কিন্তু তিনি তাতে সন্তুষ্ট নন।
+        </p>
+
+        <div class="quote arabic">
+            ولا يرضى لعباده الكفر
+        </div>
+
+        <p>(যুমার: ৭)।</p>
+
+        <p>
+            (৫) ইচ্ছাকৃত ও অনিচ্ছাকৃত কাজের পার্থক্য আমরাও মানি।
+            সেই পার্থক্য কাসব ও ইখতিয়ারের, খালকের নয়।
+        </p>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–৪
+========================================================= -->
+
+<section class="question reveal zoom">
+    প্রশ্ন–৪: "المقتول ميت بأجله"
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(A) আকিদার ব্যাখ্যা</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            আজাল হলো সেই সময়, যা আল্লাহর ইলমে মৃত্যুর জন্য নির্ধারিত।
+            নিহত ব্যক্তি তার নির্ধারিত সময়েই মারা যায়।
+            আজাল একটিই, এর দুটি হয় না।
+            হত্যা মৃত্যুর বাহ্যিক কারণ (সবব)।
+            আল্লাহ সেই সময়ে মৃত্যু সৃষ্টি করেন।
+            হত্যাকারী নিজের নিষিদ্ধ কাজের জন্য গুনাহগার ও দায়ী।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(B) আহলুস সুন্নাহর দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>নকলি দলিল:</p>
+
+        <p>(১)</p>
+
+        <div class="quote arabic">
+            فإذا جاء أجلهم لا يستأخرون ساعة ولا يستقدمون
+        </div>
+
+        <p>
+            (আ'রাফ: ৩৪)। সময় এলে এক মুহূর্ত আগে-পরে হয় না।
+        </p>
+
+        <p>(২)</p>
+
+        <div class="quote arabic">
+            وما كان لنفس أن تموت إلا بإذن الله كتابا مؤجلا
+        </div>
+
+        <p>(আলে ইমরান: ১৪৫)</p>
+
+        <p>(৩)</p>
+
+        <div class="quote arabic">
+            لبرز الذين كتب عليهم القتل إلى مضاجعهم
+        </div>
+
+        <p>(আলে ইমরান: ১৫৪)</p>
+
+        <p>(৪)</p>
+
+        <div class="quote arabic">
+            أينما تكونوا يدرككم الموت
+        </div>
+
+        <p>(নিসা: ৭৮)</p>
+
+        <p>আকলি দলিল:</p>
+
+        <p>
+            (ক) আল্লাহর ইলমে মৃত্যুর সময় নির্ধারিত।
+            নিহত ব্যক্তি আরও বাঁচত বললে আল্লাহর ইলম ভুল সাব্যস্ত হয়,
+            যা অসম্ভব।
+        </p>
+
+        <p>
+            (খ) মৃত্যু আল্লাহর সৃষ্টি।
+        </p>
+
+        <div class="quote arabic">
+            الذي خلق الموت والحياة
+        </div>
+
+        <p>
+            (মুলক: ২)। হত্যা শুধু বাহ্যিক কারণ।
+        </p>
+
+        <p>
+            (গ) নিহতের দুটি আজালের ধারণা অযৌক্তিক।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(C) মুখালিফ, তাদের দাবি ও দলিল</div>
+
+    <div class="subq">১) মুখালিফ কারা?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>মুতাযিলা।</p>
+    </div>
+
+
+    <div class="subq">২) তাদের দাবি</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            হত্যাকারী নিহতের আয়ু কেটে দিয়েছে।
+            হত্যা না করলে সে আরও বাঁচত।
+        </p>
+    </div>
+
+
+    <div class="subq">৩) তাদের দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (ক) নিহত নির্ধারিত সময়ে মারা গেলে কিসাস, দিয়াত ও গুনাহ
+            সাব্যস্ত হওয়ার কথা নয়।
+        </p>
+
+        <p>
+            (খ)
+        </p>
+
+        <div class="quote arabic">
+            أفإن مات أو قتل
+        </div>
+
+        <p>
+            (আলে ইমরান: ১৪৪)। এখানে মৃত্যু ও হত্যা আলাদা করা হয়েছে।
+        </p>
+
+        <p>
+            (গ) হাদিসে আত্মীয়তা রক্ষায় আয়ু বাড়ার কথা এসেছে
+            (বুখারি-মুসলিম)। এতে বোঝা যায় আজাল কমবেশি হয়।
+        </p>
+
+        <p>
+            (ঘ)
+        </p>
+
+        <div class="quote arabic">
+            ولا تقتلوا أنفسكم
+        </div>
+
+        <p>
+            (নিসা: ২৯)। হত্যা নিষিদ্ধ, অর্থাৎ হত্যা জীবন কেটে দেয়।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(D) তাদের দলিলের জবাব</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (১) কিসাস ও গুনাহের ভিত্তি হলো হত্যাকারীর ইচ্ছাকৃত নিষিদ্ধ কাজ
+            ও জুলুম, আজাল কেটে দেওয়া নয়। মৃত্যু আজালে হলেও অপরাধ অপরাধই।
+        </p>
+
+        <p>
+            (২) "مات أو قتل" আয়াতে মৃত্যুর দুই ধরন বোঝানো হয়েছে,
+            স্বাভাবিক মৃত্যু ও হত্যা। নিহত মৃত নয়, এমন নয়।
+            মৃত্যু ব্যাপক, হত্যা তার এক কারণ।
+        </p>
+
+        <p>
+            (৩) আত্মীয়তায় আয়ু বাড়ার অর্থ বরকত, অথবা ফেরেশতাদের
+            দফতরে কমবেশি হওয়া। আল্লাহর ইলম ও লাওহে মাহফুযে কোনো পরিবর্তন নেই।
+        </p>
+
+        <div class="quote arabic">
+            يمحو الله ما يشاء ويثبت وعنده أم الكتاب
+        </div>
+
+        <p>(রা'দ: ৩৯)।</p>
+
+        <p>
+            (৪) "ولا تقتلوا أنفسكم" নিষেধটি বান্দার কাসবের কাজের উপর।
+            এতে আমাদের কথার সাথে বিরোধ নেই।
+        </p>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     প্রশ্ন–৫
+========================================================= -->
+
+<section class="question reveal zoom">
+    প্রশ্ন–৫: "وعذاب القبر للكافرين ..."
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(A) عبارة-র ব্যাখ্যা</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>এই আকিদায় চারটি বিষয় আছে:</p>
+
+        <p>
+            (১) কাফিরদের কবরের আযাব সাব্যস্ত।
+        </p>
+
+        <p>
+            (২) কিছু গুনাহগার মুমিনেরও আযাব হবে, সবার নয়।
+            (لبعض)
+        </p>
+
+        <p>
+            (৩) অনুগতদের কবরে নেয়ামত আছে। কী পরিমাণ ও কীভাবে,
+            তা আল্লাহ জানেন ও ইচ্ছা করেন। (بما يعلمه ويريده)
+        </p>
+
+        <p>
+            (৪) মুনকার-নাকির ফেরেশতার প্রশ্ন সত্য।
+            প্রশ্ন: তোমার রব কে, দ্বীন কী, নবী কে?
+        </p>
+
+        <p>
+            এসব ثابت بالدلائل السمعية।
+            অর্থাৎ কুরআন-হাদিসের দলিলে প্রমাণিত,
+            কারণ এগুলো গায়েবের বিষয়, আকলে ধরা পড়ে না।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(B) দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>কুরআন:</p>
+
+        <p>(১)</p>
+
+        <div class="quote arabic">
+            النار يعرضون عليها غدوا وعشيا
+        </div>
+
+        <p>
+            (গাফির: ৪৬)। ফেরাউনের অনুসারীদের সকাল-সন্ধ্যা আগুনে পেশ করা হয়।
+            এর পরে কিয়ামতের আযাবের কথা এসেছে। তাই এটি বারযাখের আযাব।
+        </p>
+
+        <p>(২)</p>
+
+        <div class="quote arabic">
+            يثبت الله الذين آمنوا بالقول الثابت في الحياة الدنيا وفي الآخرة
+        </div>
+
+        <p>
+            (ইবরাহিম: ২৭)। বুখারির হাদিসে একে কবরের প্রশ্নের প্রসঙ্গে
+            ব্যাখ্যা করা হয়েছে।
+        </p>
+
+        <p>(৩)</p>
+
+        <div class="quote arabic">
+            ولا تحسبن الذين قتلوا في سبيل الله أمواتا بل أحياء عند ربهم يرزقون
+        </div>
+
+        <p>
+            (আলে ইমরান: ১৬৯)। বারযাখে নেয়ামতের প্রমাণ।
+        </p>
+
+        <p>হাদিস:</p>
+
+        <p>
+            (১) দুই কবরের হাদিস (বুখারি-মুসলিম):
+            নবী ﷺ বললেন, "এ দু'জনের আযাব হচ্ছে।
+            একজন পেশাব থেকে সতর্ক হতো না, অন্যজন চোগলখুরি করত।"
+            এতে মুমিনের আযাবও প্রমাণিত।
+        </p>
+
+        <p>
+            (২) আনাস (রা.)-এর হাদিস (বুখারি-মুসলিম):
+            বান্দাকে কবরে রাখলে সে সঙ্গীদের জুতার আওয়াজ শোনে।
+            তখন দুই ফেরেশতা এসে প্রশ্ন করেন।
+        </p>
+
+        <p>
+            (৩) নবী ﷺ নামাযে কবরের আযাব থেকে পানাহ চাইতেন
+            (বুখারি-মুসলিম)।
+        </p>
+
+        <p>
+            (৪) এ বিষয়ে এত হাদিস বর্ণিত হয়েছে যে অনেক আলেম
+            একে অর্থগত তাওয়াতুর (تواتر معنوي) বলেছেন।
+        </p>
+
+        <p>
+            ইজমা: আহলুস সুন্নাহর ঐকমত্য।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal left">
+    <div class="section-title">(C) অস্বীকারকারী ও তাদের দলিল</div>
+
+    <div class="subq">১) কারা অস্বীকার করে?</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            মুতাযিলা, খারিজি ও কিছু রাফিযি।
+        </p>
+    </div>
+
+
+    <div class="subq">২) তাদের দলিল</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (ক) মৃত বস্তু জড়, তার অনুভূতি নেই।
+            জড়ের আযাব অর্থহীন।
+        </p>
+
+        <p>
+            (খ) কবর খুললে আযাব, প্রশ্ন বা ফেরেশতা কিছুই দেখা যায় না।
+        </p>
+
+        <p>
+            (গ) লাশ কখনো হিংস্র প্রাণী খেয়ে ফেলে, পুড়ে যায় বা ডুবে যায়।
+            তাহলে আযাব কীভাবে হবে?
+        </p>
+
+        <p>
+            (ঘ)
+        </p>
+
+        <div class="quote arabic">
+            ربنا أمتنا اثنتين وأحييتنا اثنتين
+        </div>
+
+        <p>
+            (গাফির: ১১) ও
+        </p>
+
+        <div class="quote arabic">
+            لا يذوقون فيها الموت إلا الموتة الأولى
+        </div>
+
+        <p>
+            (দুখান: ৫৬)। দুইবার মৃত্যু ও জীবনের কথা আছে।
+            কবরে জীবন মানলে তা বেড়ে যায়।
+        </p>
+
+        <p>
+            (ঙ) হিসাবের আগে শাস্তি অন্যায়।
+        </p>
+    </div>
+</section>
+
+
+<section class="section reveal right">
+    <div class="section-title">(D) তাদের জবাব</div>
+
+    <div class="answer">
+        <p><span class="answer-label">উত্তর:</span></p>
+
+        <p>
+            (১) আল্লাহ শরীরে বা তার কিছু অংশে অনুভূতিসম্পন্ন জীবন
+            সৃষ্টি করতে সক্ষম। এটি মুমকিন, আর সত্যবাদী নবী ﷺ এর খবর দিয়েছেন।
+        </p>
+
+        <p>
+            (২) আমরা দেখি না বলে এটি নেই, তা নয়।
+            ফেরেশতা ও জিবরাইলকে আমরা দেখি না।
+            ঘুমন্ত ব্যক্তি স্বপ্নে কষ্ট বা সুখ পায়,
+            অথচ পাশের লোক কিছুই দেখে না।
+            এটি আলমে গায়েবের বিষয়।
+        </p>
+
+        <p>
+            (৩) হিংস্র প্রাণী খেলে বা পুড়ে গেলেও আল্লাহ সেই অংশগুলোতে
+            জীবন সৃষ্টি করতে সক্ষম, যেমন তিনি কিয়ামতে সবাইকে পুনরুত্থিত করবেন।
+        </p>
+
+        <p>
+            (৪) দুই জীবনের আয়াত পূর্ণ জীবন বোঝায়।
+            বারযাখের জীবন আংশিক ও সাময়িক, কেবল প্রশ্ন ও
+            আযাব-নেয়ামত অনুভবের জন্য। তাই বিরোধ নেই।
+            দুখানের আয়াত জান্নাতিদের সম্পর্কে।
+        </p>
+
+        <p>
+            (৫) বারযাখের আযাব চূড়ান্ত হিসাবের পূর্বাভাস মাত্র।
+            চূড়ান্ত বিচার কিয়ামতে হবে। তাই কোনো অন্যায় নেই।
+        </p>
+    </div>
+</section>
+
+
+<footer class="footer">
+    শরহুল আকাইদ আন-নাসাফিয়্যা — প্রশ্নোত্তর সমাধান (1432 হিজরী)
+</footer>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   SCROLL ANIMATION
+========================================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(
+    (entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold:0.08
+    }
+);
+
+revealElements.forEach(element=>{
+    observer.observe(element);
+});
+
+
+/* =========================================================
+   PDF
+   Browser-এর Native Print ব্যবহার করা হচ্ছে।
+   এতে Text selectable/copyable থাকে এবং বাংলা/আরবি
+   Screenshot/Image হিসেবে তৈরি হয় না।
+========================================================= */
+
+function downloadPDF(){
+
+    /*
+       Browser-এর Print dialog খুলবে।
+       সেখানে Destination হিসেবে:
+       "Save as PDF"
+       নির্বাচন করলে সম্পূর্ণ Study Book PDF হিসেবে
+       Save করা যাবে।
+    */
+
+    window.print();
+}
+
+</script>
+
+</body>
+</html>
